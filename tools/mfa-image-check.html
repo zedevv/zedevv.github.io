@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFA image check</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  #drop { border: 2px dashed #888; border-radius: 8px; padding: 24px; text-align: center; margin: 16px 0; }
+  #drop.over { border-color: #3b82f6; }
+  button { font: inherit; padding: 6px 14px; margin: 0 8px 8px 0; }
+  textarea { width: 100%; box-sizing: border-box; height: 420px; font: 13px/1.4 Consolas, monospace; }
+  #status { font-weight: 600; min-height: 1.5em; }
+</style>
+</head>
+<body>
+<h1>MFA image check</h1>
+<p>Looks for images in an .mfa whose pixel data is shorter than Fusion expects. The file is read on this PC and is not uploaded. Your original is never changed.</p>
+<div id="drop">Drop the .mfa here, or <input type="file" id="pick" accept=".mfa"></div>
+<p id="status"></p>
+<p>
+  <button id="fix" disabled>Save repaired copy</button>
+  <button id="copy" disabled>Copy report</button>
+</p>
+<textarea id="report" readonly></textarea>
+
+<script>
+/* CORE-START */
+const MODE_BYTES = { 3: 1, 4: 3, 6: 2, 7: 2 };   // bytes per pixel for the image types that are checked
+
+const evenPixels = w => (w + 1) & ~1;
+const align4 = n => (n + 3) & ~3;
+
+/* What Fusion's own image routine reads for one image. */
+function expectedSize(im) {
+  const colourStride = im.mode === 6 || im.mode === 7 ? im.w * 2 : evenPixels(im.w) * MODE_BYTES[im.mode];
+  const alphaStride = im.flags & 0x10 ? align4(im.w) : 0;
+  return { colourStride, alphaStride, total: (colourStride + alphaStride) * im.h };
+}
+
+function parseBank(d, view, at) {
+  let p = at + 4 + 8 + 1024;                       // "AGMI", settings, palette
+  if (p + 4 > d.length) return null;
+  const count = view.getInt32(p, true); p += 4;
+  if (count < 0 || count > 200000) return null;
+  const images = [];
+  for (let i = 0; i < count; i++) {
+    if (p + 36 > d.length) return null;
+    const size = view.getUint32(p + 12, true);
+    if (p + 36 + size > d.length) return null;
+    images.push({
+      start: p, size, dataAt: p + 36,
+      handle: view.getInt32(p, true),
+      w: view.getInt16(p + 16, true), h: view.getInt16(p + 18, true),
+      mode: d[p + 20], flags: d[p + 21]
+    });
+    p += 36 + size;
+  }
+  return { at, images, itemsStart: at + 4 + 8 + 1024 + 4, end: p };
+}
+
+const isTag = (d, p) => d[p] === 65 && d[p + 1] === 71 && d[p + 2] === 77 && d[p + 3] === 73;   // "AGMI"
+
+/* The file holds two banks back to back: icons, then the images. */
+function findBanks(d, view) {
+  for (let p = 0; p + 4 <= d.length; p++) {
+    if (!isTag(d, p)) continue;
+    const icons = parseBank(d, view, p);
+    if (!icons || !isTag(d, icons.end)) continue;
+    const images = parseBank(d, view, icons.end);
+    if (images) return [icons, images];
+  }
+  return null;
+}
+
+/* The list of frame positions is the only part that stores positions within the file. */
+function findFrameTables(d, view, from) {
+  const found = [];
+  for (let p = from; p + 12 <= d.length; p++) {
+    const n = view.getUint32(p, true);
+    if (n < 1 || n > 2000) continue;
+    const tableEnd = p + 4 + 4 * n + 4;
+    if (tableEnd >= d.length || view.getUint32(p + 4, true) !== tableEnd) continue;
+    let last = 0, ok = true;
+    for (let i = 0; i <= n && ok; i++) {           // n frame positions, then the position after them
+      const v = view.getUint32(p + 4 + 4 * i, true);
+      ok = v > last && v <= d.length; last = v;
+    }
+    if (ok) found.push({ at: p, count: n });
+  }
+  return found;
+}
+
+async function pipe(bytes, stream) {
+  const writer = stream.writable.getWriter();
+  writer.write(bytes).catch(() => {});
+  writer.close().catch(() => {});
+  const reader = stream.readable.getReader(), parts = [];
+  let length = 0, failed = false;
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      parts.push(value); length += value.length;
+    }
+  } catch (e) { failed = true; }                    // keep whatever came out before the error
+  const out = new Uint8Array(length);
+  let p = 0;
+  for (const part of parts) { out.set(part, p); p += part.length; }
+  return { out, failed };
+}
+
+async function readPixels(d, view, im) {
+  if (!(im.flags & 0x08)) return { pixels: d.subarray(im.dataAt, im.dataAt + im.size), declared: null, failed: false };
+  if (im.size < 4) return { pixels: new Uint8Array(0), declared: 0, failed: true };
+  const declared = view.getInt32(im.dataAt, true);
+  const r = await pipe(d.subarray(im.dataAt + 4, im.dataAt + im.size), new DecompressionStream("deflate"));
+  return { pixels: r.out, declared, failed: r.failed };
+}
+
+/* Which other row layouts would give exactly this many bytes? */
+function guessLayouts(im, length) {
+  const bpp = MODE_BYTES[im.mode], w = im.w, h = im.h;
+  const found = [];
+  if (im.mode === 4 && length === w * h * 4) found.push({ name: "32-bit pixels with transparency mixed in", bgra: true });
+  const colour = [
+    ["no row padding", w * bpp],
+    ["rows padded to 2 bytes", (w * bpp + 1) & ~1],
+    ["rows padded to 4 bytes", align4(w * bpp)],
+    ["Fusion's usual rows", expectedSize(im).colourStride]
+  ];
+  const alpha = im.flags & 0x10
+    ? [["transparency rows padded to 4", align4(w)], ["transparency rows unpadded", w], ["transparency missing", 0]]
+    : [["", 0]];
+  for (const [aName, aStride] of alpha)
+    for (const [cName, cStride] of colour)
+      if ((cStride + aStride) * h === length &&
+          !found.some(f => f.colourStride === cStride && f.alphaStride === aStride))
+        found.push({ name: cName + (aName ? ", " + aName : ""), colourStride: cStride, alphaStride: aStride });
+  return found;
+}
+
+/* One tool made the whole file, so where two layouts fit, take the one that fits most images. */
+function chooseLayouts(problems) {
+  const votes = new Map();
+  for (const p of problems) for (const l of p.layouts) votes.set(l.name, (votes.get(l.name) || 0) + 1);
+  for (const p of problems) p.layout = p.layouts.slice().sort((a, b) => votes.get(b.name) - votes.get(a.name))[0] || null;
+}
+
+/* Rebuild the pixel data in the layout Fusion reads. Returns the new data and flags. */
+function rebuild(im, pixels, layout) {
+  const want = expectedSize(im), bpp = MODE_BYTES[im.mode];
+  let flags = im.flags;
+  if (layout && !layout.bgra && flags & 0x10 && !layout.alphaStride) flags &= ~0x10;   // no transparency left to keep
+  const hasAlpha = !!(flags & 0x10);
+  const out = new Uint8Array(want.colourStride * im.h + (hasAlpha ? want.alphaStride * im.h : 0));
+  const alphaAt = want.colourStride * im.h;
+  if (!layout) {                                    // unknown layout: keep what exists, fill the rest
+    out.fill(0xFF);
+    out.set(pixels.subarray(0, out.length));
+    return { out, flags };
+  }
+  for (let y = 0; y < im.h; y++) {
+    if (layout.bgra) {
+      for (let x = 0; x < im.w; x++) {
+        const s = (y * im.w + x) * 4;
+        out.set(pixels.subarray(s, s + 3), y * want.colourStride + x * 3);
+        if (hasAlpha) out[alphaAt + y * want.alphaStride + x] = pixels[s + 3];
+      }
+    } else {
+      const c = y * layout.colourStride;
+      out.set(pixels.subarray(c, c + im.w * bpp), y * want.colourStride);
+      if (hasAlpha) {
+        const a = layout.colourStride * im.h + y * layout.alphaStride;
+        out.set(pixels.subarray(a, a + im.w), alphaAt + y * want.alphaStride);
+      }
+    }
+  }
+  return { out, flags };
+}
+
+async function scan(d, progress) {
+  const view = new DataView(d.buffer, d.byteOffset, d.byteLength);
+  if (String.fromCharCode(...d.subarray(0, 4)) !== "MFU2") throw new Error("This does not look like an .mfa file.");
+  const banks = findBanks(d, view);
+  if (!banks) throw new Error("Could not find the image bank in this file.");
+  const problems = [], seen = [];
+  let checked = 0, skipped = 0, done = 0;
+  const total = banks[0].images.length + banks[1].images.length;
+  for (let b = 0; b < 2; b++) {
+    for (const im of banks[b].images) {
+      if (progress && done++ % 100 === 0) await progress(done, total);
+      const crashSize = im.w === 975 && im.h === 960;
+      if (!(im.mode in MODE_BYTES) || im.flags & 0xA7 || im.w <= 0 || im.h <= 0) {   // RLE, ACE, RGBA or unknown type
+        skipped++;
+        if (crashSize) seen.push({ bank: b, im, note: "not checked" });
+        continue;
+      }
+      checked++;
+      const r = await readPixels(d, view, im);
+      const want = expectedSize(im).total;
+      const short = r.pixels.length < want;
+      const bad = short || r.failed || (r.declared !== null && r.declared !== r.pixels.length);
+      const info = {
+        bank: b, im, want, stored: r.pixels.length, declared: r.declared, failed: r.failed,
+        layouts: short && !r.failed ? guessLayouts(im, r.pixels.length) : [], layout: null
+      };
+      if (bad) problems.push(info);
+      if (crashSize) seen.push(info);
+    }
+  }
+  chooseLayouts(problems);
+  return { banks, problems, seen, checked, skipped, tables: findFrameTables(d, view, banks[1].end) };
+}
+
+const describe = p => {
+  const im = p.im;
+  let line = (p.bank ? "image " : "icon ") + "#" + im.handle + "  " + im.w + " x " + im.h +
+    "  type " + im.mode + "  flags " + im.flags.toString(16).padStart(2, "0");
+  if (p.note) return line + "  " + p.note;
+  line += "  Fusion reads " + p.want + ", file has " + p.stored;
+  if (p.declared !== null && p.declared !== p.stored) line += " (header says " + p.declared + ")";
+  if (p.failed) line += p.stored < p.want ? "  compressed data is damaged" : "  picture complete, but the compressed data ends badly";
+  else if (p.stored < p.want) line += "  missing " + (p.want - p.stored) + "  looks like: " + (p.layout ? p.layout.name : "unknown");
+  return line;
+};
+
+function makeReport(name, length, s) {
+  const lines = [
+    "file: " + name + " (" + length + " bytes)",
+    "icons: " + s.banks[0].images.length + ", images: " + s.banks[1].images.length +
+      ", checked: " + s.checked + ", not checked: " + s.skipped,
+    "frame lists found: " + s.tables.map(t => t.count + " frames").join("; "),
+    "problem images: " + s.problems.length
+  ];
+  if (s.seen.length) lines.push("", "Images with the size from the crash (975 x 960):", ...s.seen.map(describe));
+  if (s.problems.length) lines.push("", "Problems:", ...s.problems.slice(0, 300).map(describe));
+  if (s.problems.length > 300) lines.push("... and " + (s.problems.length - 300) + " more");
+  return lines.join("\n");
+}
+
+/* Writes a new copy with the problem images rebuilt. */
+async function repair(d, s) {
+  if (s.tables.length !== 1) throw new Error("Could not identify the frame list, so no copy was made. Send me the report.");
+  const view = new DataView(d.buffer, d.byteOffset, d.byteLength);
+  const byStart = new Map(s.problems.map(p => [p.im.start, p]));
+  const parts = [];
+  let copiedTo = 0, delta = 0;
+  for (const bank of s.banks) {
+    for (const im of bank.images) {
+      const p = byStart.get(im.start);
+      if (!p) continue;
+      const r = await readPixels(d, view, im);
+      const want = expectedSize(im).total;
+      let pixels = r.pixels, flags = im.flags;
+      if (pixels.length < want) {
+        if (r.failed) pixels = new Uint8Array(want);                     // damaged beyond use: blank image
+        else ({ out: pixels, flags } = rebuild(im, pixels, p.layout));
+      }
+      let data = pixels;
+      const packed = !!(flags & 0x08);
+      if (packed) data = (await pipe(pixels, new CompressionStream("deflate"))).out;
+      const entry = new Uint8Array(36 + (packed ? 4 : 0) + data.length);
+      entry.set(d.subarray(im.start, im.start + 36));
+      const ev = new DataView(entry.buffer);
+      ev.setUint32(12, data.length + (packed ? 4 : 0), true);
+      entry[21] = flags;
+      if (packed) ev.setInt32(36, pixels.length, true);
+      entry.set(data, packed ? 40 : 36);
+      parts.push(d.subarray(copiedTo, im.start), entry);
+      copiedTo = im.start + 36 + im.size;
+      delta += entry.length - (36 + im.size);
+    }
+  }
+  const tail = d.slice(copiedTo);
+  const table = s.tables[0], tv = new DataView(tail.buffer);
+  for (let i = 0; i <= table.count; i++) {
+    const at = table.at + 4 + 4 * i - copiedTo;
+    tv.setUint32(at, tv.getUint32(at, true) + delta, true);
+  }
+  parts.push(tail);
+  let length = 0;
+  for (const part of parts) length += part.length;
+  const out = new Uint8Array(length);
+  let p = 0;
+  for (const part of parts) { out.set(part, p); p += part.length; }
+  return out;
+}
+/* CORE-END */
+
+const $ = id => document.getElementById(id);
+let current = null;
+
+async function open(file) {
+  current = null;
+  $("fix").disabled = $("copy").disabled = true;
+  $("report").value = "";
+  $("status").textContent = "Reading " + file.name + "...";
+  try {
+    const d = new Uint8Array(await file.arrayBuffer());
+    const s = await scan(d, async (n, total) => {
+      $("status").textContent = "Checking image " + n + " of " + total + "...";
+      await new Promise(r => setTimeout(r));
+    });
+    current = { d, s, name: file.name };
+    $("report").value = makeReport(file.name, d.length, s);
+    $("copy").disabled = false;
+    $("fix").disabled = s.problems.length === 0 || s.tables.length !== 1;
+    $("status").textContent = s.problems.length
+      ? s.problems.length + " problem image(s) found."
+      : "No short images found. Copy the report and send it to me.";
+  } catch (e) {
+    $("status").textContent = e.message;
+  }
+}
+
+$("pick").onchange = e => e.target.files[0] && open(e.target.files[0]);
+$("drop").ondragover = e => { e.preventDefault(); $("drop").classList.add("over"); };
+$("drop").ondragleave = () => $("drop").classList.remove("over");
+$("drop").ondrop = e => {
+  e.preventDefault();
+  $("drop").classList.remove("over");
+  if (e.dataTransfer.files[0]) open(e.dataTransfer.files[0]);
+};
+$("copy").onclick = () => { $("report").select(); document.execCommand("copy"); $("status").textContent = "Report copied."; };
+$("fix").onclick = async () => {
+  $("status").textContent = "Building the repaired copy...";
+  try {
+    const out = await repair(current.d, current.s);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([out]));
+    a.download = current.name.replace(/\.mfa$/i, "") + "-fixed.mfa";
+    a.click();
+    $("status").textContent = "Saved " + a.download + " (check your Downloads folder).";
+  } catch (e) {
+    $("status").textContent = e.message;
+  }
+};
+</script>
+</body>
+</html>
