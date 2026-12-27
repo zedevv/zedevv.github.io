@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zezuel.github.io</title>
+<link href="https://fonts.googleapis.com/css2?family=Advent+Pro:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #433b5c; color: #221c36; font: 500 18px/1.5 "Advent Pro", sans-serif; }
+header { background: #000; }
+header img { display: block; width: 100%; max-width: 1200px; margin: 0 auto; }
+nav { display: flex; flex-wrap: wrap; justify-content: space-around; border-bottom: 3px solid #c3b6e3; background: linear-gradient(#08070b, #433b5c); }
+nav a { padding: 14px 18px; color: #d6cbf0; font-size: 28px; font-style: italic; font-weight: 600; text-decoration: none; }
+nav a[aria-current] { background: #746a98; color: #fff; }
+main { flex: 1 0 auto; padding: 48px 12px; }
+.box { max-width: 900px; margin: 0 auto; background: #c3b6e3; border: 2px solid #e2daf6; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #a999d1; }
+th { background: #ab9bd3; font-style: italic; }
+td a { color: #3b2a75; font-style: italic; font-weight: 600; }
+footer { padding: 16px; color: #e2daf6; text-align: left; }
+</style>
+</head>
+<body>
+<header><img src="banner.png" alt="zezuel.github.io"></header>
+<nav></nav>
+<main><div class="box"><table></table></div></main>
+<footer>Contact Zezuel on Discord, Username is .Zezuel</footer>
+<script src="data.js"></script>
+<script>
+function link(url, text) { return url ? '<a href="' + url + '">' + text + '</a>' : 'Soon'; }
+function show() {
+  var keys = Object.keys(TABS), key = location.hash.slice(1);
+  if (!TABS[key]) key = keys[0];
+  document.querySelector("nav").innerHTML = keys.map(function (k) {
+    return '<a href="#' + k + '"' + (k === key ? ' aria-current="page"' : '') + '>' + TABS[k].title + '</a>';
+  }).join("");
+  var tab = TABS[key], web = key === "webports";
+  var head = ["Name", "Repository", web ? "Play" : "Download"];
+  var rows = tab.items.map(function (i) {
+    var last = web ? link(i.play, "Play in browser") : link(i.download, "Download");
+    return "<tr><td>" + [i.name, link(i.repo, "Repository"), last].join("</td><td>") + "</td></tr>";
+  });
+  document.querySelector("table").innerHTML = "<tr><th>" + head.join("</th><th>") + "</th></tr>" + rows.join("");
+}
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
