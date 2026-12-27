@@ -36,7 +36,7 @@ function show() {
     return '<a href="#' + k + '"' + (k === key ? ' aria-current="page"' : '') + '>' + TABS[k].title + '</a>';
   }).join("");
   var tab = TABS[key], web = key === "webports";
-  var head = ["Name", "Repository", web ? "Play" : "Download"];
+  var head = ["Name", "Source Code", web ? "Where to play" : "Download Link"];
   var rows = tab.items.map(function (i) {
     var last = web ? link(i.play, "Play in browser") : link(i.download, "Download");
     return "<tr><td>" + [i.name, link(i.repo, "Repository"), last].join("</td><td>") + "</td></tr>";
