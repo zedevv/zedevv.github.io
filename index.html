@@ -8,7 +8,7 @@
 <style>
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #433b5c; color: #221c36; font: 500 18px/1.5 "Advent Pro", sans-serif; }
 header { background: #000; }
-header img { display: block; width: 100%; max-width: 1200px; margin: 0 auto; }
+header img { display: block; width: 100%; aspect-ratio: 1920 / 548; object-fit: cover; object-position: top; }
 nav { display: flex; flex-wrap: wrap; justify-content: space-around; border-bottom: 3px solid #c3b6e3; background: linear-gradient(#08070b, #433b5c); }
 nav a { padding: 14px 18px; color: #d6cbf0; font-size: 28px; font-style: italic; font-weight: 600; text-decoration: none; }
 nav a[aria-current] { background: #746a98; color: #fff; }
@@ -22,11 +22,11 @@ footer { padding: 16px; color: #e2daf6; text-align: left; }
 </style>
 </head>
 <body>
-<header><img src="banner.png" style="width: 1920px" alt="zezuel.github.io"></header>
+<header><img src="banner.png?v=2" alt="zezuel.github.io"></header>
 <nav></nav>
 <main><div class="box"><table></table></div></main>
 <footer>Contact Zezuel on Discord, Username is .Zezuel</footer>
-<script src="data.js"></script>
+<script src="data.js?v=2"></script>
 <script>
 function link(url, text) { return url ? '<a href="' + url + '">' + text + '</a>' : 'Soon'; }
 function show() {
@@ -43,8 +43,12 @@ function show() {
   });
   document.querySelector("table").innerHTML = "<tr><th>" + head.join("</th><th>") + "</th></tr>" + rows.join("");
 }
-addEventListener("hashchange", show);
-show();
+if (typeof TABS === "undefined") {
+  document.querySelector("table").innerHTML = "<tr><td>data.js did not load. Check that it sits next to index.html and has no missing comma or bracket (F12 shows the error).</td></tr>";
+} else {
+  addEventListener("hashchange", show);
+  show();
+}
 </script>
 </body>
 </html>
