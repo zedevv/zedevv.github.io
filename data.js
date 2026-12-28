@@ -1,21 +1,24 @@
+var LINKS = [
+  { text: "My GitHub", url: "https://github.com/zezuel101" },
+  { text: "CTF Extension Source", url: "https://github.com/zezuel101/Clickteam-Extensions-SDK" },
+  { text: "MFX Fusion decompiler", url: "https://github.com/zezuel101/MFX-Constructor" }
+];
+
 var TABS = {
   webports: { title: "Webports", items: [
-    { name: "TDH", repo: "https://github.com/zezuel101/The-Desolate-Ports", play: "TDHWeb/" },
-    { name: "TDR", repo: "https://github.com/zezuel101/The-Desolate-Ports", play: "TDRWeb/" },
-    { name: "Five Nights at Candy's: Remastered", repo: "", play: "" }
+    { name: "TDH", about: "A webport of one of Scott Cawthons games; The Desolate Hope", repo: "https://github.com/zezuel101/The-Desolate-Ports", play: "TDHWeb/" },
+    { name: "TDR", about: "A webport of one of Scott Cawthons games; The Desolate Room", repo: "https://github.com/zezuel101/The-Desolate-Ports", play: "TDRWeb/" },
+    { name: "Five Nights at Candy's: Remastered", about: "Web port, coming soon.", repo: "", play: "" }
   ] },
   tools: { title: "Tools", items: [
-    { name: "MFA image checker", repo: "https://github.com/zezuel101/zezuel101.github.io/tree/main/tools", download: "downloads/mfa-image-check.zip" },
-    { name: "patch_runtime.py", repo: "https://github.com/zezuel101/zezuel101.github.io/tree/main/tools", download: "downloads/patch_runtime.zip" },
+    { name: "MFA image checker", about: "Finds images in an .mfa that are stored too short, which breaks HTML5 exports, and saves a repaired copy. Runs in your browser.", repo: "https://github.com/zezuel101/zezuel101.github.io/tree/main/tools", download: "downloads/mfa-image-check.zip" },
+    { name: "patch_runtime.py", about: " Python Script used to block CTF 2.5 from overwriting the old Runtime.js incase you have to revert along with fixing bugs found in Runtime.js", repo: "https://github.com/zezuel101/zezuel101.github.io/tree/main/tools", download: "downloads/patch_runtime.zip" },
   ] },
   extensions: { title: "CTF Extensions", items: [
-    { name: "Global Store X/gstorex", repo: "https://github.com/zezuel101/Clickteam-Extensions-SDK", download: "downloads/gstorex.zip" },
-    { name: "Ultimate Fullscreen", repo: "https://github.com/zezuel101/Clickteam-Extensions-SDK", download: "downloads/ultimatefullscreen.zip" },
-    { name: "Mouse object/kcmouse", repo: "https://github.com/zezuel101/Clickteam-Extensions-SDK", download: "downloads/kcmouse.zip" },
-    { name: "Text Blitter/txtblt", repo: "https://github.com/zezuel101/Clickteam-Extensions-SDK", download: "downloads/txtblt.zip" },
-    { name: "INIPlusPlus", repo: "https://github.com/clickteam-plugin/IniPlusPlus", download: "downloads/INI++15.zip" }
-  ] },
-  software: { title: "Software", items: [
-    { name: "MFX Constructor", repo: "https://github.com/zezuel101/MFX-Constructor", download: "downloads/MFX-Constructor.zip" },
+    { name: "Global Store X/gstorex", about: "Global lists of integers, strings, booleans and shorts, shared by every object, with saving and loading.", repo: "https://github.com/zezuel101/Clickteam-Extensions-SDK", download: "downloads/gstorex.zip" },
+    { name: "Ultimate Fullscreen", about: "Switches the game between windowed and fullscreen, with stretch options and events when it changes.", repo: "https://github.com/zezuel101/Clickteam-Extensions-SDK", download: "downloads/ultimatefullscreen.zip" },
+    { name: "Mouse object/kcmouse", about: "Reads and sets the mouse cursor's position on screen, and measures how far it has moved.", repo: "https://github.com/zezuel101/Clickteam-Extensions-SDK", download: "downloads/kcmouse.zip" },
+    { name: "Text Blitter/txtblt", about: "Draws text using bitmap fonts, with animation effects.", repo: "https://github.com/zezuel101/Clickteam-Extensions-SDK", download: "downloads/txtblt.zip" },
+    { name: "INIPlusPlus", about: "Reads and writes INI files, with search, undo/redo, compression and encryption. Source is from the clickteam-plugin project.", repo: "https://github.com/clickteam-plugin/IniPlusPlus", download: "downloads/INI++15.zip" }
   ] }
 };
