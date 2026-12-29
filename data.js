@@ -17,7 +17,7 @@ var TABS = {
   webports: { title: "Webports", items: [
     { name: "TDH", icon: "icon/tdh.png", about: "A webport of one of Scott Cawthons games; The Desolate Hope", repo: "https://github.com/zezuel101/The-Desolate-Ports", play: "TDHWeb/" },
     { name: "TDR", icon: "icon/tdr.png", about: "A webport of one of Scott Cawthons games; The Desolate Room", repo: "https://github.com/zezuel101/The-Desolate-Ports", play: "TDRWeb/" },
-    { name: "Five Nights at Candy's: Remastered", icon: "icon/fnac.png", about: "Web port, coming soon.", repo: "", play: "" }
+    { name: "Five Nights at Candy's: Remastered", icon: "icon/fnac.png", about: "work in progress :((", repo: "", play: "" }
   ] },
   tools: { title: "Tools", items: [
     { name: "MFA image checker", icon: "icon/html.png", about: "Finds images in an .mfa that are stored a couple bytes shorter than what CTF expected due to CTF running off with the data of the transparency layer, breaking HTML5 exports. Able to be opened and used in your browser.", repo: "https://github.com/zezuel101/zezuel101.github.io/tree/main/tools", download: "downloads/mfa-image-check.zip" },
