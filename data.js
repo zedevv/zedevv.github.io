@@ -29,6 +29,7 @@ var TABS = {
     { name: "Ultimate Fullscreen", icon: "icon/ultimatefullscreen.png", about: "Switches the game between windowed and fullscreen, with stretch options and events when it changes.", repo: "https://github.com/zezuel101/Clickteam-Extensions-SDK", download: "downloads/ultimatefullscreen.zip" },
     { name: "Mouse object/kcmouse", icon: "icon/kcmouse.png", about: "Reads and sets the mouse cursor's position on screen, and measures how far it has moved.", repo: "https://github.com/zezuel101/Clickteam-Extensions-SDK", download: "downloads/kcmouse.zip" },
     { name: "Text Blitter/txtblt", icon: "icon/txtblt.png", about: "Draws text using bitmap fonts, with animation effects.", repo: "https://github.com/zezuel101/Clickteam-Extensions-SDK", download: "downloads/txtblt.zip" },
-    { name: "INIPlusPlus", icon: "icon/INI++15.png", about: "Reads and writes INI files, with search, undo/redo, compression and encryption. Source is from the clickteam-plugin project.", repo: "https://github.com/clickteam-plugin/IniPlusPlus", download: "downloads/INI++15.zip" }
+    { name: "INIPlusPlus", icon: "icon/INI++15.png", about: "Reads and writes INI files, with search, undo/redo, compression and encryption. Source is from the clickteam-plugin project.", repo: "https://github.com/clickteam-plugin/IniPlusPlus", download: "downloads/INI++15.zip" },
+    { name: "Window Control/kcwctrl", icon: "icon/kcwctrl.png", about: "Allows you to control/resize the application window on your display", repo: "https://github.com/zezuel101/Clickteam-Extensions-SDK", download: "downloads/kcwctrl.zip" }
   ] }
 };
