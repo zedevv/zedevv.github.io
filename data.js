@@ -9,7 +9,7 @@ var TABS = {
     welcome: "hi! wonderful warm welcomes to my website where I put downloads for my tools, programs, webports and whatnot ;)",
     heading: "Current focus on stuff:",
     focus: [
-      "updating MFXFD so it can do its job effectively",
+      "updating MFXFD so it can do its job more effectively",
       "decompiling much more CTF extensions and transpiling them to work in HTML5",
       "making more webports! :D"
     ],
