@@ -21,6 +21,11 @@ nav a { padding: 3px 12px 5px; color: var(--menu-link); text-decoration: underli
 nav a[aria-current] { color: #fff; }
 main { flex: 1 0 auto; padding: 22px 8px 16px; }
 #links { list-style: none; margin: 0 0 16px; padding: 0; text-align: center; }
+#home { box-sizing: border-box; max-width: 806px; margin: 0 auto; padding: 2px 16px; border: 1px solid #fff; font-size: 14px; }
+#home .big { font-size: 16px; font-weight: bold; }
+#home ul { margin: 0; padding: 0; list-style: none; }
+#home li { padding-left: 1.6em; text-indent: -1.6em; }
+#home li::before { content: "\25B6\FE0E\00A0"; }
 .wrap { overflow-x: auto; }
 table { width: 100%; min-width: 640px; border-collapse: collapse; border: 1px solid var(--light); background: var(--row); color: var(--text); }
 th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line); }
@@ -41,13 +46,14 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 </header>
 <main>
   <ul id="links"></ul>
+  <div id="home" hidden></div>
   <div class="wrap"><table></table></div>
 </main>
 <footer>
   <span>Contact me on Discord! My username is .Zezuel</span>
   <span>(inspired by <a href="https://dark-wire.com/">Darkwire's site</a>)</span>
 </footer>
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
 <script>
 function link(url, text) { return url ? '<a href="' + url + '">' + text + '</a>' : 'Soon'; }
 function show() {
@@ -57,6 +63,14 @@ function show() {
     return '<a href="#' + k + '"' + (k === key ? ' aria-current="page"' : '') + '>' + TABS[k].title + '</a>';
   }).join("");
   var tab = TABS[key], web = key === "webports";
+  var home = document.getElementById("home");
+  home.hidden = !!tab.items;
+  document.querySelector(".wrap").hidden = !tab.items;
+  if (!tab.items) {
+    home.innerHTML = '<p class="big">' + tab.welcome + '</p><p class="big">' + tab.heading + '</p><ul>' +
+      tab.focus.map(function (f) { return '<li>' + f + '</li>'; }).join("") + '</ul><p>' + tab.goodbye + '</p>';
+    return;
+  }
   var rows = tab.items.map(function (i) {
     var last = web ? link(i.play, "Play in browser") : link(i.download, "Download");
     var icon = i.icon ? '<img src="' + i.icon + '" alt="">' : '';
