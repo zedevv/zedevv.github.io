@@ -25,6 +25,9 @@ main { flex: 1 0 auto; padding: 22px 8px 16px; }
 table { width: 100%; min-width: 640px; border-collapse: collapse; border: 1px solid var(--light); background: var(--row); color: var(--text); }
 th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line); }
 th { background: var(--head); font-weight: bold; white-space: nowrap; }
+th.icon, td.icon { width: 40px; padding: 2px 4px; text-align: center; }
+td.icon { background: #fff; }
+td.icon img { display: block; margin: auto; width: 32px; height: 32px; object-fit: contain; }
 th.name, td.name { width: 20%; font-weight: bold; }
 th.c, td.c { width: 12%; text-align: center; white-space: nowrap; }
 td a { color: var(--table-link); font-size: 15px; }
@@ -44,7 +47,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   <span>Contact me on Discord! My username is .Zezuel</span>
   <span>(inspired by <a href="https://dark-wire.com/">Darkwire's site</a>)</span>
 </footer>
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script>
 function link(url, text) { return url ? '<a href="' + url + '">' + text + '</a>' : 'Soon'; }
 function show() {
@@ -56,9 +59,10 @@ function show() {
   var tab = TABS[key], web = key === "webports";
   var rows = tab.items.map(function (i) {
     var last = web ? link(i.play, "Play in browser") : link(i.download, "Download");
-    return '<tr><td class="name">' + i.name + '</td><td>' + (i.about || '') + '</td><td class="c">' + link(i.repo, "Repository") + '</td><td class="c">' + last + '</td></tr>';
+    var icon = i.icon ? '<img src="' + i.icon + '" alt="">' : '';
+    return '<tr><td class="icon">' + icon + '</td><td class="name">' + i.name + '</td><td>' + (i.about || '') + '</td><td class="c">' + link(i.repo, "Repository") + '</td><td class="c">' + last + '</td></tr>';
   });
-  document.querySelector("table").innerHTML = '<tr><th class="name">Name</th><th>Description</th><th class="c">Source Code</th><th class="c">' + (web ? "Where to play" : "Download Link") + '</th></tr>' + rows.join("");
+  document.querySelector("table").innerHTML = '<tr><th class="icon">Icon</th><th class="name">Name</th><th>Description</th><th class="c">Source Code</th><th class="c">' + (web ? "Where to play" : "Download Link") + '</th></tr>' + rows.join("");
 }
 if (typeof TABS === "undefined") {
   document.querySelector("table").innerHTML = "<tr><td>data.js did not load. Check that it sits next to index.html and has no missing comma or bracket (F12 shows the error).</td></tr>";
