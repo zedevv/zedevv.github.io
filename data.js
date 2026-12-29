@@ -5,6 +5,15 @@ var LINKS = [
 ];
 
 var TABS = {
+  home: { title: "Home",
+    welcome: "hi! wonderful warm welcomes to my website where I put downloads for my tools, programs, webports and whatnot ;)",
+    heading: "Current focus on stuff:",
+    focus: [
+      "updating MFXFD so it can do its job effectively",
+      "decompiling much more CTF extensions and transpiling them to work in HTML5",
+      "making more webports! :D"
+    ],
+    goodbye: "enjoy the stay! ;))" },
   webports: { title: "Webports", items: [
     { name: "TDH", icon: "icon/tdh.png", about: "A webport of one of Scott Cawthons games; The Desolate Hope", repo: "https://github.com/zezuel101/The-Desolate-Ports", play: "TDHWeb/" },
     { name: "TDR", icon: "icon/tdr.png", about: "A webport of one of Scott Cawthons games; The Desolate Room", repo: "https://github.com/zezuel101/The-Desolate-Ports", play: "TDRWeb/" },
