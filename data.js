@@ -21,6 +21,7 @@ var TABS = {
   ] },
   tools: { title: "Tools", items: [
     { name: "MFA image checker", icon: "icon/html.png", about: "Finds images in an .mfa that are stored too short, which breaks HTML5 exports, and saves a repaired copy. Runs in your browser.", repo: "https://github.com/zezuel101/zezuel101.github.io/tree/main/tools", download: "downloads/mfa-image-check.zip" },
+    { name: "MFXFD", icon: "icon/mfxfd.png", about: "Program able to decompile .mfx files (CTF Extensions) back into their source, constantly getting updated. Check the Repository to learn how to install it.", repo: "https://github.com/zezuel101/MFX-Fusion-Decompiler", download: "downloads/MFX-Fusion-Decompiler.zip" },
     { name: "patch_runtime.py", icon: "icon/pylogo.png", about: " Python Script used to block CTF 2.5 from overwriting the old Runtime.js incase you have to revert along with fixing bugs found in Runtime.js", repo: "https://github.com/zezuel101/zezuel101.github.io/tree/main/tools", download: "downloads/patch_runtime.zip" },
   ] },
   extensions: { title: "CTF Extensions", items: [
