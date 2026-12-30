@@ -15,7 +15,7 @@ var TABS = {
       "making more stuff :DD"
     ],
     goodbye: "enjoy the stay! ;))" },
-  webports: { title: "Webports", items: [
+  webports: { title: "Ports", items: [
     { name: "TDH", icon: "icon/tdh.png", about: "A webport of one of Scott Cawthons games; The Desolate Hope", repo: "https://github.com/zezuel101/The-Desolate-Ports", play: "TDHWeb/" },
     { name: "TDR", icon: "icon/tdr.png", about: "A webport of one of Scott Cawthons games; The Desolate Room", repo: "https://github.com/zezuel101/The-Desolate-Ports", play: "TDRWeb/" },
     { name: "Five Nights at Candy's: Remastered", icon: "icon/fnac.png", about: "work in progress :((", repo: "", play: "" }
