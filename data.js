@@ -6,7 +6,7 @@ var LINKS = [
 
 var TABS = {
   home: { title: "Home",
-    welcome: "hi! wonderful warm welcomes to my website where I put downloads for my tools, programs, webports and whatnot ;)",
+    welcome: "hi! wonderful warm welcomes to my website where I put downloads for my tools, programs, ports and whatnot ;)",
     heading: "Current focus on stuff:",
   focus: [
       "updating MFXFD so it can do its job more effectively",
