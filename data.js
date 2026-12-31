@@ -11,7 +11,7 @@ var TABS = {
   focus: [
       "updating MFXFD so it can do its job more effectively",
       "decompiling much more CTF extensions and transpiling them to work in HTML5",
-      "porting Uncanny Cat Golf to the Wii",
+      "porting Uncanny Cat Golf to the Wii and Five Nights at Candys: Remastered to the web.",
       "making more stuff :DD"
     ],
     goodbye: "enjoy the stay! ;))" },
