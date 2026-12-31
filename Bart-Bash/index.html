@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bart Bash</title>
+<link rel="icon" type="image/png" href="bartbash/borticon.png">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#000}
+#stage{position:absolute;left:50%;top:50%;width:800px;height:600px;user-select:none;touch-action:none;color:#fff}
+canvas{display:block}
+.box{position:absolute;text-align:center}
+.box[hidden]{display:none}
+button{position:absolute;box-sizing:border-box;color:#ddd;font:bold 20px sans-serif;cursor:pointer;
+  border:4px solid;border-image:url(bartbash/gm8Button.png) 4 fill}
+button:hover{border-image-source:url(bartbash/gm8ButtonHover.png);color:#fff}
+button:active{border-image-source:url(bartbash/gm8ButtonPressed.png)}
+#prompt{left:240px;top:220px;width:312px;height:152px;border:4px solid;border-image:url(bartbash/gm8Window.png) 4 fill;font:20px "Times New Roman",serif}
+#prompt p{margin:34px 0}
+#prompt button{left:92px;top:100px;width:128px;height:40px}
+#over{left:208px;top:140px;width:384px;height:320px;background:rgba(0,0,0,.725);font:16px Impact,sans-serif}
+#over div{position:absolute}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas width="800" height="600"></canvas>
+  <div class="box" id="prompt"><p>click all the barts!!!!!</p><button id="start">OK</button></div>
+  <div class="box" id="over" hidden>
+    <div style="width:384px;top:18px;font-size:25px">"Eat my shirts!"</div>
+    <div style="left:184px;width:192px;top:68px">Bash Status:</div>
+    <div id="rank" style="left:184px;top:96px;width:192px;height:192px;background:url(bartbash/bortranks.png)"></div>
+    <div style="left:24px;width:150px;top:100px;font:18px 'Times New Roman',serif">Click the button to go again! Don't leave a single one alive!</div>
+    <button id="exit" style="left:40px;top:250px;width:128px;height:56px">OK</button>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const stage = $('stage'), canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d');
+const img = src => Object.assign(new Image(), {src});
+const bg = img('bartbash/bart_bg.png'), bortImg = img('bartbash/bort.png'), boom = img('bartbash/boom.png');
+const music = new Audio('bartbash/musBort.ogg'), congrats = new Audio('bartbash/bart_congrats.ogg'), lose = new Audio('bartbash/slots_bad.ogg');
+music.loop = true;
+const play = a => { a.currentTime = 0; a.play().catch(() => {}); };
+
+const randi = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const randf = (a, b) => a + Math.random() * (b - a);
+
+let barts, gameActive, round, score, bartsLeft, timeLeft, paused;
+
+function reset() {
+  barts = []; gameActive = false; round = score = bartsLeft = timeLeft = 0; paused = true;
+  $('prompt').hidden = false; $('over').hidden = true;
+}
+function startGame() {
+  gameActive = true; $('prompt').hidden = true;
+  play(music); nextRound();
+}
+function nextRound() {
+  if (!gameActive) return;
+  round++;
+  for (let i = 0; i < round * 5; i++) {
+    const speed = randi(100 + round * 30, 600 + round * 30);
+    const angle = randf(0.261, 1.309) + randi(0, 3) * Math.PI / 2;
+    barts.push({ x: randi(64, 736), y: randi(64, 536),
+      vx: speed * Math.cos(angle), vy: speed * Math.sin(angle), bashed: false, t: 0 });
+    bartsLeft++;
+  }
+  timeLeft = 30; paused = false;
+}
+function hit(b) {
+  b.bashed = true; b.t = 0;
+  play(new Audio('bartbash/bart_ow.ogg'));
+  bartsLeft--; score += 50;
+  if (bartsLeft === 0) {
+    paused = true;
+    score += Math.ceil(timeLeft) * 100;
+    congrats.onended = nextRound;
+    play(congrats);
+  }
+}
+function timeOver() {
+  gameActive = false; paused = true; music.pause(); barts = []; play(lose);
+  const rank = Math.min(6, Math.floor(score / 15000));
+  $('rank').style.backgroundPosition = `${-192 * rank}px 0`;
+  $('over').hidden = false;
+}
+
+canvas.addEventListener('pointerdown', e => {
+  const r = canvas.getBoundingClientRect();
+  const x = (e.clientX - r.left) * 800 / r.width, y = (e.clientY - r.top) * 600 / r.height;
+  barts.filter(b => !b.bashed && Math.abs(x - b.x) <= 20 && Math.abs(y - b.y) <= 32).forEach(hit);
+});
+
+function update(dt) {
+  if (!paused) {
+    timeLeft = Math.max(0, timeLeft - dt);
+    if (timeLeft === 0) timeOver();
+  }
+  for (const b of barts) {
+    if (b.bashed) { b.t += dt; continue; }
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    if (b.x < 8)   { b.x = 8;   b.vx =  Math.abs(b.vx); }
+    if (b.x > 792) { b.x = 792; b.vx = -Math.abs(b.vx); }
+    if (b.y < 16)  { b.y = 16;  b.vy =  Math.abs(b.vy); }
+    if (b.y > 584) { b.y = 584; b.vy = -Math.abs(b.vy); }
+  }
+  barts = barts.filter(b => !b.bashed || b.t < 17 / 30);
+}
+
+function label(text, x, y, color, font) {
+  ctx.font = font;
+  ctx.fillStyle = '#000'; ctx.fillText(text, x + 2, y + 2);
+  ctx.fillStyle = color;  ctx.fillText(text, x, y);
+}
+function draw() {
+  if ([bg, bortImg, boom].some(i => i.complete && !i.naturalWidth)) {
+    ctx.textAlign = 'center';
+    label('Image files missing. Unzip everything into one folder.', 400, 150, '#fff', '20px sans-serif');
+    return;
+  }
+  ctx.drawImage(bg, 0, 0, 800, 600);
+  for (const b of barts) {
+    if (b.bashed) ctx.drawImage(boom, Math.floor(b.t * 30) * 71, 0, 71, 100, b.x - 35.5, b.y - 50, 71, 100);
+    else ctx.drawImage(bortImg, b.x - 20, b.y - 30);
+  }
+  const comic = 'bold 20px "Comic Sans MS", "Comic Neue", cursive';
+  ctx.textAlign = 'left';
+  label('ROUND ' + round, 16, 32, '#ff80a0', comic);
+  label('Barts Left: ' + bartsLeft, 16, 62, '#ffff59', comic);
+  label('Score: ' + score, 16, 92, '#66d4ff', comic);
+  ctx.textAlign = 'center';
+  label(Math.ceil(timeLeft), 400, 46, '#fff', '40px Impact, sans-serif');
+}
+
+function fit() {
+  stage.style.transform = `translate(-50%,-50%) scale(${Math.min(innerWidth / 800, innerHeight / 600)})`;
+}
+let last = performance.now();
+function frame(now) {
+  update(Math.min((now - last) / 1000, 0.05)); last = now;
+  draw(); requestAnimationFrame(frame);
+}
+$('start').onclick = startGame;
+$('exit').onclick = reset;
+addEventListener('resize', fit);
+fit(); reset(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
