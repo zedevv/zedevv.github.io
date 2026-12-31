@@ -1,6 +1,6 @@
 var LINKS = [
   { text: "My GitHub", url: "https://github.com/zedevv" },
-  { text: "CTF Extension Source", url: "https://github.com/zedevv/Clickteam-Extensions-SDK" },
+  { text: "CTF Extension Source", url: "https://github.com/zedevv/CTF-Extensions-Source" },
   { text: "MFX Fusion Decompiler", url: "https://github.com/zedevv/MFX-Fusion-Decompiler" }
 ];
 
