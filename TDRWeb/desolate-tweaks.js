@@ -1,16 +1,16 @@
 (function () {
     "use strict";
 
-    var DEFAULT_VOLUME = 0.2;               // 0 = silent, 1 = as loud as the game was
+    var DEFAULT_VOLUME = 0.2;
     var STORE_KEY = "desolate-tweaks.volume";
 
     var volume = DEFAULT_VOLUME;
     try {
         var saved = parseFloat(window.localStorage.getItem(STORE_KEY));
         if (saved >= 0 && saved <= 1) volume = saved;
-    } catch (e) { /* storage blocked: keep the default */ }
+    } catch (e) {   }
 
-    var listeners = [];                     // called when the volume changes
+    var listeners = [];
 
     function setVolume(v) {
         volume = v;
@@ -18,12 +18,11 @@
         try { window.localStorage.setItem(STORE_KEY, String(v)); } catch (e) { }
     }
 
-    /* ---- Web Audio: send everything bound for the speakers through one gain node ---- */
     var AudioNodeType = window.AudioNode;
     if (AudioNodeType) {
         var connect = AudioNodeType.prototype.connect;
         var disconnect = AudioNodeType.prototype.disconnect;
-        var masters = new WeakMap();        // AudioContext -> GainNode
+        var masters = new WeakMap();
 
         var isSpeakers = function (node, target) {
             var ctx = node.context;
@@ -59,12 +58,11 @@
         };
     }
 
-    /* ---- <audio> and <video> elements ---- */
     var Media = window.HTMLMediaElement;
     var native = Media && Object.getOwnPropertyDescriptor(Media.prototype, "volume");
     if (native && native.set) {
-        var wanted = new WeakMap();         // element -> volume the game asked for
-        var viaWebAudio = new WeakSet();    // already scaled by the gain node above
+        var wanted = new WeakMap();
+        var viaWebAudio = new WeakSet();
         var hooked = new WeakSet();
         var playing = new Set();
 
@@ -78,7 +76,7 @@
             enumerable: native.enumerable,
             get: function () { return wantedFor(this); },
             set: function (v) {
-                native.set.call(this, v);   // throws on bad values, as it normally would
+                native.set.call(this, v);
                 wanted.set(this, Number(v));
                 apply(this);
             }
@@ -112,7 +110,6 @@
         listeners.push(function () { playing.forEach(apply); });
     }
 
-    /* ---- page: black background, only the game, controls in the corner ---- */
     function force(el, styles) {
         Object.keys(styles).forEach(function (k) { el.style.setProperty(k, styles[k], "important"); });
     }
@@ -121,7 +118,6 @@
         var canvas = document.getElementById("MMFCanvas") || document.querySelector("canvas");
         if (!canvas) return;
 
-        // Hide the template's header and footer, and strip the frame around the game.
         for (var el = canvas; el && el !== document.body; el = el.parentElement) {
             var parent = el.parentElement;
             Array.prototype.forEach.call(parent.children, function (other) {
@@ -139,7 +135,6 @@
         force(document.documentElement, {
             width: "100%", height: "100%", margin: "0", padding: "0", background: "#000", overflow: "hidden"
         });
-        // No CSS scaling here: Fusion does its own, and stretching the canvas would misplace clicks.
         force(canvas, { flex: "none", border: "0", padding: "0", margin: "0" });
     }
 
@@ -162,7 +157,6 @@
         slider.setAttribute("aria-label", "Volume");
         slider.style.width = "100px";
         slider.addEventListener("input", function () { setVolume(slider.value / 100); });
-        // give the keyboard back to the game
         slider.addEventListener("change", function () { slider.blur(); });
 
         var button = document.createElement("button");
@@ -184,7 +178,6 @@
         panel.appendChild(slider);
         panel.appendChild(button);
 
-        // keep clicks on the panel from also clicking in the game
         ["mousedown", "mouseup", "click", "touchstart", "touchend", "pointerdown", "pointerup"]
             .forEach(function (type) {
                 panel.addEventListener(type, function (e) { e.stopPropagation(); });
