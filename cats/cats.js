@@ -19,14 +19,14 @@
       img.src = "cats/" + name + ".png";
     });
   }
-  var names = ["rainbow"];
-  for (var i = 1; i <= 12; i++) names.push("cat" + i);
+  var names = ["rainbow2"];
+  for (var i = 1; i <= 12; i++) names.push("cat-" + i);
   Promise.all(names.map(load)).then(start, function (e) { console.warn("Cats:", e.message); });
 
   function start(images) {
     var rainbow = images[0], frames = images.slice(1), cats = [];
     var canvas = document.createElement("canvas");
-    canvas.style.cssText = "position:fixed;left:0;top:0;pointer-events:none;z-index:9999";
+    canvas.style.cssText = "position:fixed;left:0;top:0;pointer-events:none;z-index:2147483647";
     document.body.appendChild(canvas);
     var ctx = canvas.getContext("2d");
     var W = innerWidth, H = innerHeight, now = 0, last = null, pending = 0, update;
