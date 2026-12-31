@@ -20,6 +20,7 @@ var TABS = {
   webports: { title: "Ports", items: [
     { name: "TDH", icon: "icon/tdh.png", about: "A webport of one of Scott Cawthons games; The Desolate Hope", repo: "https://github.com/zedevv/The-Desolate-Ports", play: "TDHWeb/" },
     { name: "TDR", icon: "icon/tdr.png", about: "A webport of one of Scott Cawthons games; The Desolate Room", repo: "https://github.com/zedevv/The-Desolate-Ports", play: "TDRWeb/" },
+    { name: "Bart Bash", icon: "icon/bartbash.png", about: "Rewritten port of Bart Bash (Uncanny Cat Golf version) in HTML5", repo: "https://github.com/zedevv/BBHTML5", play: "Bart-Bash/" },
     { name: "Five Nights at Candy's: Remastered", icon: "icon/fnac.png", about: "work in progress :((", repo: "", play: "" }
   ] },
   tools: { title: "Tools", items: [
