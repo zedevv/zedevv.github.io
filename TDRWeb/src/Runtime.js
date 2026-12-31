@@ -1,3 +1,17 @@
+/*
+ * Parts copyright (c) 1996-2012 Clickteam. Permission is hereby granted to any person obtaining a legal copy
+ * of Clickteam Multimedia Fusion 2 to use or modify this source code for debugging, optimizing, or customizing
+ * applications created with Clickteam Multimedia Fusion 2. Any other use of this source code is prohibited.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+ * TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+ * THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+ * CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+ * DEALINGS IN THE SOFTWARE.
+ *
+ * JSZip (c) 2009-2012 Stuart Knightley <stuart [at] stuartk.com>, dual licenced under the MIT license or GPLv3.
+ * JSZip parts (c) 2011 David Duponchel <d.duponchel@gmail.com>, dual licenced under the MIT license or GPLv3.
+ * Inflate code Copyright (C) 1999 Masanao Izumo <iz@onicos.co.jp>.
+ */
 window['Runtime'] = (function Runtime(__can, __path){
 	var __scope = this;
 	var CServices = {};
@@ -84,12 +98,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 	CServices.createEllipse = function (ctx, x, y, w, h)
 	{
 		var kappa = .5522848;
-		var ox = (w / 2) * kappa, // control point offset horizontal
-			oy = (h / 2) * kappa, // control point offset vertical
-			xe = x + w,           // x-end
-			ye = y + h,           // y-end
-			xm = x + w / 2,       // x-middle
-			ym = y + h / 2;       // y-middle
+		var ox = (w / 2) * kappa,
+			oy = (h / 2) * kappa,
+			xe = x + w,
+			ye = y + h,
+			xm = x + w / 2,
+			ym = y + h / 2;
 
 		ctx.beginPath();
 		ctx.moveTo(x, ym);
@@ -145,46 +159,46 @@ window['Runtime'] = (function Runtime(__can, __path){
 	CServices.MAX_HEIGHTS = 40;
 	CServices.aHeightNormalToLF =
 		[
-			0, // 0
-			1, // 1
-			2, // 2
-			3, // 3
-			5, // 4
-			7, // 5
-			8, // 6
-			9, // 7
-			11, // 8
-			12, // 9
-			13, // 10
-			15, // 11
-			16, // 12
-			17, // 13
-			19, // 14
-			20, // 15
-			21, // 16
-			23, // 17
-			24, // 18
-			25, // 19
-			27, // 20
-			28, // 21
-			29, // 22
-			31, // 23
-			32, // 24
-			33, // 25
-			35, // 26
-			36, // 27
-			37, // 28
-			39, // 29
-			40, // 30
-			41, // 31
-			43, // 32
-			44, // 33
-			45, // 34
-			47, // 35
-			48, // 36
-			49, // 37
-			51, // 38
-			52		// 39
+			0,
+			1,
+			2,
+			3,
+			5,
+			7,
+			8,
+			9,
+			11,
+			12,
+			13,
+			15,
+			16,
+			17,
+			19,
+			20,
+			21,
+			23,
+			24,
+			25,
+			27,
+			28,
+			29,
+			31,
+			32,
+			33,
+			35,
+			36,
+			37,
+			39,
+			40,
+			41,
+			43,
+			44,
+			45,
+			47,
+			48,
+			49,
+			51,
+			52
 		];
 
 	CServices.heightNormalToLF = function (height)
@@ -219,17 +233,14 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		if (!font.isGraphic)
 			context.font = font.getFont();
-		//CServices.fontHeight = font.getHeight();
 
 		var maxHeight = 0;
 		var char10 = String.fromCharCode(10);
 		var char13 = String.fromCharCode(13);
 
-	    // Is there a "new line" character?
 		var index = s.indexOf(char10);
 		if (index >= 0)
 		{
-	        // Yes, draw lines one by one
 			var rc2 = new CRect();
 			rc2.copyRect(rc);
 			var sub;
@@ -263,7 +274,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				    index = s.indexOf(char10, prevIndex);
 				}
 				else {
-	                // Draw an empty line if the text ends with CR/LF characters
 				    h = CServices.drawIt(context, "", flags, rc2, displayArray, font);
 				    maxWidth = Math.max(maxWidth, rc2.right - rc2.left);
 				    maxHeight += h;
@@ -288,12 +298,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return maxHeight;
 		}
 
-	    // No "new line" character, draw a single line
 		maxHeight = CServices.drawIt(context, s, (flags | CServices.DT_VALIGN), rc, displayArray, font);
 		return maxHeight;
 	}
 	CServices.xPos = null;
-	//CServices.fontHeight = 0;
 	CServices.drawIt = function (context, s, flags, rc, displayArray, font)
 	{
 		if (s.length == 0)
@@ -333,18 +341,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			hCalcul++;
 		}
-		/*    if ((flags & CServices.DT_VALIGN) != 0)
-		 {
-		 if ((flags & CServices.DT_VCENTER) != 0)
-		 {
-		 y = rc.top + (rc.bottom - rc.top) / 2 - hCalcul / 2;
-		 }
-		 else if ((flags & CServices.DT_BOTTOM) != 0)
-		 {
-		 y = rc.bottom - hLine;
-		 }
-		 }
-		 */
 		var yTop = y;
 		do
 		{
@@ -497,7 +493,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		if (!font.isGraphic)
 		{
 			context.font = font.getFont();
-			//CServices.fontHeight = font.getHeight();
 			context.fillStyle = CServices.getColorString(color);
 			context.textAlign = "left";
 			context.textBaseline = "top";
@@ -613,8 +608,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		return tempDest;
 	}
 
-	// CDisplayText object
-	// --------------------------------------------------------------
 	function CDisplayText(xx, yy, s)
 	{
 		this.x = xx;
@@ -623,11 +616,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	}
 
 
-	// CFile Object 
-	// -----------------------------------------------------------------
-
-
-	// For IE9
 	var bUseAjax = false;
 	var bUseBlob = false;
 	var bUseBinaryString = false;
@@ -856,16 +844,16 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var b3 = this.readUnsignedByte();
 			if (b1 == 0xFF && b2 == 0xFE)
 			{
-				this.bUnicode = true;               // UTF16
+				this.bUnicode = true;
 				this.pointer--;
 			}
 			else if (b1 == 0xEF && b2 == 0xBB && b3 == 0xBF)
 			{
-				this.bUnicode = false;              // UTF8
+				this.bUnicode = false;
 			}
 			else
 			{
-				this.bUnicode = false;              // ASCII
+				this.bUnicode = false;
 				this.pointer -= 3;
 			}
 		},
@@ -1235,8 +1223,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	}
 
 
-	// CArrayList Object 
-	// -----------------------------------------------------------------
 	function CArrayList()
 	{
 		this.array = new Array();
@@ -1315,13 +1301,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 			if (index1 === -1 || index2 === -1)
 			 return;
 
-			// Swap the items using ES6 destructuring.
 	        [this.array[index1], this.array[index2]] = [this.array[index2], this.array[index1]];
 	    }
 	}
 
-	// CRect object
-	// -------------------------------------------------------------
 	function CRect(l, t, r, b)
 	{
 		if (l)
@@ -1382,16 +1365,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CPoint object
-	// ------------------------------------------------------------
 	function CPoint()
 	{
 		this.x = 0;
 		this.y = 0;
 	}
 
-	// CZone object
-	// ------------------------------------------------------------
 	function CZone()
 	{
 		this.x1 = 0;
@@ -1401,8 +1380,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	}
 
 
-	// CFontthis object
-	// ------------------------------------------------------------
 	function CFontInfo()
 	{
 		this.lfHeight = 12;
@@ -1433,7 +1410,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			weight = Math.min(weight, 900);
 			result += weight + " ";
 
-			var height = this.lfHeight; // CServices.heightNormalToLF(this.lfHeight);
+			var height = this.lfHeight;
 			result += height + "px ";
 			result += '"' + this.lfFaceName + '", Arial, sans-serif';
 
@@ -1483,8 +1460,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	}
 
 
-	// CIni object
-	// ------------------------------------------------------------
 	CIni.separator = "{@24}";
 	CIni.INIFLAG_UTF8 = 0x0001;
 	CIni.INIFLAG_UTF16 = 0x0002;
@@ -1540,13 +1515,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 				else
 				{
-					/*		     	var cFile=new CFile();
-					 cFile.openFile(this.currentFileName);
-					 if (cFile.getLength()==0)
-					 {
-					 cFile=null;
-					 }
-					 */
 					var cFile = null;
 					if (cFile == null)
 					{
@@ -1589,9 +1557,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 			}
 		},
-	    /**
-	     * http://www.webtoolkit.info/javascript-utf8.html
-	     */
 		decodeUtf8: function (utftext) {
 		    var string = "";
 		    var i = 0;
@@ -1710,7 +1675,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.strings.add(s);
 				s = keyName + "=" + name;
 				this.strings.add(s);
-				//            this.saveIni();
 				return;
 			}
 
@@ -1719,7 +1683,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			{
 				s = keyName + "=" + name;
 				this.strings.set(key, s);
-				//            this.saveIni();
 				return;
 			}
 
@@ -1730,13 +1693,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 				{
 					s = keyName + "=" + name;
 					this.strings.insert(key, s);
-					//	            this.saveIni();
 					return;
 				}
 			}
 			s = keyName + "=" + name;
 			this.strings.add(s);
-			//        this.saveIni();
 		},
 
 		deleteItem: function (group, item, iniName)
@@ -1765,7 +1726,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.strings.removeIndex(s);
 				while (true)
 				{
-					//s++;
 					if (s >= this.strings.size())
 					{
 						break;
@@ -1781,8 +1741,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CTextSurface
-	// -----------------------------------------------------------------
 	function CTextSurface(a, w, h)
 	{
 		this.app = a;
@@ -1805,7 +1763,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		},
 		setText:        function (text, dtflags, rectangle, font, color)
 		{
-			/* TODO : fix rect comparison */
 
 			if (text == this.lastText && dtflags == this.lastFlags
 				&& rectangle == this.lastRect && font == this.lastFont
@@ -1902,8 +1859,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// Browser detection
-	// ----------------------------------------------------------------------
 	BrowserDetect.dataBrowser =
 		[
 			{
@@ -1947,7 +1902,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				subString: "Camino",
 				identity:  "Camino"
 			},
-			{		// for newer Netscapes (6+)
+			{
 				string:    navigator.userAgent,
 				subString: "Netscape",
 				identity:  "Netscape"
@@ -1964,7 +1919,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				identity:      "Mozilla",
 				versionSearch: "rv"
 			},
-			{ 		// for older Netscapes (4-)
+			{
 				string:        navigator.userAgent,
 				subString:     "Mozilla",
 				identity:      "Netscape",
@@ -2016,27 +1971,19 @@ window['Runtime'] = (function Runtime(__can, __path){
 		];
 	function BrowserDetect()
 	{
-	    // New detection, taken from http://stackoverflow.com/questions/9847580/how-to-detect-safari-chrome-ie-firefox-and-opera-browser
 
-	    // Opera 8.0+
 	    this.isOpera = (!!window['opr'] && !!window['opr'].addons) || !!window['opera'] || navigator.userAgent.indexOf(' OPR/') >= 0;
 
-	    // Firefox 1.0+
 	    this.isFirefox = typeof InstallTrigger !== 'undefined';
 
-	    // Safari 3.0+ "[object HTMLElementConstructor]" 
 	    this.isSafari = Object.prototype.toString.call(window['HTMLElement']).indexOf('Constructor') > 0 || (function (p) { return p.toString() === "[object SafariRemoteNotification]"; })(!window['safari'] || (typeof safari !== 'undefined' && window['safari'].pushNotification));
 
-	    // Internet Explorer 6-11
-	    this.isIE = /*@cc_on!@*/false || !!document.documentMode;
+	    this.isIE =  false || !!document.documentMode;
 
-	    // Edge 20+
 	    this.isEdge = !this.isIE && !!window['StyleMedia'];
 	    
-	    // Chrome 1+
 	    this.isChrome = !!window.chrome && (!!window.chrome.webstore || !!window.chrome.runtime);
 
-		// Edge (based on chromium) detection
 		this.isEdgeChromium = this.isChrome && (navigator.userAgent.indexOf("Edg") != -1);
 		
 	    if (this.isEdgeChromium)
@@ -2054,7 +2001,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    else if (this.isSafari)
 	        this.browser = "Safari";
 
-	    // Old version
 	    else
 	        this.browser = this.searchString(BrowserDetect.dataBrowser) || "Unknown browser";
 
@@ -2089,8 +2035,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	};
 
-	// REPLACE COLOR
-	// -----------------------------------------------------
 	function CActReplaceColor()
 	{
 		this.mode = null;
@@ -2111,24 +2055,19 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			this.app = rhPtr.rhApp;
 
-			// Changement des couleurs
-			// ----------------------------------------------------------------------------
 			var oi = pHo.hoOi;
 			var poi = rhPtr.rhApp.OIList.getOIFromHandle(oi);
 			if (poi == null)
 				return;
 
-			// Get image max
 			this.dwMax = -1;
 			this.mode = 0;
 			poi.enumElements(this, null);
 
-			// Rechercher le premier
 			var pHoFirst = pHo;
 			while ((pHoFirst.hoNumPrev & 0x80000000) == 0)
 				pHoFirst = rhPtr.rhObjectList[pHoFirst.hoNumPrev & 0x7FFFFFFF];
 
-			// Parcourir la liste
 			do
 			{
 				if (pHoFirst.roc.rcImage != -1 && pHoFirst.roc.rcImage > this.dwMax)
@@ -2136,16 +2075,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 				if (pHoFirst.roc.rcOldImage != -1 && pHoFirst.roc.rcOldImage > this.dwMax)
 					this.dwMax = pHoFirst.roc.rcOldImage;
 
-				// Le dernier?
 				if ((pHoFirst.hoNumNext & 0x80000000) != 0)
 					break;
 
-				// Next OI
 				pHoFirst = rhPtr.rhObjectList[pHoFirst.hoNumNext];
 
 			} while (true);
 
-			// Allocate memory
 			this.pImages = new Array(this.dwMax + 1);
 			var n;
 			for (n = 0; n < this.dwMax + 1; n++)
@@ -2153,11 +2089,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.pImages[n] = -1;
 			}
 
-			// List all images
 			this.mode = 1;
 			poi.enumElements(this, null);
 
-			// Replace color in all images and create new images
 			var i;
 			var newImg;
 			for (i = 0; i <= this.dwMax; i++)
@@ -2169,17 +2103,14 @@ window['Runtime'] = (function Runtime(__can, __path){
 				var destImg = CServices.performReplacement(rhPtr.rhApp, sourceImg, oldColor, newColor);
 				if (destImg != null)
 				{
-					// Create new image in the bank
 					this.pImages[i] = rhPtr.rhApp.imageBank.addImage(destImg);
 				}
 			}
 
-			// Remplacer images dans les objets de m�me OI
 			pHoFirst = pHo;
 			while ((pHoFirst.hoNumPrev & 0x80000000) == 0)
 				pHoFirst = rhPtr.rhObjectList[pHoFirst.hoNumPrev & 0x7FFFFFFF];
 
-			// Parcourir la liste
 			do
 			{
 				if (pHoFirst.roc.rcImage != -1 && this.pImages[pHoFirst.roc.rcImage] != -1)
@@ -2191,10 +2122,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 					pHoFirst.roc.rcOldImage = this.pImages[pHoFirst.roc.rcOldImage];
 				}
 
-				// Le dernier?
 				if ((pHoFirst.hoNumNext & 0x80000000) != 0)
 					break;
-				// Next OI
 				pHoFirst = rhPtr.rhObjectList[pHoFirst.hoNumNext];
 
 			} while (true);
@@ -2202,11 +2131,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 			this.mode = 2;
 			poi.enumElements(this, null);
 
-			// Replace old images by new ones
 			this.mode = 3;
 			poi.enumElements(this, null);
 
-			// Mark OI to reload
 			poi.oiLoadFlags |= COI.OILF_TORELOAD;
 		},
 		enumerate:    function (num)
@@ -2287,8 +2214,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		return newImage;
 	}
 
-	// Graphic font
-	// ---------------------------------------------------------
 	CGraphicFont.FONTFLAG_ITALIC = 0x0001;
 	CGraphicFont.FONTFLAG_UNDERLINE = 0x0002;
 	CGraphicFont.FONTFLAG_BOLD = 0x0004;
@@ -2439,20 +2364,17 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// OBJECT SELECTION CLASS
-	// ------------------------------------------------------------------------------
 	function ObjectSelection(runApp)
 	{
 		this.rhPtr = runApp;
 		this.run = this.rhPtr.run;
 		this.eventProgram = this.run.rhEvtProg;
-		this.ObjectList = this.run.rhObjectList;				//get a pointer to the mmf object list
-		this.OiList = this.run.rhOiList;						//get a pointer to the mmf object info list
-		this.QualToOiList = this.eventProgram.qualToOiList;	//get a pointer to the mmf qualifier to Oi list
+		this.ObjectList = this.run.rhObjectList;
+		this.OiList = this.run.rhOiList;
+		this.QualToOiList = this.eventProgram.qualToOiList;
 	}
 	ObjectSelection.prototype =
 	{
-		//Selects *all* objects of the given object-type
 		selectAll:                 function (OiList)
 		{
 			var pObjectInfo = this.OiList[OiList];
@@ -2469,7 +2391,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		},
 
-		//Resets all objects of the given object-type
 		selectNone:                function (OiList)
 		{
 			var pObjectInfo = this.OiList[OiList];
@@ -2480,7 +2401,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pObjectInfo.oilEventCount = this.eventProgram.rh2EventCount;
 		},
 
-		//Resets the SOL and inserts only one given object
 		selectOneObject:           function (object)
 		{
 			var pObjectInfo = object.hoOiList;
@@ -2490,7 +2410,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			this.ObjectList[object.hoNumber].hoNextSelected = -1;
 		},
 
-		//Resets the SOL and inserts the given list of objects
 		selectObjects:             function (OiList, objects)
 		{
 			var pObjectInfo = this.OiList[OiList];
@@ -2516,7 +2435,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			this.ObjectList[prevNumber].hoNextSelected = -1;
 		},
 
-		//Run a custom filter on the SOL (via function callback)
 		filterObjects:             function (rdPtr, OiList, negate, filter)
 		{
 			if ((OiList & 0x8000) != 0)
@@ -2526,7 +2444,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return ((this.filterNonQualifierObjects(rdPtr, OiList, negate, filter) ? 1 : 0) ^ (negate ? 1 : 0)) != 0;
 		},
 
-		//Filter qualifier objects
 		filterQualifierObjects:    function (rdPtr, OiList, negate, filter)
 		{
 			var CurrentQualToOi = this.QualToOiList[OiList];
@@ -2547,7 +2464,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return hasSelected;
 		},
 
-		//Filter normal objects
 		filterNonQualifierObjects: function (rdPtr, OiList, negate, filter)
 		{
 			var pObjectInfo = this.OiList[OiList];
@@ -2556,10 +2472,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var hasSelected = false;
 			if (pObjectInfo.oilEventCount != this.eventProgram.rh2EventCount)
 			{
-				this.selectAll(OiList);	//The SOL is invalid, must reset.
+				this.selectAll(OiList);
 			}
 
-			//If SOL is empty
 			if (pObjectInfo.oilNumOfSelected <= 0)
 			{
 				return false;
@@ -2605,12 +2520,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return hasSelected;
 		},
 
-		//Return the number of selected objects for the given object-type
 		getNumberOfSelected:       function (OiList)
 		{
 			if ((OiList & 0x8000) != 0)
 			{
-				OiList &= 0x7FFF;	//Mask out the qualifier part
+				OiList &= 0x7FFF;
 				var numberSelected = 0;
 
 				var CurrentQualToOi = this.QualToOiList[OiList];
@@ -2638,7 +2552,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			if ((OiList & 0x8000) != 0)
 			{
-				OiList &= 0x7FFF;	//Mask out the qualifier part
+				OiList &= 0x7FFF;
 				var CurrentQualToOi = this.QualToOiList[OiList];
 
 				var i = 0;
@@ -2657,7 +2571,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return (obj.hoOi == this.OiList[OiList].oilOi);
 		},
 
-		//Returns the object-info structure from a given object-type
 		GetOILFromOI:   function (Oi)
 	    {
 	        var i;
@@ -2672,22 +2585,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 	}
 
 
-	// function decode_b64(d,b,c,u,r,q,x){b="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";for(r=q=x='';c=d.charAt(x++);~c&&(u=q%4?u*64+c:c,q++%4)?r+=String.fromCharCode(255&u>>(-2*q&6)):0)c=b.indexOf(c);return r}
-	// function encode_b64(a,b,c,d,e,f){b="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";c="=";for(d=f='';e&=3,a.charAt(d++)||(b='=',e);f+=b.charAt(63&c>>++e*2))c=c<<8|a.charCodeAt(d-=!e);return f}
-
-
-	//----------------------------------------------------------------------------------
-	//
-	// CTokenizer
-	//
-	//----------------------------------------------------------------------------------
 	function CTokenizer(text, delimiter) {
 	    this.tokens = new CArrayList();
 
 	    var oldPos = 0;
 	    var pos = text.indexOf(delimiter);
 
-	    // Special case: if delimiter = \n, then remove \r from end of tokens
 	    if (delimiter.length == 1 && delimiter.charCodeAt(0) == 10) {
 	        while (pos >= 0) {
 	            if (pos > oldPos) {
@@ -2740,26 +2643,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    }
 	}
 
-	// CAct object
-	// ----------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 * 
-	 * Permission is hereby granted to any person obtaining a legal copy 
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for 
-	 * debugging, optimizing, or customizing applications created with 
-	 * Clickteam Multimedia Fusion 2. 
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 	CAct.ACTFLAGS_REPEAT = 0x0001;
 	CAct.ACT_EXTSETFRICTION = (68 << 8);
 	CAct.ACT_EXTSETELASTICITY = (69 << 8);
@@ -2799,7 +2682,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			case ((0 << 16) | 0xFFFF):
 				act = new ACT_SKIP();
 				break;
-			case ((1 << 16) | 0xFFFF):		// ACT_SKIPMONITOR			
+			case ((1 << 16) | 0xFFFF):
 				act = new ACT_SKIP();
 				break;
 			case ((3 << 16) | 0xFFFF):
@@ -2925,7 +2808,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			case ((17 << 16) | 0xFFFE):
 				act = new ACT_SETCHANNELVOL();
 				break;
-			case ((18 << 16) | 0xFFFE):				// SETCHANNELPAN
+			case ((18 << 16) | 0xFFFE):
 				act = new ACT_SKIP();
 				break;
 			case ((19 << 16) | 0xFFFE):
@@ -3039,7 +2922,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			case ((31 << 16) | 0xFFFD):
 				act = new ACT_PLAYDEMO();
 				break;
-			case ((32 << 16) | 0xFFFD): 		// ACT_SETFRAMEEFFECT				
+			case ((32 << 16) | 0xFFFD):
 				act = new ACT_SKIP();
 				break;
 			case ((33 << 16) | 0xFFFD):
@@ -3048,13 +2931,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 			case ((34 << 16) | 0xFFFD):
 				act = new ACT_SKIP();
 				break;
-			case ((35 << 16) | 0xFFFD):			// ACT_SETFRAMEALPHACOEF			
+			case ((35 << 16) | 0xFFFD):
 				act = new ACT_SKIP();
 				break;
-			case ((36 << 16) | 0xFFFD): 		// ACT_SETFRAMERGBCOEF				
+			case ((36 << 16) | 0xFFFD):
 				act = new ACT_SKIP();
 				break;
-		    case ((37 << 16) | 0xFFFD): 		// ACT_SETSTRETCHRESAMPLING
+		    case ((37 << 16) | 0xFFFD):
 		        act = new ACT_SETSTRETCHRESAMPLING();
 		        break;
 		    case ((0 << 16) | 0xFFFC):
@@ -3238,7 +3121,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				act = new ACT_CCASETHEIGHT();
 				break;
 
-			    // Actions pour les objets extensions 
 			default:
 			{
 				switch (c & 0xFFFF0000)
@@ -3436,13 +3318,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 					case (61 << 16):
 						act = new ACT_EXTMOVETOLAYER();
 						break;
-					case (62 << 16):				//  ACT_EXTADDTODEBUGGER		
+					case (62 << 16):
 						act = new ACT_SKIP();
 						break;
 					case (63 << 16):
 						act = new ACT_EXTSETEFFECT();
 						break;
-					case (64 << 16):  //  ACT_EXTSETEFFECTPARAM
+					case (64 << 16):
 						act = new ACT_SKIP();
 						break;
 					case (65 << 16):
@@ -3451,7 +3333,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 					case (66 << 16):
 						act = new ACT_EXTSETRGBCOEF();
 						break;
-					case (67 << 16):  // ACT_EXTSETEFFECTPARAMTEXTURE
+					case (67 << 16):
 						act = new ACT_SKIP();
 						break;
 					case (68 << 16):
@@ -3507,13 +3389,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 			act.evtNParams = app.file.readAByte();
 			act.evtDefType = app.file.readAByte();
 
-	        // Extra common action? read subaction number and skip parameter
 			var subaction = 0;
 			if (bExtra) {
 			    act.evtNParams--;
 			    var paramstart = app.file.getFilePointer();
 			    var paramsize = app.file.readAShort();
-			    var paramcode = app.file.readAShort();      // PARAM_SUBACTION
+			    var paramcode = app.file.readAShort();
 			    subaction = app.file.readAShort();
 			    app.file.seek(paramstart + paramsize);
 			}
@@ -3531,7 +3412,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			if (subaction != 0) {
 			    var newAct = null;
 			    switch (subaction) {
-	            // Set flag by expression
 			        case 1:
 			            newAct = new ACT_EXTSETFLAGBYEXP();
 	                    break;
@@ -3552,7 +3432,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			    }
 			}
 
-			// Optimization of operations on global values for constant values
 			if (bSetVarGConst || bAddVarGConst || bSubVarGConst)
 	        {
 		        var pParam = act.evtParams[0];
@@ -3562,18 +3441,14 @@ window['Runtime'] = (function Runtime(__can, __path){
 		        act.value = pExp1.tokens[0].value;
 			}
 
-		    // Optimization of operations on alterable values for constant values
 			if (bExtSetVar || bExtAddVar || bExtSubVar) {
 			    var newAct = null;
 			    var pParam = act.evtParams[0];
 			    if (pParam.code != 53) {
-			        // Value number = constant
 			        var num = pParam.value;
 
-			        // Parameter = simple constant?
 			        var pExp1 = act.evtParams[1];
 			        if (num >= 0 && pExp1.tokens.length == 2 && (pExp1.tokens[1].code <= 0 || pExp1.tokens[1].code >= 0x00140000)) {
-			            // INT
 			            if (pExp1.tokens[0].code == ((0 << 16) | 65535) || pExp1.tokens[0].code == ((23 << 16) | 65535)) {
 			                if (bExtSetVar) {
 			                    newAct = new ACT_EXTSETVARCONST();
@@ -3607,11 +3482,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 			    }
 			}
 
-		    // Optimization of operations on alterable flags for constant flag numbers
 			if (bExtSetFlag || bExtClrFlag || bExtChgFlag) {
 			    var newAct = null;
 
-			    // Flag number = simple constant?
 			    var pExp = act.evtParams[0];
 			    if (pExp.tokens.length == 2 && (pExp.tokens[1].code <= 0 || pExp.tokens[1].code >= 0x00140000) && pExp.tokens[0].code == ((0 << 16) | 65535)) {
 			        if (bExtSetFlag) {
@@ -3665,10 +3538,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 		}
 	}
-	// CUT
 
-	// System object
-	// ------------------------------------------------------------------
 	function ACT_ADDVARG()
 	{
 	}
@@ -3696,7 +3566,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.addGlobalValueAt(this.num, this.value);
 		}
 	}
-	// CUT
 
 	function ACT_GRPACTIVATE()
 	{
@@ -3806,7 +3675,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return evg;
 		}
 	}
-	// CUT
 
 	function ACT_GRPDEACTIVATE()
 	{
@@ -3879,7 +3747,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return evg;
 		}
 	}
-	// CUT
 
 	function ACT_RANDOMIZE()
 	{
@@ -3892,7 +3759,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh3Graine = seed;
 		}
 	}
-	// CUT
 
 	function ACT_SETGLOBALSTRING()
 	{
@@ -3911,7 +3777,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.setGlobalStringAt(num, string);
 		}
 	}
-	// CUT
 
 	function ACT_SETLOOPINDEX()
 	{
@@ -3948,7 +3813,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_SETVARG()
 	{
@@ -3978,7 +3842,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.setGlobalValueAt(this.num, this.value);
 		}
 	}
-	// CUT
 
 	function ACT_STOPLOOP()
 	{
@@ -4010,7 +3873,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_SUBVARG()
 	{
@@ -4040,7 +3902,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.addGlobalValueAt(this.num, -this.value);
 		}
 	}
-	// CUT
 
 	function ACT_STARTLOOP()
 	{
@@ -4053,7 +3914,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var name;
 			var number;
 
-			// Accelerated handling
 			if (rhPtr.rhEvtProg.complexOnLoop == false && rhPtr.rh4PosOnLoop != null)
 	        {
 	            var loopNumber = this.evtParams[0].fastFastLoop;
@@ -4077,7 +3937,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                var infoLoop = rhPtr.rh4PosOnLoop[loopNumber - 1];
 				    if (infoLoop.m_bOR == false)
 				    {
-					    //name = infoLoop.name;
 					    number = Math.floor(rhPtr.get_EventExpressionInt(this.evtParams[1]));
 
 					    var pLoop = rhPtr.rh4FastLoops.get(infoLoop.fastLoopIndex);
@@ -4108,13 +3967,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 					    rhPtr.rh4CurrentFastLoop = save;
 					    rhPtr.rhEvtProg.rh2ActionOn = true;
 
-	    //				rhPtr.rh4FastLoops.removeIndex(index);
 					    return;
 	                }
 	            }
 			}
 
-			// Normal handling
 	        if ( !gotNameExp )
 	            name = rhPtr.get_EventExpressionString(this.evtParams[0]);
 			if (name.length == 0)
@@ -4146,16 +4003,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 				if (bInfinite)
 					number = pLoop.index + 10;
 			}
-			//			rhPtr.rhEvtProg.rhEventGroup=eventGroup;
 			rhPtr.rhEvtProg.rh2ActionLoopCount = actionLoopCount;
 			rhPtr.rhEvtProg.rh2ActionLoop = actionLoop;
 			rhPtr.rh4CurrentFastLoop = save;
 			rhPtr.rhEvtProg.rh2ActionOn = true;
 
-			//rhPtr.rh4FastLoops.removeIndex(index);
 		}
 	}
-	// CUT
 
 	function ACT_EXECUTECHILDEVENTS()
 	{
@@ -4166,11 +4020,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        rhPtr.rhEvtProg.childEventParam = this.evtParams[0];
 	    }
 	}
-	// CUT
 
 
-	// Keyboard object
-	// ------------------------------------------------------------------
 	function ACT_HIDECURSOR()
 	{
 	}
@@ -4182,7 +4033,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.hideMouse();
 		}
 	}
-	// CUT
 
 	function ACT_SHOWCURSOR()
 	{
@@ -4195,10 +4045,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.showMouse();
 		}
 	}
-	// CUT
 
-	// Speaker object
-	// ------------------------------------------------------------------
 	function ACT_LOCKCHANNEL()
 	{
 	}
@@ -4210,7 +4057,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.soundPlayer.lockChannel(channel - 1);
 		}
 	}
-	// CUT
 
 	function ACT_PAUSEALLCHANNELS()
 	{
@@ -4222,7 +4068,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.soundPlayer.pause();
 		}
 	}
-	// CUT
 
 	function ACT_PAUSECHANNEL()
 	{
@@ -4235,7 +4080,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.soundPlayer.pauseChannel(channel - 1);
 		}
 	}
-	// CUT
 
 	function ACT_PAUSESAMPLE()
 	{
@@ -4246,7 +4090,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			var p = this.evtParams[0];
 			var nSound = -1;
-		    // PARAM_EXPSTRING?
 			if (p.code == 45) {
 			    var name = rhPtr.get_EventExpressionString(p);
 			    nSound = rhPtr.rhApp.soundBank.getSoundHandleFromName(name);
@@ -4258,7 +4101,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			    rhPtr.rhApp.soundPlayer.pauseSample(nSound);
 		}
 	}
-	// CUT
 
 	function ACT_PLAYCHANNEL()
 	{
@@ -4271,7 +4113,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var channel = rhPtr.get_EventExpressionInt(this.evtParams[1]);
 			var bPrio = false;
 			var nSound = -1;
-		    // PARAM_EXPSTRING?
 			if (p.code == 45) {
 			    var name = rhPtr.get_EventExpressionString(p);
 			    nSound = rhPtr.rhApp.soundBank.getSoundHandleFromName(name);
@@ -4284,7 +4125,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			    rhPtr.rhApp.soundPlayer.play(nSound, 1, channel - 1, bPrio, -1, 0);
 		}
 	}
-	// CUT
 
 	function ACT_PLAYLOOPCHANNEL()
 	{
@@ -4296,7 +4136,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var p = this.evtParams[0];
 			var bPrio = false;
 			var nSound = -1;
-		    // PARAM_EXPSTRING?
 			if (p.code == 45) {
 			    var name = rhPtr.get_EventExpressionString(p);
 			    nSound = rhPtr.rhApp.soundBank.getSoundHandleFromName(name);
@@ -4311,7 +4150,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            rhPtr.rhApp.soundPlayer.play(nSound, nLoops, channel - 1, bPrio, -1, 0);
 		}
 	}
-	// CUT
 
 	function ACT_PLAYLOOPSAMPLE()
 	{
@@ -4324,7 +4162,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var nLoops = rhPtr.get_EventExpressionInt(this.evtParams[1]);
 			var bPrio = false;
 			var nSound = -1;
-		    // PARAM_EXPSTRING?
 			if (p.code == 45) {
 			    var name = rhPtr.get_EventExpressionString(p);
 			    nSound = rhPtr.rhApp.soundBank.getSoundHandleFromName(name);
@@ -4337,7 +4174,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            rhPtr.rhApp.soundPlayer.play(nSound, nLoops, -1, bPrio, -1, 0);
 		}
 	}
-	// CUT
 
 	function ACT_PLAYSAMPLE()
 	{
@@ -4349,7 +4185,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		    var p = this.evtParams[0];
 		    var bPrio = false;
 		    var nSound = -1;
-		    // PARAM_EXPSTRING?
 		    if (p.code == 45) {
 		        var name = rhPtr.get_EventExpressionString(p);
 		        nSound = rhPtr.rhApp.soundBank.getSoundHandleFromName(name);
@@ -4362,7 +4197,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            rhPtr.rhApp.soundPlayer.play(nSound, 1, -1, bPrio, -1, 0);
 		}
 	}
-	// CUT
 
 	function ACT_PLAYSAMPLE2() {
 	}
@@ -4372,7 +4206,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            var p = this.evtParams[0];
 	            var bPrio = false;
 	            var nSound = -1;
-	            // PARAM_EXPSTRING?
 	            if (p.code == 45) {
 	                var name = rhPtr.get_EventExpressionString(p);
 	                nSound = rhPtr.rhApp.soundBank.getSoundHandleFromName(name);
@@ -4383,17 +4216,14 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            }
 	            if (nSound >= 0) {
 
-	                // Get all params
 	                var channel = rhPtr.get_EventExpressionInt(this.evtParams[1]);
 	                var nLoops = rhPtr.get_EventExpressionInt(this.evtParams[2]);
 	                var nVolume = rhPtr.get_EventExpressionInt(this.evtParams[3]);
-	                //var pan = rhPtr.get_EventExpressionInt(this.evtParams[4]);  // not modifiable in this runtime
 	                var freq = rhPtr.get_EventExpressionInt(this.evtParams[5]);
 	                rhPtr.rhApp.soundPlayer.play(nSound, nLoops, channel - 1, bPrio, nVolume, freq);
 	            }
 	        }
 	    }
-	// CUT
 
 	function ACT_RESUMEALLCHANNELS()
 	{
@@ -4405,7 +4235,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.soundPlayer.resume();
 		}
 	}
-	// CUT
 
 	function ACT_RESUMECHANNEL()
 	{
@@ -4418,7 +4247,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.soundPlayer.resumeChannel(channel - 1);
 		}
 	}
-	// CUT
 
 	function ACT_RESUMESAMPLE()
 	{
@@ -4429,7 +4257,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			var p = this.evtParams[0];
 			var nSound = -1;
-		    // PARAM_EXPSTRING?
 			if (p.code == 45) {
 			    var name = rhPtr.get_EventExpressionString(p);
 			    nSound = rhPtr.rhApp.soundBank.getSoundHandleFromName(name);
@@ -4441,7 +4268,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			    rhPtr.rhApp.soundPlayer.resumeSample(nSound);
 		}
 	}
-	// CUT
 
 	function ACT_SETCHANNELPOS()
 	{
@@ -4456,7 +4282,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.rhApp.soundPlayer.setPositionChannel(channel - 1, position);
 		}
 	}
-	// CUT
 
 	function ACT_SETCHANNELFREQ()
 	{
@@ -4471,7 +4296,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.rhApp.soundPlayer.setFrequencyChannel(channel - 1, freq);
 		}
 	}
-	// CUT
 
 	function ACT_SETCHANNELVOL()
 	{
@@ -4486,7 +4310,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.rhApp.soundPlayer.setVolumeChannel(channel - 1, volume);
 		}
 	}
-	// CUT
 
 	function ACT_SETSAMPLEMAINVOL()
 	{
@@ -4500,7 +4323,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.rhApp.soundPlayer.setMainVolume(volume);
 		}
 	}
-	// CUT
 
 	function ACT_SETSAMPLEPOS()
 	{
@@ -4511,7 +4333,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			var p = this.evtParams[0];
 			var nSound = -1;
-		    // PARAM_EXPSTRING?
 			if (p.code == 45) {
 			    var name = rhPtr.get_EventExpressionString(p);
 			    nSound = rhPtr.rhApp.soundBank.getSoundHandleFromName(name);
@@ -4524,7 +4345,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.rhApp.soundPlayer.setPositionSample(nSound, position);
 		}
 	}
-	// CUT
 
 	function ACT_SETSAMPLEFREQ()
 	{
@@ -4535,7 +4355,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 		    var p = this.evtParams[0];
 		    var nSound = -1;
-		    // PARAM_EXPSTRING?
 		    if (p.code == 45) {
 		        var name = rhPtr.get_EventExpressionString(p);
 		        nSound = rhPtr.rhApp.soundBank.getSoundHandleFromName(name);
@@ -4548,7 +4367,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.rhApp.soundPlayer.setFrequencySample(nSound, freq);
 		}
 	}
-	// CUT
 
 	function ACT_SETSAMPLEVOL()
 	{
@@ -4559,7 +4377,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 		    var p = this.evtParams[0];
 		    var nSound = -1;
-		    // PARAM_EXPSTRING?
 		    if (p.code == 45) {
 		        var name = rhPtr.get_EventExpressionString(p);
 		        nSound = rhPtr.rhApp.soundBank.getSoundHandleFromName(name);
@@ -4572,7 +4389,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.rhApp.soundPlayer.setVolumeSample(nSound, volume);
 		}
 	}
-	// CUT
 
 	function ACT_STOPCHANNEL()
 	{
@@ -4585,7 +4401,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.soundPlayer.stopChannel(channel - 1);
 		}
 	}
-	// CUT
 
 	function ACT_STOPSAMPLE()
 	{
@@ -4597,7 +4412,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.soundPlayer.stopAllSounds();
 		}
 	}
-	// CUT
 
 	function ACT_STOPSPESAMPLE()
 	{
@@ -4608,7 +4422,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			var p = this.evtParams[0];
 			var nSound = -1;
-		    // PARAM_EXPSTRING?
 			if (p.code == 45) {
 			    var name = rhPtr.get_EventExpressionString(p);
 			    nSound = rhPtr.rhApp.soundBank.getSoundHandleFromName(name);
@@ -4620,7 +4433,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			    rhPtr.rhApp.soundPlayer.stopSample(nSound);
 		}
 	}
-	// CUT
 
 	function ACT_UNLOCKCHANNEL()
 	{
@@ -4633,10 +4445,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.soundPlayer.unlockChannel(channel - 1);
 		}
 	}
-	// CUT
 
-	// String object
-	// ------------------------------------------------------------------
 	function ACT_STRDESTROY()
 	{
 	}
@@ -4661,7 +4470,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_STRDISPLAY()
 	{
@@ -4674,7 +4482,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.txtDoDisplay(this, p.value);
 		}
 	}
-	// CUT
 
 	function ACT_STRDISPLAYDURING()
 	{
@@ -4689,7 +4496,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			{
 				var p2 = this.evtParams[2];
 				var hoPtr = rhPtr.rhObjectList[num];
-				if (p2.code == 2)        // PARAM_TIME
+				if (p2.code == 2)
 				{
 					hoPtr.ros.rsFlash = p2.timer;
 					hoPtr.ros.rsFlashCpt = p2.timer;
@@ -4702,7 +4509,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_STRDISPLAYSTRING()
 	{
@@ -4718,7 +4524,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_STRNEXT()
 	{
@@ -4735,7 +4540,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_STRPREV()
 	{
@@ -4754,7 +4558,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_STRSET()
 	{
@@ -4775,7 +4578,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_STRSETCOLOUR()
 	{
@@ -4799,7 +4601,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_STRSETSTRING()
 	{
@@ -4820,10 +4621,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
-	// Counter object
-	// ------------------------------------------------------------------
 	function ACT_CADDVALUE()
 	{
 	}
@@ -4838,7 +4636,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.cpt_Add(pValue);
 		}
 	}
-	// CUT
 
 	function ACT_CSETCOLOR1()
 	{
@@ -4863,7 +4660,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.cpt_SetColor1(color);
 		}
 	}
-	// CUT
 
 	function ACT_CSETCOLOR2()
 	{
@@ -4888,7 +4684,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.cpt_SetColor2(color);
 		}
 	}
-	// CUT
 
 	function ACT_CSETMAX()
 	{
@@ -4905,7 +4700,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.cpt_SetMax(pValue);
 		}
 	}
-	// CUT
 
 	function ACT_CSETMIN()
 	{
@@ -4922,7 +4716,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.cpt_SetMin(pValue);
 		}
 	}
-	// CUT
 
 	function ACT_CSETVALUE()
 	{
@@ -4940,7 +4733,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.cpt_Change(pValue);
 		}
 	}
-	// CUT
 
 	function ACT_CSUBVALUE()
 	{
@@ -4957,10 +4749,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.cpt_Sub(pValue);
 		}
 	}
-	// CUT
 
-	// Sub-application object
-	// ------------------------------------------------------------------
 	function ACT_CCAENDAPP()
 	{
 	}
@@ -4974,7 +4763,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.endApp();
 		}
 	}
-	// CUT
 
 	function ACT_CCAHIDE()
 	{
@@ -4989,7 +4777,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.hide();
 		}
 	}
-	// CUT
 
 	function ACT_CCAJUMPFRAME()
 	{
@@ -5006,7 +4793,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.jumpFrame(frame);
 		}
 	}
-	// CUT
 
 	function ACT_CCANEXTFRAME()
 	{
@@ -5021,7 +4807,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.nextFrame();
 		}
 	}
-	// CUT
 
 	function ACT_CCAPAUSEAPP()
 	{
@@ -5036,7 +4821,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.pause();
 		}
 	}
-	// CUT
 
 	function ACT_CCAPREVIOUSFRAME()
 	{
@@ -5051,7 +4835,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.previousFrame();
 		}
 	}
-	// CUT
 
 	function ACT_CCARESTARTAPP()
 	{
@@ -5066,7 +4849,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.restartApp();
 		}
 	}
-	// CUT
 
 	function ACT_CCARESTARTFRAME()
 	{
@@ -5081,7 +4863,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.restartFrame();
 		}
 	}
-	// CUT
 
 	function ACT_CCARESUMEAPP()
 	{
@@ -5096,7 +4877,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.resume();
 		}
 	}
-	// CUT
 
 	function ACT_CCASETWIDTH()
 	{
@@ -5112,7 +4892,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.setWidth(width);
 		}
 	}
-	// CUT
 
 	function ACT_CCASETHEIGHT()
 	{
@@ -5128,7 +4907,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.setHeight(height);
 		}
 	}
-	// CUT
 
 	function ACT_CCASETGLOBALSTRING()
 	{
@@ -5147,7 +4925,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.setGlobalString(number, s);
 		}
 	}
-	// CUT
 
 	function ACT_CCASETGLOBALVALUE()
 	{
@@ -5166,7 +4943,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.setGlobalValue(number, value);
 		}
 	}
-	// CUT
 
 	function ACT_CCASHOW()
 	{
@@ -5181,11 +4957,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.show();
 		}
 	}
-	// CUT
 
 
-	// Player object
-	// ------------------------------------------------------------------
 	function ACT_ADDLIVES()
 	{
 	}
@@ -5199,7 +4972,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.actPla_FinishLives(joueur, value);
 		}
 	}
-	// CUT
 
 	function ACT_NOINPUT()
 	{
@@ -5211,7 +4983,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh2InputMask[this.evtOi] = 0;
 		}
 	}
-	// CUT
 
 	function ACT_RESTINPUT()
 	{
@@ -5223,7 +4994,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh2InputMask[this.evtOi] = 0xFF;
 		}
 	}
-	// CUT
 
 	function ACT_SETINPUT()
 	{
@@ -5244,7 +5014,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		}
 	}
-	// CUT
 
 	function ACT_SETINPUTKEY()
 	{
@@ -5263,7 +5032,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.pcCtrlKeys[joueur * CRunApp.MAX_KEY + touche] = key;
 		}
 	}
-	// CUT
 
 	function ACT_SETLIVES()
 	{
@@ -5277,7 +5045,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.actPla_FinishLives(joueur, value);
 		}
 	}
-	// CUT
 
 	function ACT_SETPLAYERNAME()
 	{
@@ -5293,7 +5060,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.playerNames[joueur] = pString;
 		}
 	}
-	// CUT
 
 	function ACT_SETSCORE()
 	{
@@ -5310,7 +5076,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.update_PlayerObjects(joueur, COI.OBJ_SCORE, scores[joueur]);
 		}
 	}
-	// CUT
 
 	function ACT_SUBLIVES()
 	{
@@ -5325,7 +5090,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.actPla_FinishLives(joueur, value);
 		}
 	}
-	// CUT
 
 	function ACT_SUBSCORE()
 	{
@@ -5343,7 +5107,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.update_PlayerObjects(joueur, COI.OBJ_SCORE, scores[joueur]);
 		}
 	}
-	// CUT
 
 	function ACT_ADDSCORE()
 	{
@@ -5359,11 +5122,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.update_PlayerObjects(joueur, COI.OBJ_SCORE, scores[joueur]);
 		}
 	}
-	// CUT
 
 
-	// Timer object
-	// -------------------------------------------------------------------
 	function ACT_EVENTAFTER()
 	{
 	}
@@ -5396,7 +5156,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pEvent.next = null;
 		}
 	}
-	// CUT
 
 	function ACT_NEVENTSAFTER()
 	{
@@ -5440,7 +5199,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pEvent.name = pName;
 		}
 	}
-	// CUT
 
 	function ACT_SETTIMER()
 	{
@@ -5462,10 +5220,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhEvtProg.restartTimerEvents();
 		}
 	}
-	// CUT
 
-	// Storyboard object
-	// -------------------------------------------------------------------
 	function ACT_CDISPLAY()
 	{
 	}
@@ -5479,7 +5234,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.setDisplay(pInfo.x, pInfo.y, pInfo.layer, 3);
 		}
 	}
-	// CUT
 
 	function ACT_CDISPLAYX()
 	{
@@ -5492,7 +5246,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.setDisplay(x, 0, -1, 1);
 		}
 	}
-	// CUT
 
 	function ACT_CDISPLAYY()
 	{
@@ -5505,7 +5258,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.setDisplay(0, y, -1, 2);
 		}
 	}
-	// CUT
 
 	function ACT_SETFRAMEBDKCOLOR()
 	{
@@ -5515,7 +5267,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 		execute: function (rhPtr)
 		{
 			var color;
-			if (this.evtParams[0].code == 24)		// PARAM_COLOUR
+			if (this.evtParams[0].code == 24)
 				color = this.evtParams[0].color;
 			else
 			{
@@ -5526,7 +5278,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.frameColor = color;
 		}
 	}
-	// CUT
 
 	function ACT_CDISPLAYY()
 	{
@@ -5539,7 +5290,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.setDisplay(0, y, -1, 2);
 		}
 	}
-	// CUT
 
 	function ACT_DELALLCREATEDBKD()
 	{
@@ -5552,7 +5302,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.deleteAllBackdrop2(layer);
 		}
 	}
-	// CUT
 
 	function ACT_DELCREATEDBKDAT()
 	{
@@ -5569,7 +5318,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.deleteBackdropAt(layer, x, y, bFineDetection);
 		}
 	}
-	// CUT
 
 	function ACT_ENDGAME()
 	{
@@ -5585,7 +5333,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_GOLEVEL()
 	{
@@ -5615,7 +5362,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.subAppStopped = true;
 		}
 	}
-	// CUT
 
 	function ACT_NEXTLEVEL()
 	{
@@ -5628,7 +5374,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.subAppStopped = true;
 		}
 	}
-	// CUT
 
 	function ACT_PAUSEKEY()
 	{
@@ -5641,7 +5386,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhQuit = CRun.LOOPEXIT_PAUSEGAME;
 		}
 	}
-	// CUT
 
 	function ACT_SETFRAMERATE()
 	{
@@ -5654,7 +5398,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.gaFrameRate = rate;
 		}
 	}
-	// CUT
 
 	function ACT_SETVSYNCON()
 	{
@@ -5666,7 +5409,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.gaNewFlags |= CRunApp.GANF_VSYNC;
 		}
 	}
-	// CUT
 
 	function ACT_SETVSYNCOFF()
 	{
@@ -5678,7 +5420,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.gaNewFlags &= ~CRunApp.GANF_VSYNC;
 		}
 	}
-	// CUT
 
 	function ACT_FULLSCREENMODE()
 	{
@@ -5690,7 +5431,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.enterFullScreen();
 		}
 	}
-	// CUT
 
 	function ACT_WINDOWEDMODE()
 	{
@@ -5702,7 +5442,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhApp.exitFullScreen();
 		}
 	}
-	// CUT
 
 	function ACT_PAUSEANYKEY()
 	{
@@ -5715,7 +5454,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhQuit = CRun.LOOPEXIT_PAUSEGAME;
 		}
 	}
-	// CUT
 
 	function ACT_PLAYDEMO()
 	{
@@ -5724,22 +5462,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 	{
 		execute: function (rhPtr)
 		{
-			// TODO		
-			/*		var pFilename:String;
-			 if ( evtParams[0].code==63 )	    // PARAM_FILENAME2
-			 pFilename=(PARAM_STRING(evtParams[0])).string;
-			 else
-			 pFilename=rhPtr.get_EventExpressionString(evtParams[0]);
-
-			 if (rhPtr.rh4Demo==null)
-			 {
-			 rhPtr.rh4Demo=new CDemoRecord(rhPtr, pFilename);
-			 rhPtr.rh4Demo.startPlaying();
-			 }
-			 */
 		}
 	}
-	// CUT
 
 	function ACT_SETSTRETCHRESAMPLING() {
 	}
@@ -5752,7 +5476,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            rhPtr.rhApp.dwOptions |= CRunApp.AH2OPT_RESAMPLESTRETCH;
 	    }
 	}
-	// CUT
 
 	function ACT_PREVLEVEL()
 	{
@@ -5765,7 +5488,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhQuit = CRun.LOOPEXIT_PREVLEVEL;
 		}
 	}
-	// CUT
 
 	function ACT_SETFRAMEHEIGHT()
 	{
@@ -5788,7 +5510,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.drawLevel();
 		}
 	}
-	// CUT
 
 	function ACT_SETFRAMEWIDTH()
 	{
@@ -5811,7 +5532,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.drawLevel();
 		}
 	}
-	// CUT
 
 	function ACT_SETVIRTUALHEIGHT()
 	{
@@ -5831,7 +5551,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.rhFrame.leVirtualRect.bottom = rhPtr.rhLevelSy = newHeight;
 		}
 	}
-	// CUT
 
 	function ACT_SETVIRTUALWIDTH()
 	{
@@ -5851,10 +5570,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.rhFrame.leVirtualRect.right = rhPtr.rhLevelSx = newWidth;
 		}
 	}
-	// CUT
 
-	// Active object
-	// ---------------------------------------------------------------------
 	function ACT_SPRFRONT()
 	{
 	}
@@ -5869,7 +5585,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.setChildIndex(index - 1);
 		}
 	}
-	// CUT
 
 	function ACT_SPRPASTE()
 	{
@@ -5887,7 +5602,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.activeToBackdrop(pHo, this.evtParams[0].value);
 		}
 	}
-	// CUT
 
 	function ACT_SPRSETANGLE()
 	{
@@ -5905,7 +5619,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			if (nAngle < 0)
 			    nAngle += 360;
 
-			// If physical movement
 			var pMBase = rhPtr.GetMBase(pHo);
 			if (pMBase)
 			{
@@ -5936,7 +5649,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_SPRREPLACECOLOR()
 	{
@@ -5962,7 +5674,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 
 			var newColor;
-			if (this.evtParams[1].code == 24)	    // PARAM_COLOUR)
+			if (this.evtParams[1].code == 24)
 				newColor = this.evtParams[1].color;
 			else
 			{
@@ -5977,7 +5689,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 
 	function ACT_SPRSETSCALE()
@@ -6005,7 +5716,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.setScale(fScale, fScale);
 		}
 	}
-	// CUT
 
 	function ACT_SPRSETSCALEX()
 	{
@@ -6032,7 +5742,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.setScale(fScale, pHo.roc.rcScaleY);
 		}
 	}
-	// CUT
 
 	function ACT_SPRSETSCALEY()
 	{
@@ -6059,7 +5768,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.setScale(pHo.roc.rcScaleX, fScale);
 		}
 	}
-	// CUT
 
 	function ACT_SPRADDBKD()
 	{
@@ -6072,17 +5780,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 			if (pHo == null)
 				return;
 
-			// Un cran d'animation sans effet
 			if (pHo.roa != null)
 				pHo.roa.animIn(0);
 
 			rhPtr.activeToBackdrop(pHo, this.evtParams[0].value);
 		}
 	}
-	// CUT
 
-	// Question object
-	// ---------------------------------------------------------------------
 	function ACT_QASK()
 	{
 	}
@@ -6118,7 +5822,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_RESTARTGAME()
 	{
@@ -6130,7 +5833,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhQuit = CRun.LOOPEXIT_NEWGAME;
 		}
 	}
-	// CUT
 
 	function ACT_RESTARTLEVEL()
 	{
@@ -6142,11 +5844,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhQuit = CRun.LOOPEXIT_RESTART;
 		}
 	}
-	// CUT
 
 
-	// Create object
-	// ---------------------------------------------------------------------
 	function ACT_CREATE()
 	{
 	}
@@ -6173,7 +5872,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					var pHo = rhPtr.rhObjectList[number];
 					rhPtr.rhEvtProg.evt_AddCurrentObject(pHo);
 
-				    // Build 283.2: add physics attractor
 					if (pHo && pHo.hoType >= 32)
 					    rhPtr.addPhysicsAttractor(pHo);
 
@@ -6191,7 +5889,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_CREATEEXP()
 	{
@@ -6213,7 +5910,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				var pHo = rhPtr.rhObjectList[number];
 				rhPtr.rhEvtProg.evt_AddCurrentObject(pHo);
 
-				// Build 283.2: add physics attractor
 				if (pHo && pHo.hoType >= 32)
 					rhPtr.addPhysicsAttractor(pHo);
 
@@ -6230,7 +5926,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_CREATEBYNAME()
 	{
@@ -6267,7 +5962,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				        var pHo = rhPtr.rhObjectList[number];
 				        rhPtr.rhEvtProg.evt_AddCurrentObject(pHo);
 
-				        // Build 283.2: add physics attractor
 				        if (pHo && pHo.hoType >= 32)
 				            rhPtr.addPhysicsAttractor(pHo);
 
@@ -6284,7 +5978,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_CREATEBYNAMEEXP() {
 	}
@@ -6310,7 +6003,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    var pHo = rhPtr.rhObjectList[number];
 	                    rhPtr.rhEvtProg.evt_AddCurrentObject(pHo);
 
-	                    // Build 283.2: add physics attractor
 	                    if (pHo && pHo.hoType >= 32)
 	                        rhPtr.addPhysicsAttractor(pHo);
 
@@ -6326,10 +6018,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            }
 	        }
 	    }
-	// CUT
 
-	// Common object actions
-	// -----------------------------------------------------------------
 	function ACT_EXTFOREACH()
 	{
 	}
@@ -6345,7 +6034,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhEvtProg.callEndForEach = true;
 		}
 	}
-	// CUT
 
 	function ACT_EXTFOREACH2()
 	{
@@ -6367,7 +6055,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhEvtProg.callEndForEach = true;
 		}
 	}
-	// CUT
 
 	function ACT_EXTBOUNCE()
 	{
@@ -6384,7 +6071,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				pHo.rom.rmMovement.bounce();
 		}
 	}
-	// CUT
 
 	function ACT_EXTBRANCHNODE()
 	{
@@ -6405,7 +6091,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTCHGFLAG()
 	{
@@ -6450,7 +6135,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTCLRFLAG()
 	{
@@ -6488,7 +6172,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTDESTROY()
 	{
@@ -6532,7 +6215,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTDISPATCHVAR()
 	{
@@ -6564,7 +6246,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTDISPLAYDURING()
 	{
@@ -6582,7 +6263,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				pHo.ros.obHide();
 				pHo.ros.rsFlags &= ~CRSpr.RSFLAG_VISIBLE;
 
-				if (this.evtParams[0].code == 2)        // PARAM_TIME
+				if (this.evtParams[0].code == 2)
 				{
 					pHo.ros.rsFlash = this.evtParams[0].timer;
 					pHo.ros.rsFlashCpt = this.evtParams[0].timer;
@@ -6595,7 +6276,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTFORCEANIM()
 	{
@@ -6620,7 +6300,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.roc.rcChanged = true;
 		}
 	}
-	// CUT
 
 	function ACT_EXTFORCEDIR()
 	{
@@ -6643,7 +6322,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.roc.rcChanged = true;
 		}
 	}
-	// CUT
 
 	function ACT_EXTFORCEFRAME()
 	{
@@ -6661,7 +6339,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.roc.rcChanged = true;
 		}
 	}
-	// CUT
 
 	function ACT_EXTFORCESPEED()
 	{
@@ -6680,7 +6357,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.roa.animSpeed_Force(speed);
 		}
 	}
-	// CUT
 
 	function ACT_EXTGOTONODE()
 	{
@@ -6701,7 +6377,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTHIDE()
 	{
@@ -6716,7 +6391,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			CRun.objectHide(pHo);
 		}
 	}
-	// CUT
 
 	function ACT_EXTINKEFFECT()
 	{
@@ -6740,7 +6414,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTLOOKAT()
 	{
@@ -6783,7 +6456,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTMAXSPEED()
 	{
@@ -6801,7 +6473,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				pHo.rom.rmMovement.setMaxSpeed(s);
 		}
 	}
-	// CUT
 
 	function ACT_EXTMOVEAFTER()
 	{
@@ -6827,7 +6498,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTMOVEBEFORE()
 	{
@@ -6852,7 +6522,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTMOVETOLAYER()
 	{
@@ -6885,7 +6554,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTNEXTMOVE()
 	{
@@ -6902,7 +6570,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				pHo.rom.nextMovement(pHo);
 		}
 	}
-	// CUT
 
 	function ACT_EXTPREVMOVE()
 	{
@@ -6919,7 +6586,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				pHo.rom.previousMovement(pHo);
 		}
 	}
-	// CUT
 
 	function ACT_EXTRESTANIM()
 	{
@@ -6936,7 +6602,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.roc.rcChanged = true;
 		}
 	}
-	// CUT
 
 	function ACT_EXTRESTDIR()
 	{
@@ -6953,7 +6618,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.roc.rcChanged = true;
 		}
 	}
-	// CUT
 
 	function ACT_EXTRESTFRAME()
 	{
@@ -6970,7 +6634,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.roc.rcChanged = true;
 		}
 	}
-	// CUT
 
 	function ACT_EXTRESTSPEED()
 	{
@@ -6986,7 +6649,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.roa.animSpeed_Restore();
 		}
 	}
-	// CUT
 
 	function ACT_EXTREVERSE()
 	{
@@ -7003,7 +6665,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				pHo.rom.rmMovement.reverse();
 		}
 	}
-	// CUT
 
 	function ACT_EXTSELMOVE()
 	{
@@ -7025,7 +6686,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				pHo.rom.selectMovement(pHo, n);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETACCELERATION()
 	{
@@ -7042,7 +6702,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.rom.rmMovement.setAcc(acc);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETALPHACOEF()
 	{
@@ -7074,7 +6733,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.ros.modifSpriteEffect(pHo.ros.rsEffect, pHo.ros.rsEffectParam);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETBOLD()
 	{
@@ -7098,7 +6756,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			CRun.setObjectFont(pHo, info, null);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETDECELERATION()
 	{
@@ -7115,7 +6772,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.rom.rmMovement.setDec(dec);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETDIR()
 	{
@@ -7146,7 +6802,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETDIRECTIONS()
 	{
@@ -7163,7 +6818,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.rom.rmMovement.set8Dirs(dirs);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETEFFECT()
 	{
@@ -7200,7 +6854,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.ros.modifSpriteEffect(effect, pHo.ros.rsEffectParam);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETEFFECTPARAM()
 	{
@@ -7212,7 +6865,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETFLAG()
 	{
@@ -7250,7 +6902,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTEXTRA() {
 	}
@@ -7260,7 +6911,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        var pHo = rhPtr.rhEvtProg.get_ActionObjects(this);
 	        if (pHo == null)
 	            return;
-	        // Should be never called
 	    }
 	}
 
@@ -7273,15 +6923,14 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        if (pHo == null)
 	            return;
 	        if (pHo.rov != null) {
-	            var number = rhPtr.get_EventExpressionInt(this.evtParams[0]);       // flag number
-	            var value = rhPtr.get_EventExpressionInt(this.evtParams[1]);        // value
+	            var number = rhPtr.get_EventExpressionInt(this.evtParams[0]);
+	            var value = rhPtr.get_EventExpressionInt(this.evtParams[1]);
 	            pHo.rov.rvValueFlags &= ~(1 << number);
 	            if ( value )
 	                pHo.rov.rvValueFlags |= (1 << number);
 	        }
 	    }
 	}
-	// CUT
 
 	function ACT_EXTSETFONTNAME()
 	{
@@ -7300,7 +6949,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			CRun.setObjectFont(pHo, info, null);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETFONTSIZE()
 	{
@@ -7340,7 +6988,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETGRAVITY()
 	{
@@ -7357,7 +7004,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.rom.rmMovement.setGravity(grav);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETITALIC()
 	{
@@ -7377,7 +7023,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			CRun.setObjectFont(pHo, info, null);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETPOS()
 	{
@@ -7412,7 +7057,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETRGBCOEF()
 	{
@@ -7451,7 +7095,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.ros.modifSpriteEffect(pHo.ros.rsEffect, pHo.ros.rsEffectParam);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETROTATINGSPEED()
 	{
@@ -7468,7 +7111,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.rom.rmMovement.setRotSpeed(speed);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETSEMITRANSPARENCY()
 	{
@@ -7492,7 +7134,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETTEXTCOLOR()
 	{
@@ -7517,7 +7158,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			CRun.setObjectTextColor(pHo, rgb);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETUNDERLINE()
 	{
@@ -7537,7 +7177,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			CRun.setObjectFont(pHo, info, null);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETVAR()
 	{
@@ -7585,7 +7224,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETVARSTRING()
 	{
@@ -7612,7 +7250,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETX()
 	{
@@ -7629,7 +7266,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			CRun.setXPosition(pHo, Math.floor(x));
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETY()
 	{
@@ -7646,7 +7282,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			CRun.setYPosition(pHo, Math.floor(y));
 		}
 	}
-	// CUT
 
 	function ACT_EXTSHOOT()
 	{
@@ -7667,7 +7302,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTSHOOTTOWARD()
 	{
@@ -7694,7 +7328,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTSHOW()
 	{
@@ -7708,7 +7341,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			CRun.objectShow(pHo);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSHUFFLE()
 	{
@@ -7723,7 +7355,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rhEvtProg.rh2ShuffleBuffer.add(pHo);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSPEED()
 	{
@@ -7741,7 +7372,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				pHo.rom.rmMovement.setSpeed(s);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSPRBACK()
 	{
@@ -7755,7 +7385,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.setChildIndex(0);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSPRFRONT()
 	{
@@ -7770,7 +7399,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.setChildIndex(index);
 		}
 	}
-	// CUT
 
 	function ACT_SPRBACK()
 	{
@@ -7784,7 +7412,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.setChildIndex(0);
 		}
 	}
-	// CUT
 
 	function ACT_SPRFRONT()
 	{
@@ -7799,7 +7426,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.setChildIndex(index);
 		}
 	}
-	// CUT
 
 	function ACT_EXTSTART()
 	{
@@ -7816,7 +7442,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				pHo.rom.rmMovement.start();
 		}
 	}
-	// CUT
 
 	function ACT_EXTSTARTANIM()
 	{
@@ -7831,7 +7456,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.roa.raAnimStopped = false;
 		}
 	}
-	// CUT
 
 	function ACT_EXTSTOP()
 	{
@@ -7848,7 +7472,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				pHo.rom.rmMovement.stop();
 		}
 	}
-	// CUT
 
 	function ACT_EXTSTOPANIM()
 	{
@@ -7863,7 +7486,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			pHo.roa.raAnimStopped = true;
 		}
 	}
-	// CUT
 
 	function ACT_EXTADDVAR()
 	{
@@ -7909,7 +7531,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTSUBVAR()
 	{
@@ -7955,7 +7576,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTWRAP()
 	{
@@ -7972,10 +7592,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				pHo.rom.rmEventFlags |= CRMvt.EF_WRAP;
 		}
 	}
-	// CUT
-
-	// BOX2D MOVEMENTS
-	//////////////////////////////////////////////////////////////////////////////////////
 
 	function ACT_EXTSETFRICTION()
 	{
@@ -7995,7 +7611,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETELASTICITY()
 	{
@@ -8015,7 +7630,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTAPPLYANGULARIMPULSE()
 	{
@@ -8035,7 +7649,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTAPPLYFORCE()
 	{
@@ -8057,7 +7670,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTAPPLYTORQUE()
 	{
@@ -8077,7 +7689,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETLINEARVELOCITY()
 	{
@@ -8099,7 +7710,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTSETANGULARVELOCITY()
 	{
@@ -8119,7 +7729,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTAPPLYIMPULSE()
 	{
@@ -8141,7 +7750,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTSTOPFORCE()
 	{
@@ -8160,7 +7768,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function ACT_EXTSTOPTORQUE()
 	{
@@ -8179,28 +7786,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
-	// CCnd object
-	// ----------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 * 
-	 * Permission is hereby granted to any person obtaining a legal copy 
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for 
-	 * debugging, optimizing, or customizing applications created with 
-	 * Clickteam Multimedia Fusion 2. 
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 	CCnd.NUM_ONEVENT = 6;
 	CCnd.CND_ONLOOP = ((-16 << 16) | 0xFFFF);
 	CCnd.CND_OR = ((-24 << 16) | 65535);
@@ -8262,16 +7848,16 @@ window['Runtime'] = (function Runtime(__can, __path){
 		    case ((-28 << 16) | 0xFFFF):
 		        cnd = new CND_COMPAREGCONST_EQ();
 		        break;
-		    case ((-27 << 16) | 0xFFFF):    // ELSE IF
+		    case ((-27 << 16) | 0xFFFF):
 				cnd = new CND_NEVER();
 				break;
 			case ((-26 << 16) | 0xFFFF):
 				cnd = new CND_CHANCE();
 				break;
-			case ((-25 << 16) | 0xFFFF):		// CND_ORLOGICAL
+			case ((-25 << 16) | 0xFFFF):
 				cnd = new CND_NEVER();
 				break;
-			case ((-24 << 16) | 0xFFFF):		// CND_OR		
+			case ((-24 << 16) | 0xFFFF):
 				cnd = new CND_NEVER();
 				break;
 			case ((-23 << 16) | 0xFFFF):
@@ -8707,17 +8293,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 					cnd.evtParams[n] = CParam.create(app);
 	            }
 
-	            // *CND_EXTONLOOP*
-	            if (CEventProgram.EVTTYPE(c) >= COI.OBJ_SPR && (c & 0xFFFF000) == (-41 << 16))       // if (cnd instanceof CND_EXTONLOOP)
+	            if (CEventProgram.EVTTYPE(c) >= COI.OBJ_SPR && (c & 0xFFFF000) == (-41 << 16))
 	            {
 	                var pExp = cnd.evtParams[0];
 	                if (pExp.tokens.length == 2 && pExp.tokens[0].code == CExp.EXP_STRING && pExp.tokens[1].code == 0)
 	                {
 	                    cnd.bDeterminedName = true;
-	                    cnd.name = pExp.tokens[0].string.toLowerCase(); // toLowerCase for faster comparison with foreach name if for some reason foreach loops can't be optimized
+	                    cnd.name = pExp.tokens[0].string.toLowerCase();
 	                }
 	            }
-				// *CND_EXTONLOOP*
 			}
 		}
 		app.file.seek(debut + size);
@@ -8848,10 +8432,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 	        var token = p.tokens[0];
 
-	        // No interdependence between event object and parameter objects? evaluate expression before the loop
 	        if ((this.evtFlags2 & CEvent.EVFLAG2_NOOBJECTINTERDEPENDENCE) != 0) {
 	            var value;
-	            if ((token.code == CExp.EXP_LONG || token.code == CExp.EXP_DOUBLE) && p.tokens[1].code == 0)	// Simple constant expression? avoid evaluating expression
+	            if ((token.code == CExp.EXP_LONG || token.code == CExp.EXP_DOUBLE) && p.tokens[1].code == 0)
 	                value = token.value;
 	            else
 	                value = rhPtr.get_EventExpressionInt(p);
@@ -8939,7 +8522,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var pHo2;
 			do
 			{
-	            // Test at a specific position?
 	            var hox = pHo.hoX;
 	            var hoy = pHo.hoY;
 	            if (this.evtNParams >= 3) {
@@ -9064,10 +8646,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
-
-	// System conditions
-	// ------------------------------------------------------------------
 
 	function CND_CHANCE()
 	{
@@ -9095,7 +8673,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_COMPARE()
 	{
@@ -9114,7 +8691,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CRun.compareTo(value1, value2, comp);
 		}
 	}
-	// CUT
 
 	function CND_COMPAREG()
 	{
@@ -9235,7 +8811,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        return gValue > value;
 	    }
 	}
-	// CUT
 
 	function CND_COMPAREGSTRING()
 	{
@@ -9260,7 +8835,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CRun.compareTo(gString, value, comp);
 		}
 	}
-	// CUT
 
 	function CND_GROUPACTIVATED()
 	{
@@ -9279,7 +8853,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CCnd.negaTRUE(this);
 		}
 	}
-	// CUT
 
 	function CND_GROUPSTART()
 	{
@@ -9299,7 +8872,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        return CCnd.negaTRUE(this);
 		}
 	}
-	// CUT
 
 	function CND_NOMORE()
 	{
@@ -9330,7 +8902,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 	function CND_NOTALWAYS()
 	{
@@ -9353,7 +8924,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 	function CND_ONCE()
 	{
@@ -9373,7 +8943,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 	function CND_ONLOOP()
 	{
@@ -9403,7 +8972,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_REPEAT()
 	{
@@ -9427,11 +8995,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 
-	// Create object conditions
-	// -----------------------------------------------------------------
 	function CND_CHOOSEALL()
 	{
 	}
@@ -9453,7 +9018,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 	function CND_CHOOSEALL_OLD()
 	{
@@ -9476,7 +9040,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 	function CND_CHOOSEALLINLINE()
 	{
@@ -9499,7 +9062,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_CHOOSEALLINZONE()
 	{
@@ -9519,7 +9081,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_CHOOSEALLINZONE_OLD()
 	{
@@ -9539,7 +9100,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_CHOOSEFLAGRESET()
 	{
@@ -9564,7 +9124,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return false;
 			}
 		});
-	// CUT
 
 	function CND_CHOOSEFLAGRESET_OLD()
 	{
@@ -9589,7 +9148,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return false;
 			}
 		});
-	// CUT
 
 	function CND_CHOOSEFLAGSET()
 	{
@@ -9614,7 +9172,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return false;
 			}
 		});
-	// CUT
 
 	function CND_CHOOSEFLAGSET_OLD()
 	{
@@ -9639,7 +9196,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return false;
 			}
 		});
-	// CUT
 
 	function CND_CHOOSEVALUE()
 	{
@@ -9684,7 +9240,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_CHOOSEVALUE_OLD()
 	{
@@ -9729,7 +9284,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_CHOOSEZONE()
 	{
@@ -9756,7 +9310,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 	function CND_CHOOSEZONE_OLD()
 	{
@@ -9783,7 +9336,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 	function CND_NOMOREALLZONE()
 	{
@@ -9804,7 +9356,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 	function CND_NOMOREALLZONE_OLD()
 	{
@@ -9825,7 +9376,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 	function CND_NUMOFALLOBJECT()
 	{
@@ -9843,7 +9393,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CRun.compareTo(rhPtr.rhNObjects, value2, comp);
 		}
 	}
-	// CUT
 
 	function CND_NUMOFALLOBJECT_OLD()
 	{
@@ -9862,7 +9411,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CRun.compareTo(rhPtr.rhEvtProg.evtNSelectedObjects, value2, comp);
 		}
 	}
-	// CUT
 
 	function CND_NUMOFALLZONE()
 	{
@@ -9883,7 +9431,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CRun.compareTo(rhPtr.rhEvtProg.evtNSelectedObjects, value2, comp);
 		}
 	}
-	// CUT
 
 	function CND_NUMOFALLZONE_OLD()
 	{
@@ -9905,7 +9452,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CRun.compareTo(rhPtr.rhEvtProg.evtNSelectedObjects, value2, comp);
 		}
 	}
-	// CUT
 
 	function CND_PICKFROMID()
 	{
@@ -9922,7 +9468,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return rhPtr.rhEvtProg.pickFromId(value);
 		}
 	}
-	// CUT
 
 	function CND_PICKFROMID_OLD()
 	{
@@ -9939,7 +9484,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return rhPtr.rhEvtProg.pickFromId(value);
 		}
 	}
-	// CUT
 
 	function CND_EXTCHOOSE()
 	{
@@ -9960,7 +9504,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			if ( this.evtNParams > 0 )
 			{
 			    var p = this.evtParams[0];
-			    if (p.code == 68) {       // PARAM_MULTIPLEVAR)
+			    if (p.code == 68) {
 			        if (p.evaluate(pHo) == false) {
 			            return false;
 			        }
@@ -9970,7 +9514,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 	function CND_EXTCOMPARE() {
 	}
@@ -9987,43 +9530,36 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 	        var comp = this.evtParams[1].comparaison;
 
-	        // Qualifier?
 	        var pqoi = null;
 	        var saveQoiOi;
 	        var saveQoiOiList;
 	        var oil = this.evtOiList;
 	        if ((oil & 0x8000) != 0) {
-	            // Modify first object in qualifier object list as Get_CurrentExpressionObjects takes the first selected object from this list
 	            pqoi = rhPtr.rhEvtProg.qualToOiList[oil & 0x7FFF];
 	            saveQoiOi = pqoi.qoiList[0];
 	            saveQoiOiList = pqoi.qoiList[1];
 	        }
 
 	        while (pHo != null) {
-	            // Save selection and set current object as first selected (warning: selection chain is broken, this is just for GetExpression)
 	            var poil = pHo.hoOiList;
 	            var saveOILEventCount = poil.oilEventCount;
 	            poil.oilEventCount = rhPtr.rhEvtProg.rh2EventCount;
 	            var saveOILListSelected = poil.oilListSelected;
 	            poil.oilListSelected = pHo.hoNumber;
-	            var saveHONextSelected = pHo.hoNextSelected;		// this is not required for GetExpression but this is in case some extension objects scan the object list in expressions
+	            var saveHONextSelected = pHo.hoNextSelected;
 	            pHo.hoNextSelected = -1;
 	            if (pqoi != null) {
-	                // Qualifier? force first OI
 	                pqoi.qoiList[0] = pHo.hoOi;
 	                pqoi.qoiList[1] = poil.oilIndex;
 	            }
 
-	            // Get expressions
 	            var value1 = rhPtr.get_EventExpressionAny(this.evtParams[0]);
 	            var value2 = rhPtr.get_EventExpressionAny(this.evtParams[1]);
 
-	            // Restore selection
 	            poil.oilEventCount = saveOILEventCount;
 	            poil.oilListSelected = saveOILListSelected;
 	            pHo.hoNextSelected = saveHONextSelected;
 
-	            // Compare expressions
 	            if (CRun.compareTo(value1, value2, comp) == false) {
 	                cpt--;
 	                rhPtr.rhEvtProg.evt_DeleteCurrentObject();
@@ -10032,7 +9568,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            pHo = rhPtr.rhEvtProg.evt_NextObject();
 	        }
 
-	        // Restore first qualifier object
 	        if (pqoi != null) {
 	            pqoi.qoiList[0] = saveQoiOi;
 	            pqoi.qoiList[1] = saveQoiOiList;
@@ -10041,7 +9576,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        return (cpt != 0);
 	    }
 	}
-	// CUT
 
 	function CND_EXTPICKCLOSEST() {
 	}
@@ -10068,11 +9602,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            oi2List = qoil.qoiList;
 	        }
 
-	        // For each object 1
 	        var minDistance;
 	        var hoList = new CArrayList();
 	        do {
-	            // Check if it's closer from object(s) 2 than previous objects 1
 	            var nOi = 0;
 	            for (nOi = 0; nOi < oi2List.length; nOi += 2) {
 	                var noil = oi2List[nOi + 1];
@@ -10080,9 +9612,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    continue;
 	                var poil = rhPtr.rhOiList[noil];
 
-	                // Already selected in event?
 	                if (poil.oilEventCount == rhPtr.rhEvtProg.rh2EventCount) {
-	                    // Explore selected object list
 	                    var num = poil.oilListSelected;
 	                    while (num >= 0) {
 	                        var pHo2 = rhPtr.rhObjectList[num];
@@ -10108,7 +9638,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    }
 	                }
 
-	                // Not selected => take full list
 	                else {
 	                    if (poil.oilNObjects != 0) {
 	                        var nObl = poil.oilObject;
@@ -10140,7 +9669,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                }
 	            }
 
-	            // Next object 1
 	            pHo = rhPtr.rhEvtProg.evt_NextObject();
 
 	        } while (pHo != null);
@@ -10156,7 +9684,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        return true;
 	    }
 	}
-	// CUT
 
 	function CND_EXTPICKMAXVALUE() {
 	}
@@ -10171,38 +9698,32 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            return false;
 	        var cpt = rhPtr.rhEvtProg.evtNSelectedObjects;
 
-	        // Qualifier?
 	        var pqoi = null;
 	        var saveQoiOi;
 	        var saveQoiOiList;
 	        var oil = this.evtOiList;
 	        if ((oil & 0x8000) != 0) {
-	            // Modify first object in qualifier object list as Get_CurrentExpressionObjects takes the first selected object from this list
 	            pqoi = rhPtr.rhEvtProg.qualToOiList[oil & 0x7FFF];
 	            saveQoiOi = pqoi.qoiList[0];
 	            saveQoiOiList = pqoi.qoiList[1];
 	        }
 
-	        // For each object 1
 	        var maxValue;
 	        var hoList = new CArrayList();
 	        while (pHo != null) {
 	            if ((pHo.hoFlags & CObject.HOF_DESTROYED) == 0) {
-	                // Save selection and set current object as first selected (warning: selection chain is broken, this is just for GetExpression)
 	                var poil = pHo.hoOiList;
 	                var saveOILEventCount = poil.oilEventCount;
 	                poil.oilEventCount = rhPtr.rhEvtProg.rh2EventCount;
 	                var saveOILListSelected = poil.oilListSelected;
 	                poil.oilListSelected = pHo.hoNumber;
-	                var saveHONextSelected = pHo.hoNextSelected;		// this is not required for GetExpression but this is in case some extension objects scan the object list in expressions
+	                var saveHONextSelected = pHo.hoNextSelected;
 	                pHo.hoNextSelected = -1;
 	                if (pqoi != null) {
-	                    // Qualifier? force first OI
 	                    pqoi.qoiList[0] = pHo.hoOi;
 	                    pqoi.qoiList[1] = poil.oilIndex;
 	                }
 
-	                // Get expressions
 	                var value = rhPtr.get_EventExpressionAny(this.evtParams[0]);
 	                if (hoList.size() == 0) {
 	                    maxValue = value;
@@ -10218,7 +9739,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    }
 	                }
 
-	                // Restore selection
 	                poil.oilEventCount = saveOILEventCount;
 	                poil.oilListSelected = saveOILListSelected;
 	                pHo.hoNextSelected = saveHONextSelected;
@@ -10227,7 +9747,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            pHo = rhPtr.rhEvtProg.evt_NextObject();
 	        }
 
-	        // Restore first qualifier object
 	        if (pqoi != null) {
 	            pqoi.qoiList[0] = saveQoiOi;
 	            pqoi.qoiList[1] = saveQoiOiList;
@@ -10244,7 +9763,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        return true;
 	    }
 	}
-	// CUT
 
 	function CND_EXTPICKMINVALUE() {
 	}
@@ -10259,38 +9777,32 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            return false;
 	        var cpt = rhPtr.rhEvtProg.evtNSelectedObjects;
 
-	        // Qualifier?
 	        var pqoi = null;
 	        var saveQoiOi;
 	        var saveQoiOiList;
 	        var oil = this.evtOiList;
 	        if ((oil & 0x8000) != 0) {
-	            // Modify first object in qualifier object list as Get_CurrentExpressionObjects takes the first selected object from this list
 	            pqoi = rhPtr.rhEvtProg.qualToOiList[oil & 0x7FFF];
 	            saveQoiOi = pqoi.qoiList[0];
 	            saveQoiOiList = pqoi.qoiList[1];
 	        }
 
-	        // For each object 1
 	        var minValue;
 	        var hoList = new CArrayList();
 	        while (pHo != null) {
 	            if ((pHo.hoFlags & CObject.HOF_DESTROYED) == 0) {
-	                // Save selection and set current object as first selected (warning: selection chain is broken, this is just for GetExpression)
 	                var poil = pHo.hoOiList;
 	                var saveOILEventCount = poil.oilEventCount;
 	                poil.oilEventCount = rhPtr.rhEvtProg.rh2EventCount;
 	                var saveOILListSelected = poil.oilListSelected;
 	                poil.oilListSelected = pHo.hoNumber;
-	                var saveHONextSelected = pHo.hoNextSelected;		// this is not required for GetExpression but this is in case some extension objects scan the object list in expressions
+	                var saveHONextSelected = pHo.hoNextSelected;
 	                pHo.hoNextSelected = -1;
 	                if (pqoi != null) {
-	                    // Qualifier? force first OI
 	                    pqoi.qoiList[0] = pHo.hoOi;
 	                    pqoi.qoiList[1] = poil.oilIndex;
 	                }
 
-	                // Get expressions
 	                var value = rhPtr.get_EventExpressionAny(this.evtParams[0]);
 	                if (hoList.size() == 0) {
 	                    minValue = value;
@@ -10306,7 +9818,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    }
 	                }
 
-	                // Restore selection
 	                poil.oilEventCount = saveOILEventCount;
 	                poil.oilListSelected = saveOILListSelected;
 	                pHo.hoNextSelected = saveHONextSelected;
@@ -10315,7 +9826,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            pHo = rhPtr.rhEvtProg.evt_NextObject();
 	        }
 
-	        // Restore first qualifier object
 	        if (pqoi != null) {
 	            pqoi.qoiList[0] = saveQoiOi;
 	            pqoi.qoiList[1] = saveQoiOiList;
@@ -10332,7 +9842,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        return true;
 	    }
 	}
-	// CUT
 
 	function CND_EXTCMPLAYER() {
 	}
@@ -10345,10 +9854,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            return this.evaExpObject(rhPtr, this);
 	        },
 	        evaExpRoutine: function (hoPtr, value, comp) {
-	            return CRun.compareTer(hoPtr.hoLayer + 1, value, comp);		// +1 because layer indexes are 1-based
+	            return CRun.compareTer(hoPtr.hoLayer + 1, value, comp);
 	        }
 	    });
-	// CUT
 
 	function CND_EXTCMPINSTANCEDATA() {
 	}
@@ -10371,10 +9879,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                }
 	            }
 
-	            return CRun.compareTer(instanceValue, value, comp);		// +1 because layer indexes are 1-based
+	            return CRun.compareTer(instanceValue, value, comp);
 	        }
 	    });
-	// CUT
 
 
 	function CND_EXTONLOOP()
@@ -10393,7 +9900,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            if (rhPtr.rhEvtProg.allOnEachLoopsAreOptimized || CServices.compareStringsIgnoreCase(rhPtr.rh4CurrentForEach.name, this.name))
 				{
 				    if (this.evtNParams > 1) {
-				        var p = this.evtParams[1];  // PARAM_MULTIPLEVAR
+				        var p = this.evtParams[1];
 			            if (p.evaluate(pHo) == false) {
 			                return false;
 			            }
@@ -10407,7 +9914,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            if (CServices.compareStringsIgnoreCase(rhPtr.rh4CurrentForEach2.name, this.name))
 				{
 				    if (this.evtNParams > 1) {
-				        var p = this.evtParams[1];  // PARAM_MULTIPLEVAR
+				        var p = this.evtParams[1];
 				        if (p.evaluate(pHo) == false) {
 				            return false;
 				        }
@@ -10450,7 +9957,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			if (pHo2 != null)
 			{
 			    if (this.evtNParams > 1) {
-			        var p = this.evtParams[1];  // PARAM_MULTIPLEVAR
+			        var p = this.evtParams[1];
 			        if (p.evaluate(pHo2) == false) {
 			            return false;
 			        }
@@ -10461,11 +9968,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 
-	// Storyboard object
-	// ---------------------------------------------------------------------
 	function CND_ENDOFPAUSE()
 	{
 	}
@@ -10482,7 +9986,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 
 	function CND_ISVSYNCON()
@@ -10501,7 +10004,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			;
 		}
 	}
-	// CUT
 
 	function CND_ISLADDER()
 	{
@@ -10522,7 +10024,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CCnd.negaFALSE(this);
 		}
 	}
-	// CUT
 
 	function CND_ISOBSTACLE()
 	{
@@ -10543,7 +10044,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CCnd.negaFALSE(this);
 		}
 	}
-	// CUT
 
 	function CND_QUITAPPLICATION()
 	{
@@ -10559,7 +10059,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_LEVEL()
 	{
@@ -10575,7 +10074,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_END()
 	{
@@ -10591,7 +10089,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 	function CND_START()
 	{
@@ -10611,11 +10108,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 
-	// Timer object
-	// -----------------------------------------------------------------------
 	function CND_ONEVENT()
 	{
 	}
@@ -10631,7 +10125,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CServices.compareStringsIgnoreCase(pName, rhPtr.rhEvtProg.rhCurParam0);
 		}
 	}
-	// CUT
 	function CND_EVERY()
 	{
 	}
@@ -10651,7 +10144,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 	function CND_TIMEOUT()
 	{
@@ -10675,7 +10167,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_TIMER()
 	{
@@ -10698,7 +10189,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_TIMERINF()
 	{
@@ -10723,7 +10213,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 	function CND_EVERY2()
 	{
@@ -10764,7 +10253,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_TIMEREQUALS()
 	{
@@ -10797,7 +10285,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_TIMERSUP()
 	{
@@ -10822,11 +10309,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 
-	// Player object
-	// --------------------------------------------------------------------
 	function CND_JOYPRESSED()
 	{
 	}
@@ -10856,7 +10340,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
 	function CND_JOYPUSHED()
 	{
@@ -10876,7 +10359,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CCnd.negaTRUE(this);
 		}
 	}
-	// CUT
 
 	function CND_LIVE()
 	{
@@ -10894,7 +10376,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CRun.compareTo(rhPtr.rhApp.getLives()[this.evtOi], value2, comp);
 		}
 	}
-	// CUT
 
 	function CND_NOMORELIVE()
 	{
@@ -10914,9 +10395,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return true;
 		}
 	}
-	// CUT
 
-	// TODO dans tous les runtimes
 	function CND_PLAYERPLAYING()
 	{
 	}
@@ -10931,7 +10410,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_SCORE()
 	{
@@ -10950,11 +10428,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CRun.compareTo(scores[this.evtOi], value2, comp);
 		}
 	}
-	// CUT
 
 
-	// Keyboard object
-	// -------------------------------------------------------------------
 	function CND_KBKEYDEPRESSED()
 	{
 	}
@@ -10969,7 +10444,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CCnd.negate(this, rhPtr.rhApp.keyBuffer[this.evtParams[0].key]);
 		}
 	}
-	// CUT
 
 	function CND_KBPRESSKEY()
 	{
@@ -10991,7 +10465,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CUT
 	function CND_MCLICK()
 	{
 	}
@@ -11011,7 +10484,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_MCLICKINZONE()
 	{
@@ -11048,7 +10520,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_MCLICKONOBJECT()
 	{
@@ -11097,7 +10568,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return rhPtr.getMouseOnObjectsEDX(po.oiList, false);
 		}
 	}
-	// CUT
 
 	function CND_MINZONE()
 	{
@@ -11118,7 +10588,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CCnd.negaFALSE(this);
 		}
 	}
-	// CUT
 
 	function CND_MKEYDEPRESSED()
 	{
@@ -11149,7 +10618,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CCnd.negaTRUE(this);
 		}
 	}
-	// CUT
 
 	function CND_MONOBJECT()
 	{
@@ -11166,7 +10634,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return rhPtr.getMouseOnObjectsEDX(this.evtParams[0].oiList, flag);
 		}
 	}
-	// CUT
 
 	function CND_MOUSEON()
 	{
@@ -11186,7 +10653,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CCnd.negaFALSE(this);
 		}
 	}
-	// CUT
 
 	function CND_ONMOUSEWHEELDOWN()
 	{
@@ -11206,7 +10672,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_ONMOUSEWHEELUP()
 	{
@@ -11226,7 +10691,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_ANYKEY()
 	{
@@ -11242,10 +10706,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
-	// Speaker object
-	// -----------------------------------------------------------------------
 	function CND_NOSAMPLAYING()
 	{
 	}
@@ -11264,7 +10725,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CCnd.negaFALSE(this);
 		}
 	}
-	// CUT
 
 	function CND_NOSPCHANNELPLAYING()
 	{
@@ -11285,7 +10745,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CCnd.negaFALSE(this);
 		}
 	}
-	// CUT
 
 	function CND_NOSPSAMPLAYING()
 	{
@@ -11301,7 +10760,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		    var p = this.evtParams[0];
 		    var bPlaying = false;
 		    var nSound = -1;
-		    // PARAM_EXPSTRING?
 		    if (p.code == 45) {
 		        var name = rhPtr.get_EventExpressionString(p);
 		        nSound = rhPtr.rhApp.soundBank.getSoundHandleFromName(name);
@@ -11318,7 +10776,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CCnd.negaFALSE(this);
 		}
 	}
-	// CUT
 
 	function CND_SPCHANNELPAUSED()
 	{
@@ -11339,7 +10796,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CCnd.negaFALSE(this);
 		}
 	}
-	// CUT
 
 	function CND_SPSAMPAUSED()
 	{
@@ -11355,7 +10811,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var p = this.evtParams[0];
 			var bPaused = false;
 			var nSound = -1;
-		    // PARAM_EXPSTRING?
 			if (p.code == 45) {
 			    var name = rhPtr.get_EventExpressionString(p);
 			    nSound = rhPtr.rhApp.soundBank.getSoundHandleFromName(name);
@@ -11372,11 +10827,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CCnd.negaFALSE(this);
 		}
 	}
-	// CUT
 
 
-	// Question and Answer object
-	// --------------------------------------------------------------
 	function CND_QEQUAL()
 	{
 	}
@@ -11394,7 +10846,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_QEXACT()
 	{
@@ -11410,7 +10861,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_QFALSE()
 	{
@@ -11426,10 +10876,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
-	// Sub-Application object
-	// ------------------------------------------------------------
 	function CND_CCAAPPFINISHED()
 	{
 	}
@@ -11448,7 +10895,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negate(this, hoPtr.appFinished());
 			}
 		});
-	// CUT
 
 	function CND_CCAFRAMECHANGED()
 	{
@@ -11468,7 +10914,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negate(this, hoPtr.frameChanged());
 			}
 		});
-	// CUT
 
 	function CND_CCAISPAUSED()
 	{
@@ -11488,7 +10933,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negate(this, hoPtr.isPaused());
 			}
 		});
-	// CUT
 
 	function CND_CCAISVISIBLE()
 	{
@@ -11508,10 +10952,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negate(this, hoPtr.isVisible());
 			}
 		});
-	// CUT
 
-	// Counter object
-	// -------------------------------------------------------------
 	function CND_CCOUNTER()
 	{
 	}
@@ -11541,10 +10982,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return (cpt != 0);
 		}
 	}
-	// CUT
 
-	// Active objects
-	// ----------------------------------------------------------------
 	function CND_CMPANGLE() {
 	}
 	CND_CMPANGLE.prototype = CServices.extend(new CCnd(),
@@ -11566,7 +11004,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            return CRun.compareTer(angle, value, comp);
 	        }
 	    });
-	// CUT
 
 	function CND_CMPSCALEX() {
 	}
@@ -11582,7 +11019,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            return CRun.compareTer(hoPtr.roc.rcScaleX, value, comp);
 	        }
 	    });
-	// CUT
 
 	function CND_CMPSCALEY() {
 	}
@@ -11598,10 +11034,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            return CRun.compareTer(hoPtr.roc.rcScaleY, value, comp);
 	        }
 	    });
-	// CUT
 
-	// Active and extension objects
-	// ----------------------------------------------------------------
 	function CND_EXTHIDDEN()
 	{
 	}
@@ -11622,7 +11055,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return false;
 			}
 		});
-	// CUT
 
 	function CND_EXTANIMENDOF()
 	{
@@ -11666,7 +11098,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return false;
 			}
 		});
-	// CUT
 
 	function CND_EXTANIMPLAYING()
 	{
@@ -11701,7 +11132,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negaFALSE(this);
 			}
 		});
-	// CUT
 
 	function CND_EXTBOUNCING()
 	{
@@ -11721,7 +11151,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negate(this, hoPtr.rom.rmBouncing);
 			}
 		});
-	// CUT
 
 	function CND_EXTCMPACC()
 	{
@@ -11741,7 +11170,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CRun.compareTer(hoPtr.rom.rmMovement.rmAcc, value, comp);
 			}
 		});
-	// CUT
 
 	function CND_EXTCMPDEC()
 	{
@@ -11761,7 +11189,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CRun.compareTer(hoPtr.rom.rmMovement.rmDec, value, comp);
 			}
 		});
-	// CUT
 
 	function CND_EXTCMPFRAME()
 	{
@@ -11781,7 +11208,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CRun.compareTer(hoPtr.roa.raAnimFrame, value, comp);
 			}
 		});
-	// CUT
 
 	function CND_EXTCMPSPEED()
 	{
@@ -11801,7 +11227,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CRun.compareTer(hoPtr.roc.rcSpeed, value, comp);
 			}
 		});
-	// CUT
 
 	function CND_EXTCMPVAR()
 	{
@@ -11920,7 +11345,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        return (cpt != 0);
 	    }
 	}
-	// CUT
 
 	function CND_EXTCMPVARFIXED()
 	{
@@ -11929,93 +11353,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			eva1:          function (rhPtr, hoPtr)
 			{
-	            //return this.eva2(rhPtr);
 	            return this.evaExpObject(rhPtr, this);
 			},
 			eva2:          function (rhPtr)
 			{
-	            // Possible object conflict between condition and expression?
-	            //if ((this.evtFlags2 & CEvent.EVFLAG2_NOOBJECTINTERDEPENDENCE) == 0)
 	                return this.evaExpObject(rhPtr, this);
 
-	            /* Doesn't work in some cases yet
-	            var p = this.evtParams[0];
-	            if (p.comparaison != 0)	// COMPARE_EQ
-	                return this.evaExpObject(rhPtr, this);
-
-	            // No object conflict between condition and expression => get fixed value from expression parameter and directly get unique object
-	            var fixedValue;
-	            if (p.tokens.length == 2 && (p.tokens[0].code == CExp.EXP_LONG || p.tokens[0].code == CExp.EXP_DOUBLE) && p.tokens[1].code == 0) {
-	                fixedValue = p.tokens[0].value;
-	            }
-	            else {
-	                fixedValue = rhPtr.get_EventExpressionInt(p);
-	            }
-
-	            // Does the fixed value correspond to an existing object?
-	            var honum = (fixedValue & 0xFFFF);
-	            var pHo = null;
-	            if (honum < rhPtr.rhObjectList.length)
-	                pHo = rhPtr.rhObjectList[honum];
-	            if (pHo == null || pHo.hoCreationId != ((fixedValue >>> 16) & 0xFFFF)) {
-	                rhPtr.rhEvtProg.evt_DeselectObject(this.evtOiList);
-	                return false;
-	            }
-
-	            // Verify CObjInfo is identical
-	            if (pHo.hoOiList.oilIndex != this.evtOiList) {
-	                // Nope, is this.evtOiList a qualifier?
-	                var oilOK = false;
-	                if ((this.evtOiList & 0x8000) != 0) {
-	                    // Yes, check if pHo has this qualifier
-	                    var q = (this.evtOiList & 0x7FFF);
-	                    if (pHo.hoOiList.oilRealQualifiers != null) {
-	                        var rq;
-	                        for (rq = 0; rq < pHo.hoOiList.oilRealQualifiers.length; rq++) {
-	                            var qo = pHo.hoOiList.oilRealQualifiers[rq];
-	                            if (qo == q) {
-	                                oilOK = true;
-	                                break;      // object has this qualifier
-	                            }
-	                        }
-	                    }
-	                }
-	                if (!oilOK) {
-	                    rhPtr.rhEvtProg.evt_DeselectObject(this.evtOiList);
-	                    return false;
-	                }
-	            }
-
-	            // Verify if object is selected
-	            var oilPtr = pHo.hoOiList;
-	            if (oilPtr.oilEventCount == rhPtr.rhEvtProg.rh2EventCount) {
-	                // CObjInfo partially selected => check if the object is in the selection list
-	                var isSelected = false;
-	                var ois = oilPtr.oilListSelected;
-	                if (ois >= 0) {
-	                    var pHo1;
-	                    do {
-	                        if (pHo.hoNumber == ois) {
-	                            isSelected = true;
-	                            break;                          // object is selected
-	                        }
-	                        pHo1 = rhPtr.rhObjectList[ois];
-	                        if (pHo1 == null)
-	                            break;
-	                        ois = pHo1.hoNextSelected;
-	                    } while (ois >= 0);
-	                }
-	                if (!isSelected) {
-	                    rhPtr.rhEvtProg.evt_DeselectObject(this.evtOiList);
-	                    return false;   // object not found in selection list for this CObjInfo
-	                }
-	            }
-	            //else ; // CObjInfo fully selected => object is selected
-	            //
-
-	            // Yes => select unique object
-	            rhPtr.rhEvtProg.evt_ForceOneObject(this.evtOiList, pHo);
-	            return true; */
 			},
 			evaExpRoutine: function (hoPtr, value, comp)
 			{
@@ -12023,7 +11366,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CRun.compareTer(fixed, value, comp);
 			}
 		});
-	// CUT
 
 	function CND_EXTCMPVARSTRING()
 	{
@@ -12092,7 +11434,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return (cpt != 0);
 		}
 	}
-	// CUT
 
 	function CND_EXTCMPX()
 	{
@@ -12112,7 +11453,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CRun.compareTer(hoPtr.hoX, value, comp);
 			}
 		});
-	// CUT
 
 	function CND_EXTCMPY()
 	{
@@ -12132,7 +11472,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CRun.compareTer(hoPtr.hoY, value, comp);
 			}
 		});
-	// CUT
 
 	function CND_EXTCOLBACK()
 	{
@@ -12162,7 +11501,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return hoPtr.hoAdRunHeader.colMask_TestObject_IXY(hoPtr, hoPtr.roc.rcImage, hoPtr.roc.rcAngle, hoPtr.roc.rcScaleX, hoPtr.roc.rcScaleY, hoPtr.hoX, hoPtr.hoY, 0, CColMask.CM_TEST_PLATFORM);
 			}
 		});
-	// CUT
 
 	function CND_EXTCOLLISION()
 	{
@@ -12287,7 +11625,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return false;
 			}
 		});
-	// CUT
 
 	function CND_EXTENDPATH()
 	{
@@ -12309,7 +11646,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.checkMark(hoPtr.hoAdRunHeader, hoPtr.hoMark2);
 			}
 		});
-	// CUT
 
 	function CND_EXTFACING()
 	{
@@ -12348,7 +11684,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negate(this, hoPtr.roc.rcDir == value);
 			}
 		});
-	// CUT
 
 	function CND_EXTFLAGRESET()
 	{
@@ -12373,7 +11708,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return true;
 			}
 		});
-	// CUT
 
 	function CND_EXTFLAGSET()
 	{
@@ -12387,10 +11721,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 			eva2:          function (rhPtr)
 			{
 			    var p = this.evtParams[0];
-			    if (p.code != 68)       // PARAM_MULTIPLEVAR)
+			    if (p.code != 68)
 			        return this.evaExpObject(rhPtr, this);
 
-			    // Parameter = mask and value of multiple flags
 			    var pHo = rhPtr.rhEvtProg.evt_FirstObject(this.evtOiList);
 			    var cpt = rhPtr.rhEvtProg.evtNSelectedObjects;
 			    while (pHo != null) {
@@ -12417,7 +11750,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return false;
 			}
 		});
-	// CUT
 
 	function CND_EXTINPLAYFIELD()
 	{
@@ -12451,7 +11783,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negate(this, (hoPtr.rom.rmEventFlags & CRMvt.EF_GOESOUTPLAYFIELD) != 0);
 			}
 		});
-	// CUT
 
 	function CND_EXTISBOLD()
 	{
@@ -12474,7 +11805,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return false;
 			}
 		});
-	// CUT
 
 	function CND_EXTISCOLBACK()
 	{
@@ -12491,7 +11821,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			evaObjectRoutine: function (hoPtr)
 			{
-	            // Test at a specific position?
 	            var hox = hoPtr.hoX;
 	            var hoy = hoPtr.hoY;
 	            if (this.evtNParams >= 2) {
@@ -12506,7 +11835,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negaFALSE(this);
 			}
 		});
-	// CUT
 
 	function CND_EXTISCOLLIDING()
 	{
@@ -12522,7 +11850,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return this.isColliding(rhPtr);
 			}
 		});
-	// CUT
 
 	function CND_EXTISIN()
 	{
@@ -12548,7 +11875,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negaTRUE(this);
 			}
 		});
-	// CUT
 
 	function CND_EXTISITALIC()
 	{
@@ -12571,7 +11897,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return false;
 			}
 		});
-	// CUT
 
 	function CND_EXTISOUT()
 	{
@@ -12597,7 +11922,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negaFALSE(this);
 			}
 		});
-	// CUT
 
 	function CND_EXTISSTRIKEOUT()
 	{
@@ -12620,7 +11944,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return false;
 			}
 		});
-	// CUT
 
 	function CND_EXTISUNDERLINE()
 	{
@@ -12643,7 +11966,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return false;
 			}
 		});
-	// CUT
 
 	function CND_EXTNEARBORDERS()
 	{
@@ -12679,7 +12001,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negaFALSE(this);
 			}
 		});
-	// CUT
 
 	function CND_EXTNOMOREOBJECT()
 	{
@@ -12734,7 +12055,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		}
 	}
-	// CUT
 
 	function CND_EXTNOMOREZONE()
 	{
@@ -12753,7 +12073,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return count == 0;
 		}
 	}
-	// CUT
 
 	function CND_EXTNUMBERZONE()
 	{
@@ -12773,7 +12092,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        return CRun.compareTer(count, number, this.evtParams[next].comparaison);
 		}
 	}
-	// CUT
 
 	function CND_EXTNUMOFOBJECT()
 	{
@@ -12814,7 +12132,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CRun.compareTer(count, value, this.evtParams[0].comparaison);
 		}
 	}
-	// CUT
 
 	function CND_EXTOUTPLAYFIELD()
 	{
@@ -12826,8 +12143,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				var evpPtr = this.evtParams[0];
 				if ((evpPtr.value & (rhPtr.rhEvtProg.rhCurParam0)) == 0)
 					return false;
-				//        if (rhPtr.rhEvtProg.curParam1 == 0x12345678)
-				//            return true;
 
 				if (this.compute_NoRepeat(hoPtr))
 				{
@@ -12850,7 +12165,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negate(this, (hoPtr.rom.rmEventFlags & CRMvt.EF_GOESOUTPLAYFIELD) != 0);
 			}
 		});
-	// CUT
 
 	function CND_EXTPATHNODE()
 	{
@@ -12872,7 +12186,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.checkMark(hoPtr.hoAdRunHeader, hoPtr.hoMark1);
 			}
 		});
-	// CUT
 
 	function CND_EXTPATHNODENAME()
 	{
@@ -12913,7 +12226,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return false;
 			}
 		});
-	// CUT
 
 	function CND_EXTREVERSED()
 	{
@@ -12933,7 +12245,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negate(this, hoPtr.rom.rmReverse == 0);
 			}
 		});
-	// CUT
 
 	function CND_EXTSHOWN()
 	{
@@ -12953,7 +12264,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negate(this, (hoPtr.ros.rsFlags & CRSpr.RSFLAG_HIDDEN) == 0);
 			}
 		});
-	// CUT
 
 	function CND_EXTSTOPPED()
 	{
@@ -12973,7 +12283,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return CCnd.negate(this, hoPtr.roc.rcSpeed == 0);
 			}
 		});
-	// CUT
 
 	function CND_RUNNINGAS() {
 	}
@@ -12984,16 +12293,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    },
 	    eva2: function (rhPtr) {
 	        var number;
-	        if (this.evtParams[0].code == 67)   // PARAM_RUNTIME
+	        if (this.evtParams[0].code == 67)
 	            number = this.evtParams[0].value;
 	        else
 	            number = rhPtr.get_EventExpressionInt(this.evtParams[0]);
-	        if (number == 5)		// RUNTIME_HTML5
+	        if (number == 5)
 	            return CCnd.negaTRUE(this);
 	        return CCnd.negaFALSE(this);
 	    }
 	}
-	// CUT
 
 	function CND_STARTCHILDEVENT() {
 	}
@@ -13003,9 +12311,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        return this.eva2(rhPtr);
 	    },
 	    eva2: function (rhPtr) {
-	        var childEventParam = this.evtParams[0];    // PARAM_CHILDEVENT
+	        var childEventParam = this.evtParams[0];
 
-	        // Restore object selection
 	        if (childEventParam.ois.length != 0 && rhPtr.rhEvtProg.childEventSelectionStack.length != 0)
 	        {
 	            var selectedObjects = rhPtr.rhEvtProg.childEventSelectionStack[rhPtr.rhEvtProg.childEventSelectionStack.length - 1];
@@ -13014,7 +12321,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        return CCnd.negaTRUE(this);
 	    }
 	}
-	// CUT
 
 
 
@@ -13056,26 +12362,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 
 
-	// CExp object
-	// -------------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 * 
-	 * Permission is hereby granted to any person obtaining a legal copy 
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for 
-	 * debugging, optimizing, or customizing applications created with 
-	 * Clickteam Multimedia Fusion 2. 
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 	CExp.EXP_EXTGETFRICTION = (35 << 8);
 	CExp.EXP_EXTGETRESTITUTION = (36 << 8);
 	CExp.EXP_EXTGETDENSITY = (37 << 8);
@@ -13301,9 +12587,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        case ((71 << 16) | 0xFFFF):
 	            exp = new EXP_INVLERP();
 	            break;
-	        //case ((69 << 16) | 0xFFFF):
-	        //    exp = new EXP_STRINGREGEX();
-	        //    break;
 		    case ((-1 << 16) | 0xFFFF):
 				exp = new EXP_PARENTH1();
 				break;
@@ -13694,10 +12977,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 							exp.oiList = file.readShort();
 							switch (c & 0xFFFF0000)
 							{
-								case (16 << 16):		// EXP_EXTVAR
+								case (16 << 16):
 									exp.number = file.readAShort();
 									break;
-								case (19 << 16):		// EXP_EXTVARSTRING			
+								case (19 << 16):
 									exp.number = file.readAShort();
 									break;
 								default:
@@ -13832,26 +13115,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	//function EXP_STRINGREGEX()
-	//{
-	//}
-	//EXP_STRINGREGEX.prototype =
-	//{
-	//	evaluate: function (rhPtr)
-	//	{
-	//		rhPtr.rh4CurToken++;
-	//		var pSourceString = rhPtr.getExpression();
-	//		rhPtr.rh4CurToken++;
-	//		var pPatternString = rhPtr.getExpression();
-	//		rhPtr.rh4CurToken++;
-	//		var pReplaceString = rhPtr.getExpression();
-
-	//		const searchRegExp = new RegExp(pPatternString, 'g');
-
-	//		rhPtr.rh4Results[rhPtr.rh4PosPile] = pSourceString.replace(searchRegExp, pReplaceString);
-	//	}
-	//}
-
 	function EXP_STRINGREPLACE()
 	{
 	}
@@ -13918,11 +13181,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CUT
-
-
-	// System object
-	// ---------------------------------------------------------------
 	function EXP_DISTANCE()
 	{
 	}
@@ -13943,7 +13201,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = CServices.approximateInt(Math.sqrt(deltaX * deltaX + deltaY * deltaY));
 		}
 	}
-	// CUT
 
 	function EXP_ANGLE()
 	{
@@ -13962,7 +13219,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = CServices.approximateInt(angle);
 		}
 	}
-	// CUT
 
 	function EXP_RANGE()
 	{
@@ -13983,7 +13239,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = value;
 		}
 	}
-	// CUT
 
 	function EXP_RANDOMRANGE()
 	{
@@ -13999,7 +13254,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = minimum + rhPtr.random(maximum - minimum + 1);
 		}
 	}
-	// CUT
 
 	function EXP_RUNTIMENAME()
 	{
@@ -14010,7 +13264,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        rhPtr.rh4Results[rhPtr.rh4PosPile] = "Html5";
 	    }
 	}
-	// CUT
 
 	function EXP_ABS()
 	{
@@ -14024,7 +13277,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = Math.abs(value);
 		}
 	}
-	// CUT
 
 	function EXP_ABS()
 	{
@@ -14038,7 +13290,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = Math.abs(value);
 		}
 	}
-	// CUT
 
 	function EXP_ACOS()
 	{
@@ -14053,7 +13304,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
 	function EXP_AND()
 	{
@@ -14065,7 +13315,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] &= rhPtr.rh4Results[rhPtr.rh4PosPile + 1];
 		}
 	}
-	// CUT
 
 	function EXP_ASIN()
 	{
@@ -14080,7 +13329,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
 	function EXP_ATAN()
 	{
@@ -14095,7 +13343,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
 	function EXP_ATAN2()
 	{
@@ -14112,7 +13359,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
 	function EXP_CEIL()
 	{
@@ -14126,7 +13372,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = Math.ceil(value);
 		}
 	}
-	// CUT
 
 	function EXP_BIN()
 	{
@@ -14140,7 +13385,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = "0b" + a.toString(2);
 		}
 	}
-	// CUT
 
 	function EXP_COS()
 	{
@@ -14155,7 +13399,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
 	function EXP_DIV()
 	{
@@ -14166,7 +13409,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			var value1 = rhPtr.rh4Results[rhPtr.rh4PosPile];
 			var value2 = rhPtr.rh4Results[rhPtr.rh4PosPile + 1];
-			//		if (Math.floor(value1)==value1 &&  (value2)==value2)
 			if (value2 != 0)
 			{
 				if (rhPtr.flagFloat == false)
@@ -14178,7 +13420,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.rh4Results[rhPtr.rh4PosPile] = 0;
 		}
 	}
-	// CUT
 
 	function EXP_EXP()
 	{
@@ -14193,7 +13434,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
 	function EXP_FIND()
 	{
@@ -14217,7 +13457,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pMainString.indexOf(pSubString, firstChar);
 		}
 	}
-	// CUT
 
 	function EXP_FLOATTOSTRING()
 	{
@@ -14309,7 +13548,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = result;
 		}
 	}
-	// CUT
 
 	function EXP_FLOOR()
 	{
@@ -14323,7 +13561,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = Math.floor(value);
 		}
 	}
-	// CUT
 
 	function EXP_GETBLUE()
 	{
@@ -14337,7 +13574,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = (rgb >>> 16) & 255;
 		}
 	}
-	// CUT
 
 	function EXP_GETGREEN()
 	{
@@ -14351,7 +13587,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = (rgb >>> 8) & 255;
 		}
 	}
-	// CUT
 
 	function EXP_GETRED()
 	{
@@ -14365,7 +13600,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rgb & 255;
 		}
 	}
-	// CUT
 
 	function EXP_GETRGB()
 	{
@@ -14384,7 +13618,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rgb;
 		}
 	}
-	// CUT
 
 	function EXP_HEX()
 	{
@@ -14398,7 +13631,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = "0x" + a.toString(16);
 		}
 	}
-	// CUT
 
 	function EXP_INT()
 	{
@@ -14413,7 +13645,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		}
 	}
-	// CUT
 
 	function EXP_LEFT()
 	{
@@ -14434,7 +13665,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		}
 	}
-	// CUT
 
 	function EXP_LEN()
 	{
@@ -14448,7 +13678,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pString.length;
 		}
 	}
-	// CUT
 
 	function EXP_LN()
 	{
@@ -14463,7 +13692,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
 	function EXP_LOG()
 	{
@@ -14478,7 +13706,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
 	function EXP_LOOPINDEX()
 	{
@@ -14491,10 +13718,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var token = rhPtr.rh4Tokens[rhPtr.rh4CurToken];
 			var pLoop;
 
-			// Simple expression?
 			if ( rhPtr.rh4Tokens[rhPtr.rh4CurToken+1].code<=0 || rhPtr.rh4Tokens[rhPtr.rh4CurToken+1].code>=0x00140000 )
 			{
-				// Index?
 				if ( token.code == CExp.EXP_LONG )
 				{
 					pLoop = rhPtr.rh4FastLoops.get(token.value);
@@ -14503,11 +13728,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 					return;
 				}
 
-				// Name = simple string?
 				if ( token.code == CExp.EXP_STRING )
 				{
 					var curToken = rhPtr.rh4CurToken;
-					var pName = token.string;	// rhPtr.getExpression();
+					var pName = token.string;
 					rhPtr.rh4CurToken++;
 
 					var n;
@@ -14544,7 +13768,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = 0;
 		}
 	}
-	// CUT
 
 	function EXP_LOWER()
 	{
@@ -14559,7 +13782,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		}
 	}
-	// CUT
 
 	function EXP_MAX()
 	{
@@ -14575,7 +13797,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = Math.max(aValue, bValue);
 		}
 	}
-	// CUT
 
 	function EXP_MID()
 	{
@@ -14602,7 +13823,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = string.substr(start, len);
 		}
 	}
-	// CUT
 
 	function EXP_MIN()
 	{
@@ -14618,7 +13838,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = Math.min(aValue, bValue);
 		}
 	}
-	// CUT
 
 	function EXP_SIGN()
 	{
@@ -14637,7 +13856,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            rhPtr.rh4Results[rhPtr.rh4PosPile] = 1;
 		}
 	}
-	// CUT
 
 	function EXP_LERP()
 	{
@@ -14655,7 +13873,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = (lowValue * (1.0 - ratio)) + (highValue * ratio);
 		}
 	}
-	// CUT
 
 	function EXP_INVLERP()
 	{
@@ -14674,7 +13891,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = ratio;
 		}
 	}
-	// CUT
 
 	function EXP_MINUS()
 	{
@@ -14695,7 +13911,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function EXP_MOD()
 	{
@@ -14707,7 +13922,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] %= rhPtr.rh4Results[rhPtr.rh4PosPile + 1];
 		}
 	}
-	// CUT
 
 	function EXP_MULT()
 	{
@@ -14719,7 +13933,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] *= rhPtr.rh4Results[rhPtr.rh4PosPile + 1];
 		}
 	}
-	// CUT
 
 	function EXP_NEWLINE()
 	{
@@ -14731,7 +13944,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = "\n";
 		}
 	}
-	// CUT
 
 	function EXP_OR()
 	{
@@ -14743,7 +13955,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] |= rhPtr.rh4Results[rhPtr.rh4PosPile + 1];
 		}
 	}
-	// CUT
 
 	function EXP_NOT()
 	{
@@ -14757,7 +13968,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = value ^ 0xFFFFFFFF;
 		}
 	}
-	// CUT
 
 	function EXP_PARENTH1()
 	{
@@ -14770,7 +13980,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.getExpression();
 		}
 	}
-	// CUT
 
 	function EXP_PARENTH2()
 	{
@@ -14781,7 +13990,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 		}
 	}
-	// CUT
 
 	function EXP_PLUS()
 	{
@@ -14793,7 +14001,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] += rhPtr.rh4Results[rhPtr.rh4PosPile + 1];
 		}
 	}
-	// CUT
 
 	function EXP_POW()
 	{
@@ -14806,7 +14013,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
 	function EXP_RANDOM()
 	{
@@ -14820,7 +14026,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.random(num);
 		}
 	}
-	// CUT
 
 	function EXP_REVERSEFIND()
 	{
@@ -14856,7 +14061,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = oldPos;
 		}
 	}
-	// CUT
 
 	function EXP_RIGHT()
 	{
@@ -14877,7 +14081,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = str.substring(str.length - pos, str.length);
 		}
 	}
-	// CUT
 
 	function EXP_ROUND()
 	{
@@ -14891,7 +14094,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = Math.round(value);
 		}
 	}
-	// CUT
 
 	function EXP_SIN()
 	{
@@ -14906,7 +14108,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
 	function EXP_SQR()
 	{
@@ -14924,7 +14125,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
 	function EXP_STR()
 	{
@@ -14938,7 +14138,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pValue.toString();
 		}
 	}
-	// CUT
 
 	function EXP_STRINGGLO()
 	{
@@ -14952,7 +14151,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.getGlobalStringAt(num);
 		}
 	}
-	// CUT
 
 	function EXP_TAN()
 	{
@@ -14967,7 +14165,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
 	function EXP_UPPER()
 	{
@@ -14981,7 +14178,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pString.toUpperCase();
 		}
 	}
-	// CUT
 
 	function EXP_VAL()
 	{
@@ -15022,7 +14218,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = result;
 		}
 	}
-	// CUT
 
 	function EXP_VARGLO()
 	{
@@ -15036,7 +14231,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.getGlobalValueAt(num);
 		}
 	}
-	// CUT
 
 	function EXP_VIRGULE()
 	{
@@ -15047,7 +14241,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 		}
 	}
-	// CUT
 
 	function EXP_XOR()
 	{
@@ -15059,7 +14252,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] ^= rhPtr.rh4Results[rhPtr.rh4PosPile + 1];
 		}
 	}
-	// CUT
 
 	function EXP_VIRGULE()
 	{
@@ -15071,10 +14263,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = 0;
 		}
 	}
-	// CUT
 
-	// Timer object
-	// ------------------------------------------------------------------
 	function EXP_EVENTAFTER()
 	{
 	}
@@ -15085,7 +14274,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhEvtProg.rhCurParam1;
 		}
 	}
-	// CUT
 
 	function EXP_TIMCENT()
 	{
@@ -15098,7 +14286,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = c % 100;
 		}
 	}
-	// CUT
 
 	function EXP_TIMHOURS()
 	{
@@ -15111,7 +14298,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = c;
 		}
 	}
-	// CUT
 
 	function EXP_TIMMINITS()
 	{
@@ -15124,7 +14310,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = c % 60;
 		}
 	}
-	// CUT
 
 	function EXP_TIMSECONDS()
 	{
@@ -15137,7 +14322,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = s % 60;
 		}
 	}
-	// CUT
 
 	function EXP_TIMVALUE()
 	{
@@ -15148,15 +14332,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhTimer;
 
-			// For benchmarks only
-			//var date = new Date();
-		    //rhPtr.rh4Results[rhPtr.rh4PosPile] = date.getTime() % 100000;
 		}
 	}
-	// CUT
 
-	// Storyboard object
-	// ------------------------------------------------------------------
 	function EXP_FRAMEALPHACOEF()
 	{
 	}
@@ -15167,7 +14345,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = 0;
 		}
 	}
-	// CUT
 
 	function EXP_FRAMERGBCOEF()
 	{
@@ -15179,7 +14356,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = 0x00FFFFFF;
 		}
 	}
-	// CUT
 
 	function EXP_FRAMERATE()
 	{
@@ -15197,8 +14373,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	};
 
 
-	// CUT
-
 	function EXP_GAMLEVEL()
 	{
 	}
@@ -15209,7 +14383,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.currentFrame;
 		}
 	}
-	// CUT
 
 	function EXP_GAMLEVELNEW()
 	{
@@ -15221,7 +14394,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.currentFrame + 1;
 		}
 	}
-	// CUT
 
 	function EXP_GAMNPLAYER()
 	{
@@ -15233,7 +14405,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhNPlayers;
 		}
 	}
-	// CUT
 
 	function EXP_GETCOLLISIONMASK()
 	{
@@ -15260,7 +14431,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = result;
 		}
 	}
-	// CUT
 
 	function EXP_GETFRAMEBKDCOLOR()
 	{
@@ -15275,7 +14445,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = CServices.swapRGB(color);
 		}
 	}
-	// CUT
 
 	function EXP_GETVIRTUALHEIGHT()
 	{
@@ -15287,7 +14456,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhFrame.leVirtualRect.bottom;
 		}
 	}
-	// CUT
 
 	function EXP_GETVIRTUALWIDTH()
 	{
@@ -15299,7 +14467,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhFrame.leVirtualRect.right;
 		}
 	}
-	// CUT
 
 	function EXP_PLAYHEIGHT()
 	{
@@ -15311,7 +14478,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhFrame.leHeight;
 		}
 	}
-	// CUT
 
 	function EXP_PLAYWIDTH()
 	{
@@ -15323,7 +14489,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhFrame.leWidth;
 		}
 	}
-	// CUT
 
 	function EXP_PLAYXLEFT()
 	{
@@ -15341,7 +14506,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = r;
 		}
 	}
-	// CUT
 
 	function EXP_PLAYXRIGHT()
 	{
@@ -15360,7 +14524,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = r;
 		}
 	}
-	// CUT
 
 	function EXP_PLAYYBOTTOM()
 	{
@@ -15378,7 +14541,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = r;
 		}
 	}
-	// CUT
 
 	function EXP_PLAYYTOP()
 	{
@@ -15395,10 +14557,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = r;
 		}
 	}
-	// CUT
 
-	// Create object
-	// ------------------------------------------------------------------
 	function EXP_CRENUMBERALL()
 	{
 	}
@@ -15409,7 +14568,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhNObjects;
 		}
 	}
-	// CUT
 
 	function EXP_LASTFIXEDVALUE()
 	{
@@ -15421,10 +14579,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhLastCreatedObjectFixedValue;
 		}
 	}
-	// CUT
 
-	// Counter object
-	// ------------------------------------------------------------------
 	function EXP_CGETCOLOR1()
 	{
 	}
@@ -15442,7 +14597,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = CServices.swapRGB(rgb);
 		}
 	}
-	// CUT
 
 	function EXP_CGETCOLOR2()
 	{
@@ -15461,7 +14615,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = CServices.swapRGB(rgb);
 		}
 	}
-	// CUT
 
 	function EXP_CGETMAX()
 	{
@@ -15479,7 +14632,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = hoPtr.cpt_GetMax();
 		}
 	}
-	// CUT
 
 	function EXP_CGETMIN()
 	{
@@ -15497,7 +14649,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = hoPtr.cpt_GetMin();
 		}
 	}
-	// CUT
 
 	function EXP_CVALUE()
 	{
@@ -15517,10 +14668,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
-	// Sub application object
-	// ------------------------------------------------------------------
 	function EXP_CCAGETGLOBALSTRING()
 	{
 	}
@@ -15539,7 +14687,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.getGlobalString(num);
 		}
 	}
-	// CUT
 
 	function EXP_CCAGETGLOBALVALUE()
 	{
@@ -15559,7 +14706,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.getGlobalValue(num);
 		}
 	}
-	// CUT
 
 	function EXP_CCAGETFRAMENUMBER()
 	{
@@ -15577,10 +14723,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.getFrameNumber();
 		}
 	}
-	// CUT
 
-	// String object
-	// ----------------------------------------------------------------------
 	function EXP_STRGETCURRENT()
 	{
 	}
@@ -15600,7 +14743,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.rh4Results[rhPtr.rh4PosPile] = "";
 		}
 	}
-	// CUT
 
 	function EXP_STRGETNPARA()
 	{
@@ -15618,7 +14760,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.rsMaxi;
 		}
 	}
-	// CUT
 
 	function EXP_STRGETNUMBER()
 	{
@@ -15651,7 +14792,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = txt.otTexts[num].tsText;
 		}
 	}
-	// CUT
 
 	function EXP_STRGETNUMERIC()
 	{
@@ -15672,7 +14812,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.rh4Results[rhPtr.rh4PosPile] = 0;
 		}
 	}
-	// CUT
 
 	function EXP_STRNUMBER()
 	{
@@ -15690,10 +14829,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.rsMini + 1;
 		}
 	}
-	// CUT
-
-	// Common object expressions
-	// -----------------------------------------------------------------------
 
 	function EXP_EXTDISTANCE()
 	{
@@ -15717,7 +14852,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = CServices.approximateInt(Math.sqrt(deltaX * deltaX + deltaY * deltaY));
 		}
 	}
-	// CUT
 
 	function EXP_EXTANGLE()
 	{
@@ -15742,7 +14876,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = CServices.approximateInt(angle);
 		}
 	}
-	// CUT
 
 	function EXP_EXTACC()
 	{
@@ -15760,7 +14893,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.rom.rmMovement.getAcc();
 		}
 	}
-	// CUT
 
 	function EXP_EXTALPHACOEF()
 	{
@@ -15796,7 +14928,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = alpha;
 		}
 	}
-	// CUT
 
 	function EXP_EXTDEC()
 	{
@@ -15814,7 +14945,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.rom.rmMovement.getDec();
 		}
 	}
-	// CUT
 
 	function EXP_EXTDIR()
 	{
@@ -15832,7 +14962,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.getDir(pHo);
 		}
 	}
-	// CUT
 
 	function EXP_EXTFLAG()
 	{
@@ -15861,7 +14990,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.rh4Results[rhPtr.rh4PosPile] = 0;
 		}
 	}
-	// CUT
 
 	function EXP_EXTGETFONTCOLOR()
 	{
@@ -15881,7 +15009,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rgb;
 		}
 	}
-	// CUT
 
 	function EXP_EXTGETFONTNAME()
 	{
@@ -15900,7 +15027,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = info.lfFaceName;
 		}
 	}
-	// CUT
 
 	function EXP_EXTGETFONTSIZE()
 	{
@@ -15919,7 +15045,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = Math.round((info.lfHeight * 72) / 96);
 		}
 	}
-	// CUT
 
 	function EXP_EXTGETGRAVITY()
 	{
@@ -15937,7 +15062,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.rom.rmMovement.getGravity();
 		}
 	}
-	// CUT
 
 	function EXP_EXTGETLAYER()
 	{
@@ -15955,7 +15079,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.hoLayer + 1;
 		}
 	}
-	// CUT
 
 	function EXP_EXTGETSEMITRANSPARENCY()
 	{
@@ -15976,7 +15099,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = t;
 		}
 	}
-	// CUT
 
 	function EXP_EXTIDENTIFIER()
 	{
@@ -15995,7 +15117,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = id;
 		}
 	}
-	// CUT
 
 	function EXP_EXTISPR()
 	{
@@ -16016,7 +15137,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = i;
 		}
 	}
-	// CUT
 
 	function EXP_EXTNANI()
 	{
@@ -16037,7 +15157,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = i;
 		}
 	}
-	// CUT
 
 	function EXP_EXTNMOVE()
 	{
@@ -16058,7 +15177,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = i;
 		}
 	}
-	// CUT
 
 	function EXP_EXTNOBJECTS()
 	{
@@ -16094,7 +15212,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-	// CUT
 
 	function EXP_EXTRGBCOEF()
 	{
@@ -16122,7 +15239,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rgb;
 		}
 	}
-	// CUT
 
 	function EXP_EXTSPEED()
 	{
@@ -16143,7 +15259,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = i;
 		}
 	}
-	// CUT
 
 	function EXP_EXTXAP()
 	{
@@ -16174,7 +15289,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = x;
 		}
 	}
-	// CUT
 
 	function EXP_EXTXLEFT()
 	{
@@ -16192,7 +15306,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.hoX - pHo.hoImgXSpot;
 		}
 	}
-	// CUT
 
 	function EXP_EXTXRIGHT()
 	{
@@ -16210,7 +15323,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.hoX - pHo.hoImgXSpot + pHo.hoImgWidth;
 		}
 	}
-	// CUT
 
 	function EXP_EXTXSPR()
 	{
@@ -16228,7 +15340,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.hoX;
 		}
 	}
-	// CUT
 
 	function EXP_EXTYAP()
 	{
@@ -16259,7 +15370,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = y;
 		}
 	}
-	// CUT
 
 	function EXP_EXTACC()
 	{
@@ -16277,7 +15387,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.rom.rmMovement.getAcc();
 		}
 	}
-	// CUT
 
 	function EXP_EXTYBOTTOM()
 	{
@@ -16295,7 +15404,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.hoY - pHo.hoImgYSpot + pHo.hoImgHeight;
 		}
 	}
-	// CUT
 
 	function EXP_EXTYSPR()
 	{
@@ -16313,7 +15421,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.hoY;
 		}
 	}
-	// CUT
 
 	function EXP_EXTYTOP()
 	{
@@ -16331,10 +15438,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.hoY - pHo.hoImgYSpot;
 		}
 	}
-	// CUT
 
-	// Active object
-	// -----------------------------------------------------------------------
 	function EXP_GETANGLE()
 	{
 	}
@@ -16359,7 +15463,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = angle;
 		}
 	}
-	// CUT
 
 
 	function EXP_GETRGBAT()
@@ -16394,7 +15497,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rgb;
 		}
 	}
-	// CUT
 
 	function EXP_GETSCALEX()
 	{
@@ -16413,7 +15515,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
 	function EXP_GETSCALEY()
 	{
@@ -16432,10 +15533,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.flagFloat = true;
 		}
 	}
-	// CUT
 
-	// Speaker object
-	// -----------------------------------------------------------------------
 	function EXP_GETCHANNELDUR()
 	{
 	}
@@ -16448,7 +15546,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.soundPlayer.getDurationChannel(value - 1);
 		}
 	}
-	// CUT
 
 	function EXP_GETCHANNELFREQ()
 	{
@@ -16462,7 +15559,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.soundPlayer.getFrequencyChannel(value - 1);
 		}
 	}
-	// CUT
 
 	function EXP_GETCHANNELSNDNAME() {
 	}
@@ -16474,7 +15570,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.soundPlayer.getSndNameChannel(value - 1);
 	    }
 	}
-	// CUT
 
 	function EXP_GETCHANNELPOS()
 	{
@@ -16488,7 +15583,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.soundPlayer.getPositionChannel(value - 1);
 		}
 	}
-	// CUT
 
 
 	function EXP_GETSAMPLEDUR()
@@ -16503,7 +15597,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.soundPlayer.getDurationSample(name);
 		}
 	}
-	// CUT
 
 	function EXP_GETSAMPLEFREQ()
 	{
@@ -16517,7 +15610,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.soundPlayer.getFrequencySample(name);
 		}
 	}
-	// CUT
 
 	function EXP_GETSAMPLEMAINPAN()
 	{
@@ -16534,7 +15626,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = p;
 		}
 	}
-	// CUT
 
 	function EXP_GETSAMPLEMAINVOL()
 	{
@@ -16546,7 +15637,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.soundPlayer.getMainVolume();
 		}
 	}
-	// CUT
 
 	function EXP_GETSAMPLEPOS()
 	{
@@ -16560,7 +15650,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.soundPlayer.getPositionSample(name);
 		}
 	}
-	// CUT
 
 	function EXP_GETCHANNELVOL()
 	{
@@ -16574,7 +15663,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.soundPlayer.getVolumeChannel(value - 1);
 		}
 	}
-	// CUT
 
 	function EXP_GETSAMPLEVOL()
 	{
@@ -16588,7 +15676,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.soundPlayer.getVolumeSample(name);
 		}
 	}
-	// CUT
 
 	function EXP_GETSAMPLEPAN()
 	{
@@ -16602,7 +15689,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = 0;
 		}
 	}
-	// CUT
 
 	function EXP_GETCHANNELPAN()
 	{
@@ -16616,10 +15702,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = 0;
 		}
 	}
-	// CUT
 
-	// Keyboard object
-	// ---------------------------------------------------------
 	function EXP_MOUSEWHEELDELTA()
 	{
 	}
@@ -16630,7 +15713,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.deltaWheel * 40;
 		}
 	}
-	// CUT
 
 	function EXP_XMOUSE()
 	{
@@ -16642,7 +15724,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.getXMouse();
 		}
 	}
-	// CUT
 
 	function EXP_YMOUSE()
 	{
@@ -16654,10 +15735,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.getYMouse();
 		}
 	}
-	// CUT
 
-	// Player object
-	// ---------------------------------------------------------
 	function EXP_GETINPUT()
 	{
 	}
@@ -16674,7 +15752,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = r;
 		}
 	}
-	// CUT
 
 	function EXP_GETINPUTKEY()
 	{
@@ -16690,45 +15767,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var s = "";
 			if (key < CRunApp.MAX_KEY)
 	        {
-	/*          var vkCode = rhPtr.rhApp.pcCtrlKeys[joueur * CRunApp.MAX_KEY + key];
-	            var c;
-				if (vkCode >= 96 && vkCode <= 105)
-				{
-					c = vkCode - 96;
-					s = "Numpad" + c.toString();
-				}
-				else if (vkCode >= 112 && vkCode <= 126)
-				{
-					c = vkCode - 112;
-					s = "F" + c.toString();
-				}
-				else if (vkCode >= 48 && vkCode <= 57)
-				{
-					c = vkCode - 48;
-					s = c.toString();
-				}
-				else if (vkCode >= 65 && vkCode <= 90)
-				{
-					s = String.fromCharCode(vkCode);
-				}
-				else
-				{
-					s = "Control key";
-					//TODO		    var n;
-					// for (n=0; n<NB_SPECIAL_KEYS; n++)
-					// {
-					// if (keys[n*2+1]==vkCode)
-					// {
-					// s=keyNames[n];
-					// break;
-					// }
-					// }
-				} */
 			}
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = s;
 		}
 	}
-	// CUT
 
 	function EXP_GETPLAYERNAME()
 	{
@@ -16740,7 +15782,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.playerNames[this.oi];
 		}
 	}
-	// CUT
 
 	function EXP_PLALIVES()
 	{
@@ -16752,7 +15793,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = rhPtr.rhApp.getLives()[this.oi];
 		}
 	}
-	// CUT
 
 	function EXP_PLASCORE()
 	{
@@ -16765,7 +15805,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = scores[this.oi];
 		}
 	}
-	// CUT
 
 	function EXP_EXTLOOPINDEX()
 	{
@@ -16789,10 +15828,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = x;
 		}
 	}
-	// CUT
-
-	// BOX2D MOVEMENTS
-	//////////////////////////////////////////////////////////////////////
 
 	function EXP_EXTGETFRICTION()
 	{
@@ -16810,7 +15845,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.rom.rmMovement.callMovement(CExp.EXP_EXTGETFRICTION, 0);
 		}
 	}
-	// CUT
 
 	function EXP_EXTGETRESTITUTION()
 	{
@@ -16828,7 +15862,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.rom.rmMovement.callMovement(CExp.EXP_EXTGETRESTITUTION, 0);
 		}
 	}
-	// CUT
 
 	function EXP_EXTGETDENSITY()
 	{
@@ -16846,7 +15879,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.rom.rmMovement.callMovement(CExp.EXP_EXTGETDENSITY, 0);
 		}
 	}
-	// CUT
 
 	function EXP_EXTGETVELOCITY()
 	{
@@ -16864,7 +15896,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.rom.rmMovement.callMovement(CExp.EXP_EXTGETVELOCITY, 0);
 		}
 	}
-	// CUT
 
 	function EXP_EXTGETANGLE()
 	{
@@ -16882,7 +15913,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.rom.rmMovement.callMovement(CExp.EXP_EXTGETANGLE, 0);
 		}
 	}
-	// CUT
 
 	function EXP_EXTGETRESTITUTION()
 	{
@@ -16900,7 +15930,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.rom.rmMovement.callMovement(CExp.EXP_EXTGETRESTITUTION, 0);
 		}
 	}
-	// CUT
 
 	function EXP_EXTWIDTH()
 	{
@@ -16918,7 +15947,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.hoImgWidth;
 		}
 	}
-	// CUT
 
 	function EXP_EXTHEIGHT()
 	{
@@ -16936,7 +15964,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.hoImgHeight;
 		}
 	}
-	// CUT
 
 	function EXP_EXTGETMASS() {
 	}
@@ -16951,7 +15978,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.rom.rmMovement.callMovement(CExp.EXP_EXTGETMASS, 0);
 	    }
 	}
-	// CUT
 
 	function EXP_EXTGETANGULARVELOCITY() {
 	}
@@ -16966,7 +15992,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.rom.rmMovement.callMovement(CExp.EXP_EXTGETANGULARVELOCITY, 0);
 	    }
 	}
-	// CUT
 
 	function EXP_EXTGETNAME() {
 	}
@@ -16981,7 +16006,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.hoOiList.oilName;
 	    }
 	}
-	// CUT
 
 	function EXP_NUMBEROFSELECTED() {
 	}
@@ -16991,15 +16015,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        var qoil = this.oiList;
 	        var poil;
 	        if ((qoil & 0x8000) == 0) {
-	            // Normal object
 	            poil = rhPtr.rhOiList[qoil];
 	            var noSelected = poil.oilNObjects;
 	            if (poil.oilNObjects > 0) {
-	                // Selected in current event?
 	                if (poil.oilEventCount == rhPtr.rhEvtProg.rh2EventCount) {
-	                    // Number of selected objects
 	                    noSelected = poil.oilNumOfSelected;
-	                    if (noSelected < 0)		// can this happen?
+	                    if (noSelected < 0)
 	                        noSelected = 0;
 	                }
 	            }
@@ -17017,11 +16038,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    poil = rhPtr.rhOiList[noil];
 	                    var noSelected = poil.oilNObjects;
 	                    if (poil.oilNObjects > 0) {
-	                        // Selected in current event?
 	                        if (poil.oilEventCount == rhPtr.rhEvtProg.rh2EventCount) {
-	                            // Number of selected objects
 	                            noSelected = poil.oilNumOfSelected;
-	                            if (noSelected < 0)		// can this happen?
+	                            if (noSelected < 0)
 	                                noSelected = 0;
 	                        }
 	                    }
@@ -17032,7 +16051,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        }
 	    }
 	}
-	// CUT
 
 	function EXP_EXTINSTANCEDATA() {
 	}
@@ -17053,27 +16071,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        rhPtr.rh4Results[rhPtr.rh4PosPile] = value;
 	    }
 	}
-	// CUT
-	// CRunApp object
-	// -----------------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 	__scope["FusionVersion"] = "Clickteam Fusion HTML5 Exporter Build 296.8";
 
 	CRunApp.MAX_PLAYER = 4;
@@ -17309,20 +16306,19 @@ window['Runtime'] = (function Runtime(__can, __path){
 		this.bLoading = false;
 		this.keyNew = false;
 		this.subApps = new Array(0);
-		this.preloaderType = -1;                        // HTML5PRELOADER_IMAGE (0) ou HTML5PRELOADER_FRAMENUM (1)
+		this.preloaderType = -1;
 		this.preloaderCircleCenterX = 0;
 		this.preloaderCircleCenterY = 0;
 		this.preloaderCircleRadius = 0;
 		this.preloaderCircleThickness = 0;
 		this.preloaderCircleColor = 0;
 		this.preloaderBackColor = 0;
-		this.preloaderFrameNumber = 0;        // première frame = 0
+		this.preloaderFrameNumber = 0;
 		this.transition = null;
 		this.transitionManager = null;
 		this.transitionDisplay = null;
 		this.transitionOldSurface = null;
 		this.bStartFadeIn = false;
-		// Browser detection
 		this.browserDetect = new BrowserDetect();
 		this.touchesID = null;
 		this.touchesX = null;
@@ -17428,7 +16424,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		},
 		digest:          function ()
 		{
-			// Charge le mini-header
 			this.file.seek(0);
 			var b = this.file.readBuffer(4);
 			this.bUnicode = false;
@@ -17440,14 +16435,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 			this.file.skipBytes(8);
 			this.file.skipBytes(4);
 
-			// Reserve les objets
 			this.OIList = new COIList();
 			this.imageBank = new CImageBank(this);
 			this.fontBank = new CFontBank(this);
 			this.soundBank = new CSoundBank(this);
 			this.soundPlayer = new CSoundPlayer(this);
 
-			// Lis les chunks
 			var posEnd;
 			var nbPass = 0, n;
 			var chID = 0;
@@ -17467,19 +16460,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				switch (chID)
 				{
-					// CHUNK_APPHEADER
 					case 0x2223:
 						this.loadAppHeader();
-						// Buffer pour les offsets frame
 						this.frameOffsets = new Array(this.gaNbFrames);
 						this.frameEffects = new Array(this.gaNbFrames);
 						this.frameEffectParams = new Array(this.gaNbFrames);
-						// Pour les password
 						this.framePasswords = new Array(this.gaNbFrames);
 						for (n = 0; n < this.gaNbFrames; n++)
 							this.framePasswords[n] = null;
 						break;
-					// CHUNK_APPHDR2
 					case 0x2245:
 						this.dwOptions = this.file.readAInt();
 						this.dwBuildType = this.file.readAInt();
@@ -17489,43 +16478,33 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    this.viewMode = this.file.readAShort();
 	                    this.hdr2Options2 = this.file.readAShort();
 						break;
-					// CHUNK_APPNAME
 					case 0x2224:
 						this.appName = this.file.readAString();
 						break;
-				    // CHUNK_APPCODEPAGE
 				    case 0x2246:
 				        this.codePage = this.file.readAInt();
 				        break;
-				   // Target file name
-					case 0x222E:		// CHUNK_APPEDITORFILENAME:
+					case 0x222E:
 						this.appEditorFilename = this.file.readAString();
 						break;
-					// Touch Screen message for iOS
-					case 0x224E:        // CHUNK_HTML5_TOUCHME
+					case 0x224E:
 						this.m_touchMe = this.file.readAString();
 						break;
-					// CHUNK_GLOBALVALUES
 					case 0x2232:
 						this.loadGlobalValues();
 						break;
-					// CHUNK_GLOBALSTRINGS
 					case 0x2233:
 						this.loadGlobalStrings();
 						break;
-					// CHUNK_FRAMEITEMS
-					// CHUNK_FRAMEITEMS_2
 					case 0x2229:
 				    case 0x223F:
 					    this.extLoader = new CExtLoader(this);
 					    this.extLoader.createList(this.file);
 					    this.OIList.preLoad(this.file);
 						break;
-					// CHUNK_FRAMEHANDLES
 					case 0x222B:
 						this.loadFrameHandles(chSize);
 						break;
-					// CHUNK_HTML5PRELOADER
 					case 0x224A:
 						this.preloaderType = this.file.readAInt();
 						this.preloaderCircleCenterX = this.file.readAInt();
@@ -17542,14 +16521,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 						this.preloaderFrameNumber = this.file.readAInt();
 						this.loadPreloader = true;
 						break;
-					// CHUNK_FRAME
 					case 0x3333:
-						// Repere les positions des frames dans le fichier
 						this.frameOffsets[this.frameMaxIndex] = this.file.getFilePointer();
 						var frID = 0;
 						var frFlags;
 						var frSize;
-						while (frID != 0x7F7F)		// CHUNK_LAST
+						while (frID != 0x7F7F)
 						{
 							frID = this.file.readAShort();
 							frFlags = this.file.readAShort();
@@ -17577,7 +16554,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 									this.frameEffects[this.frameMaxIndex] = this.file.readAInt();
 									this.frameEffectParams[this.frameMaxIndex] = this.file.readAInt();
 									break;
-								// CHUNK_MOSAICIMAGETABLE
 								case 0x3348:
 									var number = frSize / (3 * 2);
 									var n;
@@ -17597,7 +16573,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						}
 						this.frameMaxIndex++;
 						break;
-					// CHUNK_BINARYFILES
 					case 0x2238:
 						var nFiles = this.file.readAInt();
 						this.embeddedFiles = new Array(nFiles);
@@ -17607,30 +16582,24 @@ window['Runtime'] = (function Runtime(__can, __path){
 							this.embeddedFiles[n].preLoad();
 						}
 						break;
-					// CHUNK_IMAGE
 					case 0x6666:
 						this.imageBank.preLoad(this.file);
 						break;
-					// CHUNK_FONT
 					case 0x6667:
 						this.fontBank.preLoad(this.file);
 						break;
-					// CHUNK_SOUNDS
 					case 0x6668:
 						this.soundBank.preLoad(this.file);
 						break;
 				}
 
-				// Positionne a la fin du chunk
 				this.file.seek(posEnd);
 			}
 
 			this.context = new StandardRenderer(this.canvas);
 
-			// Fixe le flags multiple samples
 			this.soundPlayer.setMultipleSounds((this.gaFlags & CRunApp.GA_MIX) != 0);
 
-			// Cree le sprite principal
 			if (this.parentApp == null)
 			{
 				this.mainSprite = new Sprite();
@@ -17662,19 +16631,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 		},
 		startApplication:   function ()
 		{
-			//	    this.dwOptions |= CRunApp.AH2OPT_LOADDATAATSTART;        // FRANCOIS
-			//	    this.dwOptions |= CRunApp.AH2OPT_LOADSOUNDSONTOUCH;
 
-			// Specific sound handling if on iOS
 			this.iOS = !!(/iPad|iPhone|iPod/.test(navigator.platform)
 	  || (navigator.platform === "MacIntel" && typeof navigator.standalone !== "undefined"));
-			if (this.iOS && this.soundBank.nHandlesReel > 0) // && (this.dwOptions & CRunApp.AH2OPT_LOADSOUNDSONTOUCH) != 0)
+			if (this.iOS && this.soundBank.nHandlesReel > 0)
 			{
 				this.silentSound = new CSound(this);
 				this.silentSound.loadSilent();
 			}
 
-			//		if (this.gaFlags&CRunApp.GA_STRETCH)
 			this.resizeCanvas();
 
 			this.sysEvents = new CArrayList();
@@ -17760,19 +16725,14 @@ window['Runtime'] = (function Runtime(__can, __path){
 					that.resizeCanvas();
 				}, false);
 
-	            // Does the browser support pointer events?
 				if (window.PointerEvent) {
-				    // Disable Edge default touch handling if Multiple Touch object is included
 				    if (typeof (CRunMultipleTouch) === "undefined") {
-				        //console.log("Multiple Touch not included => keep touch interception by browser");
 				    } else {
-				        //console.log("Multiple Touch included => disable touch interception by browser");
 				        this.canvas.setAttribute("style", "-ms-touch-action: none;");
 				        this.canvas.setAttribute("style", "touch-action: none;");
 				    }
 
 				    this.canvas.addEventListener('pointerdown', function (event) {
-				        //where should re direct these events
 				        switch (event.pointerType) {
 				            case 'mouse':
 				            case 'pen':
@@ -17783,14 +16743,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 				                break;
 				        }
 
-				        //prevent default firing
 				        if (event.preventDefault) {
 				            event.preventDefault();
 				        }
 				    }, false);
 
 				    this.canvas.addEventListener('pointermove', function (event) {
-				        //where should re direct these events
 				        switch (event.pointerType) {
 				            case 'mouse':
 				            case 'pen':
@@ -17801,14 +16759,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 				                break;
 				        }
 
-				        //prevent default firing
 				        if (event.preventDefault) {
 				            event.preventDefault();
 				        }
 				    }, false);
 
 				    this.canvas.addEventListener('pointerup', function (event) {
-				        //where should re direct these events
 				        switch (event.pointerType) {
 				            case 'mouse':
 				            case 'pen':
@@ -17825,7 +16781,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				    }, false);
 
 				    this.canvas.addEventListener('pointercancel', function (event) {
-				        //where should re direct these events
 				        switch (event.pointerType) {
 				            case 'touch':
 				                that.touchEnd(event, true);
@@ -17838,7 +16793,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				    }, false);
 				}
 				else {
-	                // The browser doesn't support pointer events
 				    this.canvas.addEventListener("mousemove", function (e) {
 				        that.mouseMove(e, that.canvas);
 				        if (e.preventDefault) e.preventDefault();
@@ -17929,13 +16883,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					    that.touchEnd(e, false);
 						if (e.preventDefault) e.preventDefault();
 					}, false);
-					/*
-					 var body=document.getElementsByTagName("body")[0];
-					 body.addEventListener( 'touchstart', function(e)
-					 {
-					 e.preventDefault();
-					 }, false );
-					 */
 				}
 				window.focus();
 				this.setUpdate();
@@ -17969,12 +16916,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 		},
 		resizeCanvas:       function ()
 		{
+			if (this.parentApp == null) this.gaFlags |= CRunApp.GA_STRETCH | CRunApp.GA_STRETCHTOFIT;
 
-			/*		if(navigator.userAgent.match(/Android/i))
-			 {
-			 window.scrollTo(0,1);
-			 }
-			 */
 			var width = this.gaCxWin;
 			var height = this.gaCyWin;
 
@@ -18015,27 +16958,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				    objParent.style.height = this.canvas.height.toString() + "px";
 				    objParent.position = "absolute";
 				}
-			    /*
-				this.canvas.style.left = leftX.toString() + "px";
-				this.canvas.style.top = topY.toString() + "px";
-				var objParent = this.canvas;
-				while (objParent)
-				{
-					objParent.style.left = leftX.toString() + "px";
-					objParent.style.top = topY.toString() + "px";
-					objParent.position = "absolute";
-					objParent = objParent.offsetParent;
-				}
-				/*
-				 var objParent=this.canvas;
-				 while (objParent)
-				 {
-				 objParent.style.left="0px";
-				 objParent.style.top="0px";
-				 objParent.position = "absolute";
-				 objParent = objParent.offsetParent;
-				 }
-				 */
 			}
 			if (this.run)
 				this.run.autoResize();
@@ -18076,18 +16998,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			this.imagesToLoad++;
 			this.loading = true;
 		},
-		/*
-		 loadAllDataNow:function()
-		 {
-		 while (this.dataToLoad.size() > 0)
-		 {
-		 var data = this.dataToLoad.get(0);
-		 this.dataLoading.add(data);
-		 this.dataToLoad.removeIndex(0);
-		 data.doLoad();
-		 }
-		 },
-		 */
 		stepApplication:    function ()
 		{
 			if (this.infoPath)
@@ -18125,7 +17035,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 							if (this.bZoom)
 							{
-								//bRestore = true;
 								context.save();
 								context.translate(this.scXDest, this.scYDest);
 								if (this.scAngle != 0)
@@ -18372,26 +17281,21 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 			} while (bLoop == true);
 
-			// Quit ?
 			if (this.appRunningState == CRunApp.SL_QUIT)
 			{
 				bContinue = false;
 			}
-			// Continue?
 			return bContinue;
 		},
 
 		endApplication: function ()
 		{
-			// Remove listeners
 			if (this.parentApp==null)
 			{
 	            var that = this;
 
-				// Remove event handlers
 				if (window.PointerEvent) {
 				    this.canvas.addEventListener('pointerdown', function (event) {
-				        //where should re direct these events
 				        switch (event.pointerType) {
 				            case 'mouse':
 				            case 'pen':
@@ -18402,14 +17306,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 				                break;
 				        }
 
-				        //prevent default firing
 				        if (event.preventDefault) {
 				            event.preventDefault();
 				        }
 				    }, false);
 
 				    this.canvas.addEventListener('pointermove', function (event) {
-				        //where should re direct these events
 				        switch (event.pointerType) {
 				            case 'mouse':
 				            case 'pen':
@@ -18420,14 +17322,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 				                break;
 				        }
 
-				        //prevent default firing
 				        if (event.preventDefault) {
 				            event.preventDefault();
 				        }
 				    }, false);
 
 				    this.canvas.addEventListener('pointerup', function (event) {
-				        //where should re direct these events
 				        switch (event.pointerType) {
 				            case 'mouse':
 				            case 'pen':
@@ -18444,7 +17344,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				    }, false);
 
 				    this.canvas.addEventListener('pointercancel', function (event) {
-				        //where should re direct these events
 				        switch (event.pointerType) {
 				            case 'touch':
 				                that.touchEnd(event, true);
@@ -18457,7 +17356,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				    }, false);
 				}
 				else {
-	                // The browser doesn't support pointer events
 				    this.canvas.addEventListener("mousemove", function (e) {
 				        that.mouseMove(e, that.canvas);
 				        if (e.preventDefault) e.preventDefault();
@@ -18489,19 +17387,16 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}, false);
 			}
 
-			// Stop sounds == n
 			if (this.soundPlayer != null && !this.isPreloaderSubApp)
 			{
 				this.soundPlayer.stopAllSounds();
 			}
 			if(this.silentSound)
 				this.silentSound = null;
-			//		this.exitFullScreen();
 		},
 
 		startTheFrame: function ()
 		{
-			// Charge la frame
 			if (this.nextFrame != this.currentFrame)
 			{
 				this.frame = new CRunFrame(this);
@@ -18510,13 +17405,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 			this.frameColor = this.frame.leBackground;
 			this.currentFrame = this.nextFrame;
 
-			// Init runtime variables
 			this.frame.leX = this.frame.leY = 0;
 			this.frame.leLastScrlX = this.frame.leLastScrlY = 0;
 			this.frame.rhOK = false;
 			this.initScreenZoom();
 
-			// Creates display planes
 			var n;
 			if (this.parentApp != null)
 			{
@@ -18668,7 +17561,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 			if (this.appRunningState == CRunApp.SL_STARTFRAME)
 			{
-				// If invalid frame number, quit current game
 				if (this.nextFrame < 0 || this.nextFrame >= this.gaNbFrames)
 				{
 					this.appRunningState = this.currentFrame;
@@ -18715,7 +17607,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				renderer.renderSolidColor(0, 0, this.gaCxWin, this.gaCyWin, this.frameColor);
 				this.mainSprite.draw(renderer, 0, 0);
 
-				// Fill source surface
 				renderer = new StandardRenderer(pSf1);
 				if ((pData.transFlags & CTransitionData.TRFLAG_COLOR) != 0)
 					renderer.renderSolidColor(0, 0, this.gaCxWin, this.gaCyWin, pData.transColor);
@@ -18726,7 +17617,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						renderer.renderSimpleImage(pOldSurf, 0, 0, pOldSurf.width, pOldSurf.height, 0, 0);
 				}
 
-				// Reset current surface
 				this.transitionDisplay = document.createElement("canvas");
 				this.transitionDisplay.width = this.gaCxWin;
 				this.transitionDisplay.height = this.gaCyWin;
@@ -18781,7 +17671,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var pSf2 = null;
 			var pData = this.frame.fadeOut;
 
-			// V2 transitions
 			if (pData != null)
 			{
 				pSf1 = document.createElement("canvas");
@@ -18823,7 +17712,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				if (this.transition.isCompleted())
 				{
 					this.endFrameFadeOut();
-					return false;		// Stop
+					return false;
 				}
 				this.transition.stepDraw(CTrans.TRFLAG_FADEOUT);
 			}
@@ -18866,7 +17755,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			{
 				for (m = 0; m < CRunApp.MAX_KEY; m++)
 				{
-					this.pcCtrlKeys[n * CRunApp.MAX_KEY + m] = this.file.readAShort();	//CKeyConvert.getFlashKey(file.readAShort());
+					this.pcCtrlKeys[n * CRunApp.MAX_KEY + m] = this.file.readAShort();
 				}
 			}
 			this.gaBorderColour = this.file.readAColor();
@@ -18943,7 +17832,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			var n;
 
-			// Vies et score
 			if (this.parentApp == null || (this.parentApp != null && (this.parentOptions & CCCA.CCAF_SHARE_LIVES) == 0))
 			{
 				this.lives = new Array(CRunApp.MAX_PLAYER);
@@ -18974,7 +17862,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.playerNames[n] = "";
 			}
 
-			// Global values
 			if (this.parentApp == null || (this.parentApp != null && (this.parentOptions & CCCA.CCAF_SHARE_GLOBALVALUES) == 0))
 			{
 				this.gValues = new Array(this.nGlobalValuesInit);
@@ -18984,7 +17871,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			else
 				this.gValues = null;
 
-			// Global strings
 			if (this.parentApp == null || (this.parentApp != null && (this.parentOptions & CCCA.CCAF_SHARE_GLOBALVALUES) == 0))
 			{
 				this.gStrings = new Array(this.nGlobalStringsInit);
@@ -19112,8 +17998,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				strings[num] = value;
 		},
 
-		// Event handlers
-		// -----------------------------------------------------
 		doKeyPress:        function (e)
 		{
 			if (e)
@@ -19137,7 +18021,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			if (e)
 			{
-				// Handles key events
 				var code = e.keyCode;
 				this.keyBuffer[code] = true;
 				this.keyNew = true;
@@ -19202,7 +18085,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			for (n = 0; n < this.subApps.length; n++)
 				this.subApps[n].mouseMove(e, obj);
 
-			//if (!this.touchable && flag != 0x12345678)
 			    this.touchMove(new CFakeTouch(e.pageX, e.pageY, this.canvas), false);
 		},
 		_mouseButtonFromEvent: function (event) {
@@ -19243,7 +18125,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			for (n = 0; n < this.subApps.length; n++)
 				this.subApps[n].mouseUp(e);
 
-			//if (!this.touchable)
 			    this.touchEnd(new CFakeTouch(e.pageX, e.pageY, this.canvas), false);
 		},
 		mouseDown: function (e, pointerEvent)
@@ -19254,13 +18135,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 			this.keyNew = true;
 			this.keyBuffer[code] = true;
 
-		    // Enable sounds in Chrome
 			this.enableSoundsInChrome();
 
-		    //handle mouse button event
 			if (this.run != null && this.run.rhEvtProg != null) {
 			    if (pointerEvent) {
-			        //single or double click?
 			        var now = Date.now();
 			        var nClicks = (this.mouseDoubleClickTimestamp !== null && this.mouseDoubleClickCode == code && now - this.mouseDoubleClickTimestamp <= CRunApp.MOUSE_DOUBLE_CLICK_DELAY) ? 2 : 1;
 			        this.mouseDoubleClickCode = code;
@@ -19273,23 +18151,17 @@ window['Runtime'] = (function Runtime(__can, __path){
 			            this.run.rhEvtProg.onMouseButton(code - CRunApp.VK_LBUTTON, 1);
 			        }
 			        else {
-			            //single or double click, we check the number of "clicks" in quick repetition check for odd/even
-			            //e.detail % 2 == 0 is double click!
 			            this.run.rhEvtProg.onMouseButton(code - CRunApp.VK_LBUTTON, e.detail % 2 == 0 ? 2 : 1);
 			        }
 			    }
 			}
 
-		    //pass to sub apps
 			var n;
 			for (n = 0; n < this.subApps.length; n++)
 			    this.subApps[n].mouseDown(e, pointerEvent);
 
-		    //handle touches
-			//if (!this.touchable)
 			    this.touchStart(new CFakeTouch(e.pageX, e.pageY, this.canvas), false);
 
-		    // Build 289: give focus to window when user clicks
 			window.focus();
 		},
 		forceMouseButton:  function (bDown)
@@ -19308,23 +18180,17 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var n;
 			for (n = 0; n < this.subApps.length; n++)
 				this.subApps[n].mouseOut(e);
-			//if (!this.touchable)
 			    this.touchEnd(new CFakeTouch(e.pageX, e.pageY, this.canvas), false);
 		},
-	    // For IE only
 		click:             function (e)
 		{
 		    if (this.browserDetect.isIE) {
-		        //if (this.run != null && this.run.rhEvtProg != null)
-		        //  this.run.rhEvtProg.onMouseButton(0, 1);
 
-		        // Handles clicks
 		        var n;
 		        for (n = 0; n < this.subApps.length; n++)
 		            this.subApps[n].click(e);
 		    }
 		},
-	    // For IE only
 		dblClick:          function (e)
 		{
 		    if (this.browserDetect.isIE) {
@@ -19347,7 +18213,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.run.onMouseWheel(this.deltaWheel);
 		},
 
-	    // Enable sounds in Chrome, actual 292.27 all browser need this, IE was superseed by EDGE
 		enableSoundsInChrome: function ()
 		{
 		    if (!this.browserDetect.isIE && this.soundContext != null && this.soundContext.state == 'suspended')
@@ -19356,10 +18221,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		touchStart: function (event, pointerEvent)
 		{
-	        // Enable sounds in Chrome
 		    this.enableSoundsInChrome();
 
-		    // Enable sounds on iOS
 		    if (!this.iOS && this.silentSound)
 			{
 				this.silentSound.playIt();
@@ -19471,7 +18334,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		},
 		touchEnd: function (event, pointerEvent)
 		{
-		    // Enable sounds on iOS
 		    if (this.iOS && this.silentSound) {
 		        this.silentSound.playIt();
 		        this.silentSound = null;
@@ -19558,8 +18420,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			this.touchCalls.removeObject(object);
 		},
 
-		// Embedded files
-		// ----------------
 		getEmbeddedFile: function (path)
 		{
 			if (this.embeddedFiles != null)
@@ -19592,8 +18452,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		},
 
 
-		// Full screen
-		// ----------------------------------
 		enterFullScreen: function ()
 		{
 			if (this.canvas["requestFullScreen"])
@@ -19683,27 +18541,26 @@ window['Runtime'] = (function Runtime(__can, __path){
 		    this.accGravY = agy;
 		    this.accGravZ = agz;
 
-		    // Adjust this to device rotation
 		    switch (window.orientation) {
-		        case 0:     // portrait
+		        case 0:
 		            this.accX = -ax;
 		            this.accY = ay;
 		            this.accGravX = -agx;
 		            this.accGravY = agy;
 		            break;
-		        case 90:     // landscape
+		        case 90:
 		            this.accX = ay;
 		            this.accY = ax;
 		            this.accGravX = agy;
 		            this.accGravY = agx;
 		            break;
-		        case 180:    // portrait flipped
+		        case 180:
 		            this.accX = ax;
 		            this.accY = -ay;
 		            this.accGravX = agx;
 		            this.accGravY = -agy;
 		            break;
-		        case -90:     // landscape flipped
+		        case -90:
 		            this.accX = -ay;
 		            this.accY = -ax;
 		            this.accGravX = -agy;
@@ -19722,7 +18579,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		endAccelerometer: function () {
 		    this.accelerometer--;
 		    if (this.accelerometer <= 0) {
-		        //__scope.ondevicemotion = null;
 		        if (window.DeviceMotionEvent) {
 		            window.removeEventListener("devicemotion", this.accelerometerHandler);
 		        }
@@ -19743,7 +18599,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return joystick;
 		},
 
-		// Draws the "Touch screen to continue" line for preloaders
 		drawContinue:       function (preloader)
 		{
 			if (preloader.touchMe)
@@ -19823,8 +18678,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		this.changedTouches[0] = {pageX: x, pageY: y, target: t, identifier: CRunApp.FAKE_TOUCHIDENTIFIER};
 	}
 
-	// CRunFrame object
-	// ----------------------------------------------------------------
 	CRunFrame.LEF_DISPLAYNAME = 0x0001;
 	CRunFrame.LEF_GRABDESKTOP = 0x0002;
 	CRunFrame.LEF_KEEPDISPLAY = 0x0004;
@@ -19890,10 +18743,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 	{
 		loadFullFrame: function (index)
 		{
-			// Positionne le fichier
 			this.app.file.seek(this.app.frameOffsets[index]);
 
-			// Charge la frame
 			this.evtProg = new CEventProgram(this.app);
 			this.LOList = new CLOList();
 			this.leVirtualRect = new CRect();
@@ -19929,7 +18780,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						}
 						break;
 
-					// CHUNK_MOSAICIMAGETABLE
 					case 0x3348:
 						var number = chSize / (3 * 2);
 						this.mosaicHandles = new Array(number);
@@ -19947,7 +18797,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						this.mosaicMaxHandle++;
 						break;
 
-					// CHUNK_FRAME_HTML5_OPTIONS
 					case 0x334A:
 						this.joystick = this.app.file.readAShort();
 						this.html5Options = this.app.file.readAShort();
@@ -19969,13 +18818,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 						this.frameName = this.app.file.readAString();
 						break;
 
-					// CHUNK_FRAMEFADEIN
 					case 0x333B:
 						this.fadeIn = new CTransitionData();
 						this.fadeIn.load(this.app.file);
 						break;
 
-					// CHUNK_FRAMEFADEOUT
 					case 0x333C:
 						this.fadeOut = new CTransitionData();
 						this.fadeOut.load(this.app.file);
@@ -19998,7 +18845,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						this.maxObjects = this.evtProg.maxObjects;
 						break;
 				}
-				// Positionne a la fin du chunk
 				this.app.file.seek(this.posEnd);
 			}
 
@@ -20037,7 +18883,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 	        }
 
-	        // Change obstacle background objects in box mode if windows-like collisions
 	        if ((this.app.hdr2Options2 & CRunApp.AH2OPT2_WINDOWSLIKEBOXCOLLISIONS) != 0) {
 	            for (n = 0; n < this.app.OIList.oiMaxIndex; n++) {
 	                var poi = this.app.OIList.ois[n];
@@ -20089,8 +18934,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CSoundPlayer object
-	// ----------------------------------------------------------------
 	CSoundPlayer.NCHANNELS = 48;
 	function CSoundPlayer(a)
 	{
@@ -20137,7 +18980,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.maybePlayableFormats |= (1 << n);
 		}
 
-		// Use WEB AUDIO?
 		var papp = a;
 		while (papp.parentApp != null)
 		    papp = papp.parentApp;
@@ -20187,7 +19029,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 	      			function(e)
 	      			{ 
 	      				console.log("Sound Error, name: " + cSound.name + ", file number: " + cSound.handle + ", error: " + (e && e.message));
-							cSound.buffer = that.context.createBuffer(1, 1, 22050); // silent stand-in
+							cSound.buffer = that.context.createBuffer(1, 1, 22050);
 							cSound.response = null;
 							that.app.dataHasLoaded(cSound);
 							that.decoding = false;
@@ -20232,7 +19074,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				channel = 0;
 			if (channel < 0)
 	        {
-	            // Search for free channel
 				for (n = 0; n < CSoundPlayer.NCHANNELS; n++)
 				{
 					if (this.channels[n] == null && this.bLocked[n] == false)
@@ -20242,7 +19083,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 				if (n == CSoundPlayer.NCHANNELS)
 	            {
-	                // No free channel found, take the first unlocked, interruptible one
 					for (n = 0; n < CSoundPlayer.NCHANNELS; n++)
 					{
 						if (this.bLocked[n] == false)
@@ -20260,7 +19100,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				channel = n;
 				if (channel >= 0 && channel < CSoundPlayer.NCHANNELS)
 	            {
-	                // Set channnel volume
 	                if (_volume == -1)
 	                    this.volumes[channel] = this.mainVolume;
 				}
@@ -20279,7 +19118,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 	        }
 
-	        // ???
 			for (n = 0; n < CSoundPlayer.NCHANNELS; n++)
 			{
 				if (this.channels[n] == sound)
@@ -20536,8 +19374,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		setFrequencyChannel: function (channel, freq)
 		{
-			//        if (freq<0) freq=0;
-			//        if (freq>100000) freq= 100000;
 
 			if (channel >= 0 && channel < CSoundPlayer.NCHANNELS)
 			{
@@ -20550,8 +19386,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		setFrequencySample: function (handle, freq)
 		{
-			//        if (freq<0) freq=0;
-			//        if (freq>100000) freq= 100000;
 
 			var c;
 			for (c = 0; c < CSoundPlayer.NCHANNELS; c++)
@@ -20762,8 +19596,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// Embedded Files
-	// ------------------------------------------------------------
 	function CEmbeddedFile(a)
 	{
 		this.app = a;
@@ -20789,15 +19621,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// Preloader
-	// -------------------------------------------------------------
 	function CPreloaderImage(a)
 	{
 		this.app = a;
 		this.isLoaded = false;
 		this.subApp = null;
 		this.context = this.app.context;
-		this.radius = this.app.preloaderCircleRadius;   // * (this.app.scaleX + this.app.scaleY) / 2;
+		this.radius = this.app.preloaderCircleRadius;
 		this.color = this.app.preloaderCircleColor;
 		this.xCenter = this.app.preloaderCircleCenterX;
 		if (this.xCenter < 0)
@@ -20806,7 +19636,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 		if (this.yCenter < 0)
 			this.yCenter = this.app.gaCyWin / 2;
 		this.currentAngle = 0;
-		this.size = this.app.preloaderCircleThickness;  // * (this.app.scaleX + this.app.scaleY) / 2;
+		this.size = this.app.preloaderCircleThickness;
 		this.oldAngle = 0;
 		this.counter = 25;
 		this.phase = 0;
@@ -20980,7 +19810,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						return;
 				}
 			}
-			//            this.context.renderSolidColor(this.rect.left, this.rect.top, this.width, this.height, this.app.frameColor, 0, 0);
 			this.context.renderSolidColor(this.rect.left, this.rect.top, this.width, this.height, this.backColor, CRSpr.BOP_BLEND, this.alpha);
 			this.context.renderRect(this.rect.left, this.rect.top, this.width, this.height, this.borderColor, 1, CRSpr.BOP_BLEND, this.alpha);
 			this.position = this.app.imagesLoaded / this.app.imagesToLoad * (this.width - 2);
@@ -21070,8 +19899,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		isComplete: function ()
 		{
 			var bComplete = this.subApp.subAppStopped;
-			// if (this.app.silentSound)
-			// 	bComplete = false;
 			if (bComplete)
 			{
 
@@ -21103,8 +19930,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// Virtual joystick
-	// ----------------------------------------------------------------
 	CJoystick.KEY_JOYSTICK = 0;
 	CJoystick.KEY_FIRE1 = 1;
 	CJoystick.KEY_FIRE2 = 2;
@@ -21157,7 +19982,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 		        this.joyBack = CImage.createFromFile(this.app, "joyback.png");
 		        this.joyFront = CImage.createFromFile(this.app, "joyfront.png");
 		    }
-		    if (this.joyUp == null && (this.app.frame.html5Options & CRunFrame.HTML5FOPT_JOYSTICK_DPAD) != 0)     // need to test the frame option, as this.flags may not be initialized yet
+		    if (this.joyUp == null && (this.app.frame.html5Options & CRunFrame.HTML5FOPT_JOYSTICK_DPAD) != 0)
 	        {
 		        this.joyUp = CImage.createFromFile(this.app, "joyup.png");
 		        this.joyUpD = CImage.createFromFile(this.app, "joyupd.png");
@@ -21389,7 +20214,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		    this.joystick &= 0xF0;
 		    var h = Math.sqrt(this.joystickX * this.joystickX + this.joystickY * this.joystickY);
 
-		    // Is the radius vector above the deadzone and border of the joystick base
 		    if (h > this.joydeadzone && h <= this.joyradsize)
 		    {
 		        this.joystickX = Math.cos(angle) * this.joyradsize/2;
@@ -21397,55 +20221,45 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		        var j = 0;
 
-		        // Checking in 45 degrees zone equal (PI/4); 1/4, 2/4, 3/4, 4/4, 5/4, 6/4, 7/4, 8/4
-		        // organized like 8/4, 2/4, 4/4, 6/4,  priority for right, up, left and down
 		        if (angle >= 0.0)
 		        {
 		            while (true)
 		            {
-		                // Right
 		                if (this.insideZone(angle, 0, this.joyanglezone) || this.insideZone(angle, (Math.PI) * 2, this.joyanglezone))
 		                {
 		                    j = 8;
 		                    break;
 		                }
-		                // Up
 		                if (this.insideZone(angle, Math.PI / 2, this.joyanglezone))
 		                {
 		                    j = 1;
 		                    break;
 		                }
-		                // Left
 		                if (this.insideZone(angle, (Math.PI), this.joyanglezone))
 		                {
 		                    j = 4;
 		                    break;
 		                }
-		                // Down
 		                if (this.insideZone(angle, (Math.PI / 4) * 6, this.joyanglezone))
 		                {
 		                    j = 2;
 		                    break;
 		                }
-		                // Right/Up
 		                if (this.insideZone(angle, Math.PI / 4, Math.PI / 2 - this.joyanglezone))
 		                {
 		                    j = 9;
 		                    break;
 		                }
-		                // Left/Up
 		                if (this.insideZone(angle, (Math.PI / 4) * 3, Math.PI / 2 - this.joyanglezone))
 		                {
 		                    j = 5;
 		                    break;
 		                }
-		                // Left/Down
 		                if (this.insideZone(angle, (Math.PI / 4) * 5, Math.PI / 2 - this.joyanglezone))
 		                {
 		                    j = 6;
 		                    break;
 		                }
-		                // Right/Down
 		                if (this.insideZone(angle, (Math.PI / 4) * 7, Math.PI / 2 - this.joyanglezone))
 		                {
 		                    j = 10;
@@ -21502,7 +20316,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			{
 			    this.touches[CJoystick.KEY_JOYSTICK] = touch.identifier;
 			}
-		    //if (key == CJoystick.KEY_JOYSTICK && touch.identifier == this.touches[CJoystick.KEY_JOYSTICK])
 			if ( this.touches[CJoystick.KEY_JOYSTICK] == touch.identifier )
 			{
 			    this.updateJoystickState(x, y);
@@ -21511,7 +20324,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		insideZone: function (angle, angle_ref, gap)
 		{
-			// check if the angle is in the range, could be ported using degrees instead.
 			return (angle > (angle_ref - gap / 2) && angle < (angle_ref + gap / 2));
 		},
 
@@ -21594,26 +20406,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return this.joystick;
 		}
 	}
-	// CRun Object
-	// -----------------------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 * 
-	 * Permission is hereby granted to any person obtaining a legal copy 
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for 
-	 * debugging, optimizing, or customizing applications created with 
-	 * Clickteam Multimedia Fusion 2. 
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 
 	CRun.GAMEFLAGS_VBLINDEP = 0x0002;
 	CRun.GAMEFLAGS_LIMITEDSCROLL = 0x0004;
@@ -21711,17 +20503,17 @@ window['Runtime'] = (function Runtime(__can, __path){
 	{
 		switch (comp)
 		{
-			case 0:	// COMPARE_EQ:
+			case 0:
 				return pValue1 == pValue2;
-			case 1:	// COMPARE_NE:
+			case 1:
 				return pValue1 != pValue2;
-			case 2:	// COMPARE_LE:
+			case 2:
 				return pValue1 <= pValue2;
-			case 3:	// COMPARE_LT:
+			case 3:
 				return pValue1 < pValue2;
-			case 4:	// COMPARE_GE:
+			case 4:
 				return pValue1 >= pValue2;
-			case 5:	// COMPARE_GT:
+			case 5:
 				return pValue1 > pValue2;
 		}
 		return false;
@@ -21731,17 +20523,17 @@ window['Runtime'] = (function Runtime(__can, __path){
 	{
 		switch (comparaison)
 		{
-			case 0:	// COMPARE_EQ:
+			case 0:
 				return (value1 == value2);
-			case 1:	// COMPARE_NE:
+			case 1:
 				return (value1 != value2);
-			case 2:	// COMPARE_LE:
+			case 2:
 				return (value1 <= value2);
-			case 3:	// COMPARE_LT:
+			case 3:
 				return (value1 < value2);
-			case 4:	// COMPARE_GE:
+			case 4:
 				return (value1 >= value2);
-			case 5:	// COMPARE_GT:
+			case 5:
 				return (value1 > value2);
 		}
 		return false;
@@ -21811,7 +20603,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		this.rh3YMaximumKill = 0;
 		this.rh3Graine = 0;
 		this.rh4DemoMode = 0;
-		//	this.rh4Demo=null;
 		this.rh4PauseKey = 0;
 		this.rh4CurrentFastLoop = null;
 		this.rh4EndOfPause = 0;
@@ -22094,7 +20885,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			this.rh2NewPlayer = new Array(4);
 			this.rh2InputMask = new Array(4);
 			this.rhPlayer = new Array(4);
-			//		this.rhEvtProg.rh2CurrentClick = -1;
 			this.rh4MvtTimerCoef = 0;
 
 			var n;
@@ -22171,7 +20961,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 							this.rhApp.joystick.reset(flags);
 						}
 
-						// Accelerometer joystick
 						if (this.rhFrame.joystick == CRunFrame.JOYSTICK_ACCELEROMETER)
 						{
 							this.rhApp.startAccJoystick();
@@ -22202,12 +20991,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 			this.rhEvtProg.assemblePrograms(this);
 
 			this.showMouse();
-			//this.captureMouse();
 			this.rhQuitParam = 0;
 			this.f_InitLoop();
 			this.bodiesCreated = false;
 
-			//TODO		rhEvtProg.HandleKeyRepeat();
 		},
 
 		doRunLoop: function ()
@@ -22249,17 +21036,14 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 			else
 			{
-				// Calls the game
 				this.rhApp.appRunFlags |= CRunApp.ARF_INGAMELOOP;
 				var quit = this.f_GameLoop();
 				this.rhApp.appRunFlags &= ~CRunApp.ARF_INGAMELOOP;
 
-				// Si fin de FADE IN, detruit les sprites
 				if ((this.rhGameFlags & CRun.GAMEFLAGS_FIRSTLOOPFADEIN) != 0)
 				{
 					var date = new Date();
 					this.fadeTimerDelta = date.getTime() - this.rhTimerOld;
-					// TODO rhFrame.fadeVblDelta = rhApp.newGetCptVbl() - rhVBLOld;
 					this.y_KillLevel(true);
 					this.rhEvtProg.unBranchPrograms();
 				}
@@ -22316,9 +21100,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 						this.rhEvtProg.prepareProgram();
 						this.rhEvtProg.assemblePrograms(this);
 						this.f_InitLoop();
-						//				this.rhEvtProg.HandleKeyRepeat();
 						this.showMouse();
-						//this.captureMouse();
 						quit = 0;
 						this.rhQuitParam = 0;
 						break;
@@ -22338,7 +21120,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			var quitParam;
 
-			// Filtre les codes internes
 			if (this.rhQuit > 100)
 			{
 				this.rhQuit = CRun.LOOPEXIT_ENDGAME;
@@ -22399,22 +21180,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 					}
 					count++;
 
-					//var ocPtr = oiPtr.oiOC;
-					//if ((ocPtr.ocOEFlags & CObjectCommon.OEFLAG_MOVEMENTS) != 0 && ocPtr.ocMovements != null)
-					//{
-					//	for (var n = 0; n < ocPtr.ocMovements.nMovements; n++)
-					//	{
-					//		var mvPtr = ocPtr.ocMovements.moveList[n];
-					//		if (mvPtr.mvType == CMoveDef.MVTYPE_MOUSE)
-					//		{
-					//			this.rhMouseUsed |= 1 << (mvPtr.mvControl - 1);
-					//		}
-					//	}
-					//}
 				}
 			}
 
-	        // Build qualifier lists
 	        this.rhEvtProg.prepareQualifierList(this.rhOiList);
 
 			var i;
@@ -22455,13 +21223,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				creatFlags = CRun.COF_CREATEDATSTART;
 
-				// Objet pas dans le bon mode || cree au milieu du jeu. SKIP
 				if (loPtr.loParentType != CLO.PARENT_NONE)
 				{
 					continue;
 				}
 
-				// Objet iconise non texte . SKIP
 				if ((ocPtr.ocFlags2 & CObjectCommon.OCFLAGS2_VISIBLEATSTART) == 0)
 				{
 					if (type != COI.OBJ_TEXT)
@@ -22471,7 +21237,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					creatFlags |= CRun.COF_HIDDEN;
 				}
 
-				// Creation de l'objet                
 				if ((ocPtr.ocOEFlags & CObjectCommon.OEFLAG_DONTCREATEATSTART) == 0)
 				{
 					this.f_CreateObject(loPtr.loHandle, loPtr.loOiHandle, 0x80000000, 0x80000000, -1, creatFlags, -1, -1);
@@ -22479,10 +21244,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 			this.rhEvtProg.assemblePrograms(this);
 
-			// Remet le timer
 			var date = new Date();
 			this.rhTimerOld = date.getTime() - this.fadeTimerDelta;
-			// TODO rhVBLOld = (rhApp.newGetCptVbl() - rhFrame.fadeVblDelta);
 		},
 
 		createFrameObjects: function (fade)
@@ -22922,7 +21685,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						hoPtr = new CCounter();
 						break;
 					case 8:
-						//	                    hoPtr=new CRtf();
 						break;
 					case 9:
 						hoPtr = new CCCA();
@@ -22976,8 +21738,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				hoPtr.hoCommon = ocPtr;
 
-	            // Optimization qualifiers
-	            // Add object type to current qualifier to OIL list if not in already
 	            var oilPtr = hoPtr.hoOiList;
 	            if (oilPtr.oilRealQualifiers != null) {
 	                var oil = oilPtr.oilIndex;
@@ -22986,7 +21746,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                {
 	                    var qualNum = oilPtr.oilRealQualifiers[rq];
 
-	                    // Check if OIL already in the qualToOiList list for this qualifier
 	                    var bIn = false;
 	                    var noi;
 	                    var currentOisPerQualifier = this.rhEvtProg.qualToOiList[qualNum];
@@ -23001,11 +21760,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                            break;
 	                        }
 	                    }
-	                    // Not in the list? add it
 	                    if (!bIn) {
 	                        var allOisPerQualifier = this.rhEvtProg.qualToOiListFull[qualNum];
 
-	                        // Find oil in allOisPerQualifier
 	                        var oilPos = -1;
 	                        for (noi = 0; noi < allOisPerQualifier.qoiList.length; noi += 2) {
 	                            if (allOisPerQualifier.qoiList[noi + 1] == oil) {
@@ -23016,12 +21773,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                        if (oilPos >= 0) {
 	                            var bAddToEnd = true;
 	                            if (currentOisPerQualifier.qoiList[0] >= 0) {
-	                                // Find insertion point (= position in currentOisPerQualifier of the first following OIs in allOisPerQualifier)
 	                                for (oilPos += 2; bAddToEnd && oilPos < allOisPerQualifier.qoiList.length; oilPos += 2) {
 	                                    var nextOil = allOisPerQualifier.qoiList[oilPos + 1];
 	                                    for (noi = 0; currentOisPerQualifier.qoiList[noi + 1] >= 0; noi += 2) {
 	                                        if (currentOisPerQualifier.qoiList[noi + 1] == nextOil) {
-	                                            // Insert oil here
 	                                            var noi2;
 	                                            for (noi2 = firstFreePos; noi2 > noi; noi2 -= 2) {
 	                                                currentOisPerQualifier.qoiList[noi2] = currentOisPerQualifier.qoiList[noi2 - 2];
@@ -23036,9 +21791,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                                }
 	                            }
 	                            if (bAddToEnd) {
-	                                //noi = 0;
-	                                //while(currentOisPerQualifier.qoiList[noi] >= 0)
-	                                //	noi += 2;
 	                                currentOisPerQualifier.qoiList[firstFreePos] = oi;
 	                                currentOisPerQualifier.qoiList[firstFreePos + 1] = oil;
 	                            }
@@ -23046,37 +21798,31 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    }
 	                }
 	            }
-				//
 
-			    // Sprite en mode inbitate?
 				if ((hoPtr.hoOEFlags & CObjectCommon.OEFLAG_MANUALSLEEP) == 0)
 				{
-				    // On detruit... sauf si...
 				    hoPtr.hoOEFlags &= ~CObjectCommon.OEFLAG_NEVERSLEEP;
 
-				    // On teste des collisions avec le decor?
 				    if ((hoPtr.hoLimitFlags & CObjInfo.OILIMITFLAGS_QUICKBACK) != 0)
 				    {
-				        // Si masque des collisions general
 				        if ((this.rhFrame.leFlags & CRunFrame.LEF_TOTALCOLMASK) != 0)
 				        {
 				            hoPtr.hoOEFlags |= CObjectCommon.OEFLAG_NEVERSLEEP;
 				        }
 				    }
-				    // Ou test des collisions normal
 				    if ((hoPtr.hoLimitFlags & (CObjInfo.OILIMITFLAGS_QUICKCOL | CObjInfo.OILIMITFLAGS_QUICKBORDER)) != 0)
 				    {
 				        hoPtr.hoOEFlags |= CObjectCommon.OEFLAG_NEVERSLEEP;
 				    }
 				}
 
-				var x = coordX;									// X
+				var x = coordX;
 				if (x == 0x80000000)
 					x = loPtr.loX;
 				cob.cobX = x;
 				hoPtr.hoX = x;
 
-				var y = coordY;									// Y
+				var y = coordY;
 				if (y == 0x80000000)
 					y = loPtr.loY;
 				cob.cobY = y;
@@ -23148,7 +21894,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				if (this.rhLoopCount >= 1)
 	                hoPtr.callComputeNewDisplay(false);
 
-	            // Store fixed value of last created object
 	            this.rhLastCreatedObjectFixedValue = (hoPtr.hoCreationId << 16) | (hoPtr.hoNumber & 0xFFFF);
 
 				return numCreation;
@@ -23227,8 +21972,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 								{
 									this.rhEvtProg.handle_Event(pHo, (pHo.hoType | (-33 << 16)));
 
-	                                // Optimization qualifiers
-	                                // Remove object type from current qualifier to OIL list
 	                                var oilPtr = pHo.hoOiList;
 	                                if (oilPtr.oilRealQualifiers != null) {
 	                                    var oil = oilPtr.oilIndex;
@@ -23236,7 +21979,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                                    for (rq = 0; rq < oilPtr.oilRealQualifiers.length; rq++) {
 	                                        var qualNum = oilPtr.oilRealQualifiers[rq];
 
-	                                        // Check if OIL if in the qualToOiListReal list for this qualifier (it should)
 	                                        var noi;
 	                                        var currentOisPerQualifier = this.rhEvtProg.qualToOiList[qualNum];
 	                                        for (noi = 0; noi < currentOisPerQualifier.qoiList.length && currentOisPerQualifier.qoiList[noi] >= 0; noi += 2) {
@@ -23254,7 +21996,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                                        }
 	                                    }
 	                                }
-									//
 	                            }
 							}
 							this.f_KillObject(nob + count, false);
@@ -23521,8 +22262,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return null;
 		},
 
-	    // Build 283.2: add fans, treadmills and magnet to engine
-	    // Build 286.0: add ropes too
 		addPhysicsAttractor: function(pObject)
 		{
 		    if (pObject.hoCommon.ocIdentifier == CRun.FANIDENTIFIER || pObject.hoCommon.ocIdentifier == CRun.TREADMILLIDENTIFIER || pObject.hoCommon.ocIdentifier == CRun.MAGNETIDENTIFIER || pObject.hoCommon.ocIdentifier == CRun.ROPEANDCHAINIDENTIFIER)
@@ -23558,7 +22297,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                }
 				}
 
-		        // Object added to base list, now add the physical objects to the fan/treadmill/magnet list
 				if (pObject.hoCommon.ocIdentifier != CRun.ROPEANDCHAINIDENTIFIER)
 	            {
 			        pOL=0;
@@ -23612,8 +22350,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				if (!bKeepSounds)
 					this.rhApp.soundPlayer.pause();
 
-				// TODO		   Mouse.show();		   
-				//		   	this.rhApp.keyNew=false;
 			}
 		},
 
@@ -23639,8 +22375,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 
 				this.rhApp.soundPlayer.resume();
-
-				// TODO     this.rhApp.flushKeyboard();
 
 				var tick = this.rhApp.timer;
 				tick -= this.rh2PauseTimer;
@@ -23668,26 +22402,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				hoPtr.autoResize();
 			}
 		},
-
-		/* TODO    
-		 public function sendKey(keyCode, bState:Boolean):void
-		 {
-		 var count=0;
-		 var no;
-		 for (no=0; no<rhNObjects; no++)
-		 {
-		 while (rhObjectList[count]==null)
-		 count++;
-		 var hoPtr:CObject=rhObjectList[count];
-		 count++;
-		 if (hoPtr is CCCA)
-		 {
-		 var cca:CCCA=CCCA(hoPtr);
-		 cca.sendKey(keyCode, bState);
-		 }
-		 }	
-		 }
-		 */
 
 		find_HeaderObject: function (hlo)
 		{
@@ -23751,7 +22465,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 			this.rhLoopCount = 0;
 			this.rh4LoopTheoric = 0;
-			//	rh2PushedEvents=0;
 
 			this.rhQuit = 0;
 			this.rhQuitBis = 0;
@@ -23824,9 +22537,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			this.rh4CurrentForEach2 = null;
 			this.rh4TimerEvents = null;
 
-			// TODO rh4DemoMode=CDemoRecord.DEMONOTHING;
-			//      rh4Demo=null;
-
 			for (n = 0; n < CRun.MAX_FRAMERATE; n++)
 				this.rh4FrameRateArray[n] = 20;
 			this.rh4FrameRatePos = 0;
@@ -23836,8 +22546,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			this.rhApp.soundPlayer.checkSounds();
 
-		    // For some reason the event loop of subapps is called while the images are still loading O_o
-	        // Wait for all the data to be loaded
 		    if (this.rhApp.parentApp != null && this.rhApp.loading) {
 		        this.rhTimerOld = this.rhApp.timer;
 		        this.rhTimer = 0;
@@ -23888,17 +22596,17 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.rh2MouseKeys = 0;
 
 				if (this.rhApp.keyBuffer[CRunApp.VK_LBUTTON])
-					this.rh2MouseKeys |= 0x10;				//00010000B;
+					this.rh2MouseKeys |= 0x10;
 
 				if (this.rhApp.keyBuffer[CRunApp.VK_RBUTTON])
-					this.rh2MouseKeys |= 0x20;				//00100000B;
+					this.rh2MouseKeys |= 0x20;
 
 				var mouseUsed = this.rhMouseUsed;
 				for (n = 0; n < this.rhNPlayers; n++)
 				{
 					if ((this.mouseUsed & 1) != 0)
 					{
-						var key = (this.rhPlayer[n] & 0xCF);		//11001111B;
+						var key = (this.rhPlayer[n] & 0xCF);
 						key |= this.rh2MouseKeys;
 						this.rhPlayer[n] = key;
 					}
@@ -23928,17 +22636,17 @@ window['Runtime'] = (function Runtime(__can, __path){
 						if ((b & 0xF0) != 0)
 						{
 							this.rhEvtProg.rhCurParam0 = b;
-							this.rhEvtProg.handle_GlobalEvents(((-4 << 16) | 0xFFF9));	// CNDL_JOYPRESSED);
+							this.rhEvtProg.handle_GlobalEvents(((-4 << 16) | 0xFFF9));
 						}
 						if ((b & 0x0F) != 0)
 						{
 							this.rhEvtProg.rhCurParam0 = b;
-							this.rhEvtProg.handle_GlobalEvents(((-4 << 16) | 0xFFF9));	// CNDL_JOYPRESSED);
+							this.rhEvtProg.handle_GlobalEvents(((-4 << 16) | 0xFFF9));
 						}
 					}
 					else
 					{
-						var num = this.rhEvtProg.listPointers[this.rhEvtProg.rhEvents[-COI.OBJ_PLAYER] + 4];		// -NUM_JOYPRESSEZD
+						var num = this.rhEvtProg.listPointers[this.rhEvtProg.rhEvents[-COI.OBJ_PLAYER] + 4];
 						if (num != 0)
 						{
 							this.rhEvtProg.rhCurParam0 = b;
@@ -23985,7 +22693,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 			this.destroy_List();
 			this.doScroll();
-			//		this.modif_ChangedObjects();
 
 			this.rhEvtProg.rh2CurrentClick = -1;
 			this.rh4EventCount++;
@@ -24008,27 +22715,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return this.rhQuit;
 		},
 
-		/*    modif_ChangedObjects:function()
-		 {
-		 var count=0;
-		 var no;
-		 for (no=0; no<this.rhNObjects; no++)		// Des objets à voir?
-		 {
-		 while(this.rhObjectList[count]==null)
-		 count++;
-		 var pHo=this.rhObjectList[count];
-		 count++;
-
-		 if ( (pHo.hoOEFlags & (CObjectCommon.OEFLAG_ANIMATIONS|CObjectCommon.OEFLAG_MOVEMENTS|CObjectCommon.OEFLAG_SPRITES)) != 0 )
-		 {
-		 if ( pHo.roc.rcChanged )
-		 {
-		 pHo.roc.rcChanged=false;
-		 }
-		 }
-		 }
-		 },
-		 */
 		joyTest:    function ()
 		{
 			var i;
@@ -24036,7 +22722,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			for (i = 0; i < 4; i++)
 				this.rhPlayer[i] = 0;
 
-			//		var ctrlType=this.rhApp.getCtrlType();
 			var ctrlKeys = this.rhApp.getCtrlKeys();
 
 			for (i = 0; i < 4; i++)
@@ -24097,13 +22782,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 					else if ((cadran & CRun.BORDER_BOTTOM) != 0)
 						pHo.rom.rmMovement.setYPosition(pHo.hoY - this.rhLevelSy);
 
-				    // Fix for bug 3468: rmMoveFlag must not be forced when wrapping (see specific SetXPos / SetYPos in Windows runtime)
 					if (pHo.roc.rcMovementType != CMoveDef.MVTYPE_PLATFORM && pHo.roc.rcMovementType != CMoveDef.MVTYPE_EXT)
 					    pHo.rom.rmMoveFlag = oldMoveFlag;
 				}
 
 				cadran1 = this.quadran_Out(pHo.roc.rcOldX1, pHo.roc.rcOldY1, pHo.roc.rcOldX2, pHo.roc.rcOldY2);
-				if (cadran1 != CRun.BORDER_ALL)		// Si deja completement dehors, on ne teste pas
+				if (cadran1 != CRun.BORDER_ALL)
 				{
 					cadran2 = this.quadran_Out(pHo.hoX - pHo.hoImgXSpot, pHo.hoY - pHo.hoImgYSpot,
 						pHo.hoX - pHo.hoImgXSpot + pHo.hoImgWidth, pHo.hoY - pHo.hoImgYSpot + pHo.hoImgHeight);
@@ -24112,8 +22796,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 					if (chgDir != 0)
 					{
 						pHo.rom.rmEventFlags |= CRMvt.EF_GOESOUTPLAYFIELD;
-						this.rhEvtProg.rhCurParam0 = chgDir;		// ou LOWORD?
-						this.rhEvtProg.handle_Event(pHo, (-12 << 16) | (pHo.hoType & 0xFFFF));  // CNDL_EXTOUTPLAYFIELD 
+						this.rhEvtProg.rhCurParam0 = chgDir;
+						this.rhEvtProg.handle_Event(pHo, (-12 << 16) | (pHo.hoType & 0xFFFF));
 					}
 				}
 			}
@@ -24375,7 +23059,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					}
 				}
 			}
-			// Remettre anciens flags
 			pHo.hoFlags = oldHoFlags;
 			return list;
 		},
@@ -24412,10 +23095,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						return ret;
 					}
 					return false;
-				//    		case COI.OBJ_TEXT:
-				//    		case COI.OBJ_SCORE:
-				//    		case COI.OBJ_LIVES:
-				//    		case COI.OBJ_CCA:
 				default:
 					x1 = newX - pHo.hoImgXSpot - this.rhWindowX;
 					y1 = newY - pHo.hoImgYSpot - this.rhWindowY;
@@ -24472,8 +23151,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		getObjectAtXY: function (x, y)
 		{
-			// Explore les sprites en collision
-			// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 			var count = 0;
 			var i;
 			var pHox;
@@ -24847,7 +23524,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 					}
 					if (count == list.size())
 					{
-						cpt--;						//; Pas trouve dans la liste. on le vire
+						cpt--;
 						this.rhEvtProg.evt_DeleteCurrentObject();
 					}
 					pHo = this.rhEvtProg.evt_NextObject();
@@ -25029,7 +23706,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					{
 						sy *= 2;
 					}
-					//				pLayer.fillBack(sx, sy, rhFrame.leBackground);
 				}
 
 				var nLOs = pLayer.nBkdLOs;
@@ -25044,11 +23720,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						rc.left = plo.loX;
 						rc.top = plo.loY;
 					}
-					/*				else
-					 {
-					 continue;
-					 }
-					 */
 					var bi;
 					bi = new CBackInstance(this.rhApp, rc.left, rc.top, plo, null, 0);
 					bi.addInstance(0, pLayer);
@@ -25091,16 +23762,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		scrollLayers: function ()
 		{
-		    //this is only called from the Layer controller object. It is used to update the layer offsets!
 		    var layer;
 
-		    //get current scroll of frame
 		    var frameX = this.rh3DisplayX;
 		    var frameY = this.rh3DisplayY;
 
 		    var newLayerX, newLayerY;
 		    for (var index = 0; index < this.rhFrame.nLayers; index++) {
-		        //get layer
 		        layer = this.rhFrame.layers[index];
 
 		        newLayerX = frameX;
@@ -25116,15 +23784,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 		            }
 		        }
 
-		        //add old layer position
 		        newLayerX += layer.realX;
 		        newLayerY += layer.realY;
 
-		        //add layer change value
 		        newLayerX += layer.dx;
 		        newLayerY += layer.dy;
 
-		        //do wrapping
 		        var bWrapHorz = ((layer.dwOptions & CLayer.FLOPT_WRAP_HORZ) != 0);
 		        var bWrapVert = ((layer.dwOptions & CLayer.FLOPT_WRAP_VERT) != 0);
 
@@ -25140,14 +23805,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    newLayerY += this.rhFrame.leHeight;
 		        }
 
-		        //update layer
 		        layer.x = newLayerX;
 		        layer.y = newLayerY;
 		        layer.realX += layer.dx;
 		        layer.realY += layer.dy;
 
-		        //we also need to update the scene nodes as they are rendered seperate
-		        layer.planeBack.x = -newLayerX + this.rhApp.xOffset;//xOffset and yOffset are not used (try searching for .xOffset in all files in android runtime too)
+		        layer.planeBack.x = -newLayerX + this.rhApp.xOffset;
 		        layer.planeBack.y = -newLayerY + this.rhApp.yOffset;
 		        layer.planeQuickDisplay.x = -newLayerX + this.rhApp.xOffset;
 		        layer.planeQuickDisplay.y = -newLayerY + this.rhApp.yOffset;
@@ -25155,7 +23818,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		        layer.planeSprites.y = -newLayerY + this.rhApp.yOffset;
 		    }
 
-		    //update frame position
 		    this.rhFrame.leX = frameX;
 		    this.rhFrame.leY = frameY;
 		},
@@ -25271,12 +23933,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 		    this.rh4WindowDeltaX = newX - this.rhWindowX;
 		    this.rh4WindowDeltaY = newY - this.rhWindowY;
 
-		    //check if the main frame is moving
 		    if (this.rh4WindowDeltaX != 0 || this.rh4WindowDeltaY != 0) {
 		        hasMoved = true;
 		    }
 
-		    //check if any layers are moving
 		    var pLayer;
 		    if (!hasMoved) {
 		        for (var i = 0; i < this.rhFrame.nLayers; i++) {
@@ -25318,18 +23978,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 		        this.rh3YMaximum = this.rh3YMaximumKill;
 		    }
 
-		    //need to update the objects (only if something has moved above)
 		    if (hasMoved) {
 		        var count = 0;
 		        for (var index = 0; index < this.rhNObjects; index++) {
-		            //find next valid object
 		            while (this.rhObjectList[count] == null) {
 		                count++;
 		            }
 		            var pHo = this.rhObjectList[count];
 		            count++;
 
-		            // Don't follow the frame?
 		            if ((pHo.hoOEFlags & CObjectCommon.OEFLAG_SCROLLINGINDEPENDANT) != 0) {
 		                if (pHo.rom == null) {
 		                    pHo.hoX += nDeltaX;
@@ -25340,7 +23997,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		                    pHo.rom.rmMovement.setYPosition(pHo.hoY + nDeltaY);
 		                }
 		            } else {
-		                // Follow the frame
 		                var layerIndex = pHo.hoLayer;
 		                if (layerIndex < this.rhFrame.nLayers) {
 		                    var oldLayerDx = nOldX;
@@ -25370,7 +24026,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		                        pHo.rom.rmMovement.setYPosition(nY);
 		                    }
 
-		                    //this allows objects to do weird stuff with their positions. seems to be only used in CRunControl (as those fake stuff with html gadgets)
 		                    pHo.forcePosition();
 		                }
 		            }
@@ -25384,16 +24039,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 			{
 				this.rh3Scrolling = 0;
 
-				//if (this.rhFrame.leX != this.rh3DisplayX || this.rhFrame.leY != this.rh3DisplayY)
-				//{
-				//	this.scrollLayers();
-				//	this.updateWindowPos(this.rhFrame.leX, this.rhFrame.leY);
-				//}
-
-			    //check for update
 				var update = this.rhFrame.leX != this.rh3DisplayX || this.rhFrame.leY != this.rh3DisplayY;
 				if (!update) {
-				    //are there any layers that trigger an update?
 				    for (var index = 0; index < this.rhFrame.nLayers; index++) {
 				        if (this.rhFrame.layers[index].dx != 0 || this.rhFrame.layers[index].dy != 0) {
 				            update = true;
@@ -25406,13 +24053,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 				    this.scrollLayers();
 				    this.updateWindowPos(this.rhFrame.leX, this.rhFrame.leY);
 
-				    //reset all layer dx/dy
 				    for (var index = 0; index < this.rhFrame.nLayers; index++) {
 				        this.rhFrame.layers[index].dx = 0;
 				        this.rhFrame.layers[index].dy = 0;
 				    }
 				}
-			    //
 
 				this.rh3DisplayX = this.rhWindowX;
 				this.rh3DisplayY = this.rhWindowY;
@@ -25497,7 +24142,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var bWrapHorz = ((pLayer.dwOptions & CLayer.FLOPT_WRAP_HORZ) != 0);
 			var bWrapVert = ((pLayer.dwOptions & CLayer.FLOPT_WRAP_VERT) != 0);
 
-			// Wrap
 			if (bWrapHorz)
 			{
 				bi = new CBackInstance(this.rhApp, this.rhFrame.leWidth + x - this.rhWindowX + pLayer.x, y - this.rhWindowY + pLayer.y, null, srceImage, colType);
@@ -25616,9 +24260,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			this.rhWheelCount = this.rh4EventCount;
 			if (delta < 0)
-				this.rhEvtProg.handle_GlobalEvents(((-12 << 16) | 0xFFFA));		// CNDL_ONMOUSEHWEELDOWN
+				this.rhEvtProg.handle_GlobalEvents(((-12 << 16) | 0xFFFA));
 			else
-				this.rhEvtProg.handle_GlobalEvents(((-11 << 16) | 0xFFFA));		// CNDL_ONMOUSEHWEELUP
+				this.rhEvtProg.handle_GlobalEvents(((-11 << 16) | 0xFFFA));
 		},
 
 		findFirstObject:function(name)
@@ -25663,8 +24307,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 	}
 
-	// CCreateObjectInfo object
-	// --------------------------------------------------------------
 	CCreateObjectInfo.COF_HIDDEN = 0x0002;
 	function CCreateObjectInfo()
 	{
@@ -25678,8 +24320,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		this.cobZOrder = 0;
 	}
 
-	// CObjInfo object
-	// ---------------------------------------------------------------
 	CObjInfo.OILIMITFLAGS_BORDERS = 0x000F;
 	CObjInfo.OILIMITFLAGS_BACKDROPS = 0x0010;
 	CObjInfo.OILIMITFLAGS_ONCOLLIDE = 0x0080;
@@ -25751,8 +24391,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// Global object saving classes
-	// ----------------------------------------------------------
 	function CSaveGlobal()
 	{
 		this.name = null;
@@ -25778,8 +24416,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		this.flags = 0;
 	}
 
-	// CRunMBase
-	// ----------------------------------------------------------------------
 	CRunMBase.MTYPE_OBJECT = 0;
 	CRunMBase.MTYPE_ELEMENT = 1;
 	CRunMBase.MTYPE_PARTICULE = 2;
@@ -26082,26 +24718,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 	}
 
-	// CAnim object
-	// -----------------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 	CAnim.ANIMID_STOP = 0;
 	CAnim.ANIMID_WALK = 1;
 	CAnim.ANIMID_RUN = 2;
@@ -26231,22 +24847,20 @@ window['Runtime'] = (function Runtime(__can, __path){
 	}
 
 
-	// CAnimHeader object
-	// -----------------------------------------------------------------
 	CAnimHeader.tableApprox =
 		[
-			CAnim.ANIMID_APPEAR, CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, 0,		// 0  ANIMID_STOP
-			CAnim.ANIMID_RUN, CAnim.ANIMID_STOP, 0, 0,                           // 1  ANIMID_WALK
-			CAnim.ANIMID_WALK, CAnim.ANIMID_STOP, 0, 0,                          // 2  ANIMID_RUN
-			CAnim.ANIMID_STOP, CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, 0,		// 3  ANIMID_APPEAR
-			CAnim.ANIMID_STOP, 0, 0, 0,                                          // 4  ANIMID_DISAPPEAR
-			CAnim.ANIMID_STOP, CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, 0,		// 5  ANIMID_BOUNCE
-			CAnim.ANIMID_STOP, CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, 0,		// 6  ANIMID_SHOOT
-			CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, CAnim.ANIMID_STOP, 0,		// 7  ANIMID_JUMP
-			CAnim.ANIMID_STOP, CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, 0,		// 8  ANIMID_FALL
-			CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, CAnim.ANIMID_STOP, 0,		// 9  ANIMID_CLIMB
-			CAnim.ANIMID_STOP, CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, 0,		// 10 ANIMID_CROUCH
-			CAnim.ANIMID_STOP, CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, 0,		// 11 ANIMID_UNCROUCH
+			CAnim.ANIMID_APPEAR, CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, 0,
+			CAnim.ANIMID_RUN, CAnim.ANIMID_STOP, 0, 0,
+			CAnim.ANIMID_WALK, CAnim.ANIMID_STOP, 0, 0,
+			CAnim.ANIMID_STOP, CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, 0,
+			CAnim.ANIMID_STOP, 0, 0, 0,
+			CAnim.ANIMID_STOP, CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, 0,
+			CAnim.ANIMID_STOP, CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, 0,
+			CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, CAnim.ANIMID_STOP, 0,
+			CAnim.ANIMID_STOP, CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, 0,
+			CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, CAnim.ANIMID_STOP, 0,
+			CAnim.ANIMID_STOP, CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, 0,
+			CAnim.ANIMID_STOP, CAnim.ANIMID_WALK, CAnim.ANIMID_RUN, 0,
 			0, 0, 0, 0,
 			0, 0, 0, 0,
 			0, 0, 0, 0,
@@ -26264,7 +24878,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			var debut = file.getFilePointer();
 
-			file.skipBytes(2);          // ahSize
+			file.skipBytes(2);
 			this.ahAnimMax = file.readAShort();
 
 			var offsets = new Array(this.ahAnimMax);
@@ -26339,8 +24953,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CAnimDir object
-	// -----------------------------------------------------------------
 	function CAnimDir()
 	{
 		this.adMinSpeed = 0;
@@ -26384,8 +24996,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CRAni object
-	// -----------------------------------------------------------------
 	CRAni.anim_Defined =
 		[
 			CAnim.ANIMID_STOP,
@@ -26407,25 +25017,25 @@ window['Runtime'] = (function Runtime(__can, __path){
 	function CRAni()
 	{
 		this.hoPtr = null;
-		this.raAnimForced = 0;				// Flags if forced
+		this.raAnimForced = 0;
 		this.raAnimDirForced = 0;
 		this.raAnimSpeedForced = 0;
 		this.raAnimStopped = false;
-		this.raAnimOn = 0;				// Current animation
+		this.raAnimOn = 0;
 		this.raAnimOffset = null;
-		this.raAnimDir = 0;				// Direction of current animation
-		this.raAnimPreviousDir = 0;                       // Previous OK direction
+		this.raAnimDir = 0;
+		this.raAnimPreviousDir = 0;
 		this.raAnimDirOffset = null;
 		this.raAnimSpeed = 0;
-		this.raAnimMinSpeed = 0;                          // Minimum speed of movement
-		this.raAnimMaxSpeed = 0;                          // Maximum speed of movement
+		this.raAnimMinSpeed = 0;
+		this.raAnimMaxSpeed = 0;
 		this.raAnimDeltaSpeed = 0;
-		this.raAnimCounter = 0;                           // Animation speed counter
-		this.raAnimDelta = 0;				// Speed counter
-		this.raAnimRepeat = 0;				// Number of repeats
-		this.raAnimRepeatLoop = 0;			// Looping picture
-		this.raAnimFrame = 0;				// Current frame
-		this.raAnimNumberOfFrame = 0;                     // Number of frames
+		this.raAnimCounter = 0;
+		this.raAnimDelta = 0;
+		this.raAnimRepeat = 0;
+		this.raAnimRepeatLoop = 0;
+		this.raAnimFrame = 0;
+		this.raAnimNumberOfFrame = 0;
 		this.raAnimFrameForced = 0;
 		this.raRoutineAnimation = 0;
 		this.raOldAngle = -1;
@@ -26575,8 +25185,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 					this.raAnimOffset = anPtr;
 					this.raAnimDir = -1;
 					this.raAnimFrame = 0;
-					if ((this.hoPtr.hoOEFlags & CObjectCommon.OEFLAG_DONTRESETANIMCOUNTER) == 0)		// Added for bug http://bugbox.clickteam.com/issues/3421, triggered by fix below...
-					    this.raAnimCounter = 0;		// Build 284.11, report from Android, fixes bug http://bugbox.clickteam.com/issues/1882
+					if ((this.hoPtr.hoOEFlags & CObjectCommon.OEFLAG_DONTRESETANIMCOUNTER) == 0)
+					    this.raAnimCounter = 0;
 	            }
 			}
 
@@ -26834,7 +25444,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 										this.hoPtr.hoImgYAP = ifo.yAP; 
 									}
 								}
-								var cond = (-2 << 16);	    // CNDL_EXTANIMENDOF;
+								var cond = (-2 << 16);
 								cond |= (this.hoPtr.hoType & 0xFFFF);
 								this.hoPtr.hoAdRunHeader.rhEvtProg.rhCurParam0 = this.hoPtr.roa.raAnimOn;
 								return this.hoPtr.hoAdRunHeader.rhEvtProg.handle_Event(this.hoPtr, cond);
@@ -26973,33 +25583,14 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			if ((this.hoPtr.hoFlags & CObject.HOF_FADEOUT) == 0)
 			{
-				this.animIn(1);									// Un cran d'animations
+				this.animIn(1);
 				if (this.raAnimForced != CAnim.ANIMID_DISAPPEAR + 1)
 				{
 					this.hoPtr.hoAdRunHeader.destroy_Add(this.hoPtr.hoNumber);
 				}
 			}
 		}
-	}	// CImageBank object
-	// -----------------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
+	}
 
 	function CMosaic(bank, h)
 	{
@@ -27140,7 +25731,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			var n;
 
-			// Reset mosaics
 			if (this.app.mosaicMaxHandle > 0)
 			{
 				if (this.mosaics == null)
@@ -27207,10 +25797,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					}
 					count++;
 				}
-				/*          else
-				 {
-				 }
-				 */
 			}
 			this.images = newImages;
 
@@ -27250,68 +25836,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 			}
 		},
-		/*
-		 addImageCompare:function(newImage, xSpot, ySpot, xAP, yAP)
-		 {
-		 var i;
-		 var width=newImage.width;
-		 var height=newImage.height;
-		 for (i=0; ithis.<nImages; i++)
-		 {
-		 if (this.images[i]!=null)
-		 {
-		 if (this.images[i].xSpot==xSpot && this.images[i].ySpot==ySpot && this.images[i].xAP==xAP && this.images[i].yAP==yAP)
-		 {
-		 if (width==this.images[i].img.width && height==this.images[i].img.height)
-		 {
-		 // Prend les pixels de la nouvelle image
-		 if (newPixels==null)
-		 {
-		 var newRect:Rectangle=new Rectangle(0, 0, width, height);
-		 newPixels=newImage.getPixels(newRect);
-		 }
-
-		 // Prend les pixels de l'image de la banque
-		 var oldRect:Rectangle=new Rectangle(0, 0, width, height);
-		 var oldPixels:ByteArray=images[i].img.getPixels(oldRect);
-
-		 // Comparaison
-		 var bEqual:Boolean=true;
-		 var x:int, y:int;
-		 for (y=0; y<height; y++)
-		 {
-		 for (x=0; x<width; x++)
-		 {
-		 if (newPixels[y*width+x]!=oldPixels[y*width+x])
-		 {
-		 bEqual=false;
-		 break;
-		 }
-		 }
-		 if (bEqual==false)
-		 {
-		 break;
-		 }
-		 }
-
-		 // Image trouvee
-		 if (bEqual)
-		 {
-		 images[i].useCount++;
-		 return images[i].handle;
-		 }
-		 }
-		 }
-		 }
-		 }
-		 return addImage(newImage, xSpot, ySpot, xAP, yAP, 1);
-		 },
-		 */
 		addImage:      function (image)
 		{
 			var h;
 
-			// Cherche un handle libre
 			var hFound = -1;
 			for (h = this.nHandlesReel; h < this.nHandlesTotal; h++)
 			{
@@ -27322,14 +25850,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 			}
 
-			// Rajouter un handle
 			if (hFound == -1)
 			{
 				this.handleToIndex.push(0);
 				hFound = this.nHandlesTotal++;
 			}
 
-			// Cherche une image libre
 			var i;
 			var iFound = -1;
 			for (i = 0; i < this.nImages; i++)
@@ -27341,14 +25867,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 			}
 
-			// Rajouter une image?
 			if (iFound == -1)
 			{
 				this.images.push(0);
 				iFound = this.nImages++;
 			}
 
-			// Ajoute la nouvelle image
 			this.handleToIndex[hFound] = iFound;
 			this.images[iFound] = image;
 			this.useCount[hFound] = 1;
@@ -27602,8 +26126,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CImage Object
-	// ----------------------------------------------------------------------------
 	CImage.maxRotatedMasks = 10;
 	CImage.IMAGEFLAG_OPAQUEFORCOLLISIONS = 1;
 	function CImage()
@@ -27822,8 +26344,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CFontBank object
-	// -----------------------------------------------------------------
 	function CFontBank(a)
 	{
 		this.app = a;
@@ -27990,7 +26510,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			var h;
 
-			// Cherche une fonte identique
 			var n;
 			for (n = 0; n < this.nFonts; n++)
 			{
@@ -28061,8 +26580,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CFont object
-	// ------------------------------------------------------
 	function CFont()
 	{
 		this.useCount = 0;
@@ -28159,16 +26676,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 				weight = Math.min(weight, 900);
 				this.font += weight + " ";
 
-				var height = this.lfHeight; // CServices.heightNormalToLF(this.lfHeight);
+				var height = this.lfHeight;
 				this.font += height + "px ";
 				this.font += '"' + this.lfFaceName + '", Arial, sans-serif';
 			}
 			return this.font;
 		}
 	}
-
-	// CSoundBank object
-	// -----------------------------------------------------------------
 
 	function CSoundBank(a)
 	{
@@ -28181,7 +26695,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		this.handleToIndex = null;
 		this.useCount = null;
 		this.file = null;
-		//  this.bChrome=navigator.userAgent.toLowerCase().indexOf('chrome') > -1;
 	}
 	CSoundBank.prototype =
 	{
@@ -28346,8 +26859,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CSound object
-	// -----------------------------------------------------------------
 	function CSound(a)
 	{
 		this.application = a;
@@ -28637,7 +27148,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			if ((this.sound || this.source) && this.bPlaying)
 			{
-			    return true;    // !this.bPaused;
+			    return true;
 			}
 			return false;
 		},
@@ -28752,29 +27263,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    
 
 	    
-	// CEventProgram object
-	// ---------------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 * 
-	 * Permission is hereby granted to any person obtaining a legal copy 
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for 
-	 * debugging, optimizing, or customizing applications created with 
-	 * Clickteam Multimedia Fusion 2. 
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOastlTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
-
-	// Fast Loop acceleration
-	//////////////////////////////////////////////////////////////////////////////
 	function CPosOnLoop(name, index)
 	{
 		this.name = name;
@@ -28791,11 +27279,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CEventProgram
-	//////////////////////////////////////////////////////////////////////////////
 	CEventProgram.EVENTS_EXTBASE = 80;
-	CEventProgram.CNDIDX_EXTONLOOP_INTERNAL_FIRST = 52;								// 1-based index of first available common condition
-	CEventProgram.CNDIDX_EXTONLOOP_INTERNAL_LAST = CEventProgram.EVENTS_EXTBASE;	// 1-based index of last common condition
+	CEventProgram.CNDIDX_EXTONLOOP_INTERNAL_FIRST = 52;
+	CEventProgram.CNDIDX_EXTONLOOP_INTERNAL_LAST = CEventProgram.EVENTS_EXTBASE;
 	CEventProgram.CNDIDX_EXTONLOOP_INTERNAL_MAXNUMBER = (CEventProgram.CNDIDX_EXTONLOOP_INTERNAL_LAST + 1 - CEventProgram.CNDIDX_EXTONLOOP_INTERNAL_FIRST);
 	CEventProgram.NUMBER_OF_ACTIVEOBJECT_CONDITIONS = 4;
 	CEventProgram.CNDIDX_EXTONLOOP_INTERNAL_LAST_ONLYACTIVEOBJECTS = 199 + CEventProgram.EVENTS_EXTBASE;
@@ -28804,7 +27290,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 	CEventProgram.EVENTOPTION_BREAKCHILD = 0x0001;
 	CEventProgram.bts = function (array, index)
 	{
-	    var d = (index >> 5);           // Build 284.2, fixes bug #2828
+	    var d = (index >> 5);
 	    var mask = 1 << (index & 31);
 		var b = (array[d] & mask) != 0;
 		array[d] |= mask;
@@ -28883,7 +27369,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		this.rhCurOi = 0;
 		this.rhCurParam0 = 0;
 		this.rhCurParam1 = 0;
-		//  this.rh3CurrentMenu=0;
 		this.rh2CurrentClick = 0;
 		this.rh4_2ndObject = null;
 		this.bReady = false;
@@ -28958,7 +27443,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 						return pHo;
 					}
 				}
-				oil2++; // Un autre OI?
+				oil2++;
 			}
 			while (oil2 < this.rhPtr.rhMaxOI);
 			return null;
@@ -28969,7 +27454,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var pHo = this.rh2EventPos;
 			var oilPtr;
 
-		    // This part is not in the Windows runtime. If pHo is null in this routine, then probably there is a bug somewhere else?
 			if (pHo == null)
 			{
 				oilPtr = this.rhPtr.rhOiList[this.rh2EventPosOiList];
@@ -28982,7 +27466,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					return pHo;
 				}
 			}
-	        //
 			if (pHo != null)
 			{
 				if ((pHo.hoNextSelected & 0x80000000) == 0)
@@ -29341,7 +27824,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 			else
 			{
-				//            rhPtr.rhOiList[rh2EventPosOiList].oilListSelected=rh2EventPos.hoNextSelected;
 				this.rh2EventPrevOiList.oilListSelected = this.rh2EventPos.hoNextSelected;
 				this.rh2EventPos = null;
 			}
@@ -30028,9 +28510,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 				if (pForEach == null)
 					break;
 
-	            // Optimization
-	            var nCondition = (-41 << 16);	// CNDL_EXTONLOOP;
-	            var nCondition2 = (-41 << 16);	// CNDL_EXTONLOOP;
+	            var nCondition = (-41 << 16);
+	            var nCondition2 = (-41 << 16);
 	            var conditionIndexMap = null;
 	            if (pForEach.number > 0) {
 	                var pHo = pForEach.objects[0];
@@ -30057,7 +28538,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    }
 	                }
 	            }
-	            //
 
 	            pForEach.stop = false;
 				for (pForEach.index = 0; pForEach.index < pForEach.number; pForEach.index++)
@@ -30067,7 +28547,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 					if (pForEach2)
 						pForEach2.index = pForEach.index;
 					this.rh2ActionOn = 0;
-	                this.handle_Event(pForEach.objects[pForEach.index], nCondition);    // CNDL_EXTONLOOP);
+	                this.handle_Event(pForEach.objects[pForEach.index], nCondition);
 					if (pForEach.stop)
 						break;
 				}
@@ -30080,7 +28560,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 						if (pForEach)
 							pForEach.index = pForEach2.index;
 						this.rh2ActionOn = 0;
-	                    this.handle_Event(pForEach2.objects[pForEach2.index], nCondition2);    // CNDL_EXTONLOOP);
+	                    this.handle_Event(pForEach2.objects[pForEach2.index], nCondition2);
 						if (pForEach2.stop)
 							break;
 					}
@@ -30124,7 +28604,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        pForEach.name = pName.toLowerCase();
 		},
 
-	    // oiOilList[], Map < CObjInfo, selected_ois[] > selectedObjects
 	    evt_SaveSelectedObjects: function (oiOilList, selectedObjects)
 	    {
 	        for (var n = 0; n < oiOilList.length; n += 2)
@@ -30132,9 +28611,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            var oil = oiOilList[n + 1];
 	            var poil = this.rhPtr.rhOiList[oil];
 
-	            // Selected?
 	            if (poil.oilEventCount == this.rh2EventCount) {
-	                // Already in the list?
 	                var selectedInstances = selectedObjects.get(poil);
 	                if (selectedInstances != undefined)
 	                    selectedInstances.length = 0;
@@ -30143,7 +28620,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    selectedObjects.set(poil, selectedInstances);
 	                }
 
-	                // Store selected objects
 	                var num = poil.oilListSelected;
 	                while (num >= 0) {
 	                    var pHoFound = this.rhPtr.rhObjectList[num];
@@ -30157,7 +28633,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        }
 	    },
 
-	    // oiOilList[], Map < CObjInfo, selected_ois[] > selectedObjects
 	    evt_RestoreSelectedObjects: function (oiOilList, selectedObjects)
 	    {
 	        for (var n = 0; n < oiOilList.length; n += 2)
@@ -30198,9 +28673,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    evt_DeselectObject: function (oil) {
 	        var evtCount = this.rh2EventCount;
 
-	        // Unselect all objects for this oil
 	        if ((oil & 0x8000) == 0) {
-	            // Notmal object
 	            var poil = this.rhPtr.rhOiList[oil];
 	            poil.oilEventCount = evtCount;
 	            poil.oilListSelected = -1;
@@ -30209,7 +28682,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        else {
 	            if (oil == 0xFFFF)
 	                return;
-	            // Qualifier
 	            var pqoi = this.qualToOiList[oil & 0x7FFF];
 	            var qoi;
 	            for (qoi = 0; qoi < pqoi.qoiList.length; qoi += 2) {
@@ -30224,16 +28696,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        }
 	    },
 
-	    // Select a list of object instances
 	    evt_SelectObjects: function (commonOil, hOList) {
 
-	        // Qualifier? unselect all objects (as the list may not contain objects from all OIs referenced by the qualifier)
-	        // (no need to do this for normal objects as it's done below)
 	        if ((commonOil & 0x8000) != 0)
 	            this.evt_DeselectObject(commonOil);
 
-	        // Select objects from list
-	        // Note: objects are grouped by OIL (= for example you can't have object1_oil1, object7_oil2, object4_oil1)
 	        var oilLast = -1;
 	        var pHoLast = null;
 	        var index;
@@ -30260,11 +28727,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 	    executeChildEvents: function (eventParam) {
 
-	        // Save object selection and push to stack
 	        var newIdx = this.childEventSelectionStack.length;
 	        var selectedObjects = new Map();
 	        if (newIdx > 0) {
-	            // Copy previous selection
 	            var prevSelectedObjects = this.childEventSelectionStack[newIdx - 1];
 	            for (const poil of prevSelectedObjects.keys()) {
 	                var selectedInstances = prevSelectedObjects.get(poil).slice();
@@ -30275,10 +28740,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        this.evt_SaveSelectedObjects(eventParam.ois, selectedObjects);
 	        this.childEventSelectionStack.push(selectedObjects);
 
-	        // Execute child events (only "ALWAYS" events)
 	        this.computeEventList(eventParam.evgOffsetList, null);
 
-	        // Remove object selection from stack
 	        this.childEventSelectionStack.pop();
 	    },
 
@@ -30426,7 +28889,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 							for (count = evgPtr.evgNCond; count < evgPtr.evgNCond + evgPtr.evgNAct; count++)
 							{
 								evtPtr = evgPtr.evgEvents[count];
-								if ((evtPtr.evtFlags & CEvent.EVFLAGS_NOTDONEINSTART) == 0)		// Une action BAD?
+								if ((evtPtr.evtFlags & CEvent.EVFLAGS_NOTDONEINSTART) == 0)
 								{
 									evtPtr.evtFlags |= CEvent.EVFLAGS_DONEBEFOREFADEIN;
 								}
@@ -30991,24 +29454,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				{
 					return;
 				}
-				/*
-				 if (this.rhPtr.rh2PauseCompteur != 0)
-				 {
-				 if (this.rhPtr.rh4PauseKey == -1)
-				 {
-				 this.rhPtr.resume();
-				 this.rhPtr.rh4EndOfPause = this.rhPtr.rhLoopCount;	    
-				 this.handle_GlobalEvents(((-8 << 16) | 0xFFFD));	
-				 }
-				 if (this.rhPtr.rh4PauseKey != 0 && this.rhPtr.rh4PauseKey == vk)
-				 {
-				 this.rhPtr.resume();
-				 this.rhPtr.rh4EndOfPause = this.rhPtr.rhLoopCount;	    
-				 this.handle_GlobalEvents(((-8 << 16) | 0xFFFD));	    
-				 }
-				 return;
-				 }
-				 */
 				this.rhPtr.rh4TimeOut = 0;
 				this.handle_GlobalEvents(((-9 << 16) | 0xFFFA));
 			}
@@ -31043,7 +29488,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    updateZoneCoordinates: function (params, n)
 	    {
 	        var p = params[n];
-	        if (p.code == 72)       // PARAM_ZONE_EXPRESSION
+	        if (p.code == 72)
 	        {
 	            p.x1 = this.rhPtr.get_EventExpressionAny(params[n+1]);
 	            p.y1 = this.rhPtr.get_EventExpressionAny(params[n+2]);
@@ -31829,12 +30274,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 				evtPtr = evgPtr.evgEvents[0];
 				switch (evtPtr.evtCode)
 				{
-					case ((-10 << 16) | 65535):		// CNDL_GROUP:
+					case ((-10 << 16) | 65535):
 						grpPtr = evtPtr.evtParams[0];
 						grpPtr.grpFlags |= PARAM_GROUP.GRPFLAGS_PARENTINACTIVE;
 						evg = this.inactiveGroup(evg);
 						continue;
-					case ((-11 << 16) | 65535):		// CNDL_ENDGROUP:
+					case ((-11 << 16) | 65535):
 						bQuit = true;
 						evg++;
 						break;
@@ -31907,8 +30352,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 				evtPtr = evgPtr.evgEvents[0];
 				switch (evtPtr.evtCode)
 				{
-					case ((-10 << 16) | 65535):	    // CNDL_GROUP
-					case ((-11 << 16) | 65535):	    // CNDL_ENDGROUP
+					case ((-10 << 16) | 65535):
+					case ((-11 << 16) | 65535):
 						break;
 
 					default:
@@ -31933,13 +30378,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 									evpPtr = evtPtr.evtParams[evp];
 									switch (evpPtr.code)
 									{
-										case 25:	    // PARAM_INT
+										case 25:
 											evpPtr.value2 = 0;
 											break;
-										case 13:	    // PARAM_EVERY
+										case 13:
 											evpPtr.compteur = evpPtr.delay;
 											break;
-										case 39:	    // PARAM_GROUPOINTER
+										case 39:
 											var n;
 											for (n = 0; n < groups.size(); n++)
 											{
@@ -31960,10 +30405,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		},
 
-		// Create OI list per qualifier (CQualToOiList qualToOiList)
-		// Note: each CQualToOiList contains:
-		//	- variables for event object selection
-		//	- list of objects (OI index and OIList index) that have this qualifier (same type and qualifier number)
 	    prepareQualifierList: function (oiList)
 		{
 	        this.qualToOiList = null;
@@ -31990,7 +30431,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    var oilPtr = oiList[oil];
 	                    if (oilPtr.oilType == this.qualifiers[q].qType)
 	                    {
-	                        for (n = 0; n < 8 && oilPtr.oilQualifiers[n] != -1; n++)      // MAX_QUALIFIERS
+	                        for (n = 0; n < 8 && oilPtr.oilQualifiers[n] != -1; n++)
 	                        {
 	                            if (qualifierNumber == oilPtr.oilQualifiers[n])
 	                            {
@@ -32099,61 +30540,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 
 	        var oil;
-	/*
-			this.qualToOiList = null;
-			if (this.nQualifiers > 0)
-			{
-				var count = new Array(this.nQualifiers);
-				for (q = 0; q < this.nQualifiers; q++)
-				{
-					oi = (this.qualifiers[q].qOi) & 0x7FFF;
-					count[q] = 0;
-					for (oil = 0; oil < this.rhPtr.rhMaxOI; oil++)
-					{
-						if (this.rhPtr.rhOiList[oil].oilType == this.qualifiers[q].qType)
-						{
-							for (n = 0; n < 8 && this.rhPtr.rhOiList[oil].oilQualifiers[n] != -1; n++)
-							{
-								if (oi == this.rhPtr.rhOiList[oil].oilQualifiers[n])
-								{
-									count[q]++;
-								}
-							}
-						}
-					}
-				}
-
-				this.qualToOiList = new Array(this.nQualifiers);
-				for (q = 0; q < this.nQualifiers; q++)
-				{
-					this.qualToOiList[q] = new CQualToOiList();
-
-					if (count[q] != 0)
-					{
-						this.qualToOiList[q].qoiList = new Array(count[q] * 2);
-					}
-
-					i = 0;
-					oi = (this.qualifiers[q].qOi) & 0x7FFF;
-					for (oil = 0; oil < this.rhPtr.rhMaxOI; oil++)
-					{
-						if (this.rhPtr.rhOiList[oil].oilType == this.qualifiers[q].qType)
-						{
-							for (n = 0; n < 8 && this.rhPtr.rhOiList[oil].oilQualifiers[n] != -1; n++)
-							{
-								if (oi == this.rhPtr.rhOiList[oil].oilQualifiers[n])
-								{
-									this.qualToOiList[q].qoiList[i * 2] = this.rhPtr.rhOiList[oil].oilOi;
-									this.qualToOiList[q].qoiList[i * 2 + 1] = oil;
-									i++;
-								}
-							}
-						}
-					}
-					this.qualToOiList[q].qoiActionCount = -1;
-				}
-			}
-	*/
 			this.colBuffer = new Array(oiMax * 100 * 2 + 1);
 			var colList = 0;
 			var posStartLoop = new Array();
@@ -32205,13 +30591,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 							evpPtr = evtPtr.evtParams[evp];
 							switch (evpPtr.code)
 							{
-								// Met un parametre buffer 4 a zero
-								case 25:        // PARAM_BUFFER4:
+								case 25:
 									evpPtr.value = 0;
 									break;
 
-								// Trouve le levobj de creation
-								case 21:        // PARAM_SYSCREATE:
+								case 21:
 									if ((evtPtr.evtOi & COI.OIFLAG_QUALIFIER) == 0)
 									{
 										var loPtr;
@@ -32235,10 +30619,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 									}
 									break;
 
-								// Met l'adresse du levObj pour create object
-								case 9:         // PARAM_CREATE:
-								case 18:        // PARAM_SHOOT:
-								case 16:        // PARAM_POSITION:
+								case 9:
+								case 18:
+								case 16:
 									oi = evpPtr.posOINUMParent;
 									if (oi != -1)
 									{
@@ -32246,34 +30629,31 @@ window['Runtime'] = (function Runtime(__can, __path){
 									}
 									break;
 
-								// Poke l'adresse de l'objet dans l'curFrame.m_oiList
-								case 1:         // PARAM_OBJECT:
+								case 1:
 									evpPtr.oiList = this.get_OiListOffset(evpPtr.oi, evpPtr.type);
 									break;
 
-							    case 69:         // PARAM_CHILDEVENT:
+							    case 69:
 							        for (var n = 0; n < evpPtr.ois.length; n += 2) {
 							            evpPtr.ois[n + 1] = this.get_OiListOffset(evpPtr.ois[n], 0);
 							        }
 							        break;
 
-							        // Expression : poke l'adresse de l'curFrame.m_oiList dans les parametres objets
-								case 15:        // PARAM_SPEED:
-								case 27:        // PARAM_SAMLOOP:
-								case 28:        // PARAM_MUSLOOP:
-								case 45:        // PARAM_EXPSTRING:
-								case 46:        // PARAM_CMPSTRING:
-								case 22:        // PARAM_EXPRESSION:
-								case 23:        // PARAM_COMPARAISON:
-								case 52:        // PARAM_VARGLOBAL_EXP:
-								case 59:        // PARAM_STRINGGLOBAL_EXP:
-								case 53:        // PARAM_ALTVALUE_EXP:
-								case 62:        // PARAM_ALTSTRING_EXP:
-								case 54:        // PARAM_FLAG_EXP:
+								case 15:
+								case 27:
+								case 28:
+								case 45:
+								case 46:
+								case 22:
+								case 23:
+								case 52:
+								case 59:
+								case 53:
+								case 62:
+								case 54:
 									var expPtr = evpPtr;
 									for (n = 0; n < expPtr.tokens.length; n++)
 									{
-										// Un objet avec OI?
 										if (CEventProgram.EVTTYPE(expPtr.tokens[n].code) > 0)
 										{
 											var expOi = expPtr.tokens[n];
@@ -32287,8 +30667,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					}
 				}
 
-				// Flags par defaut / Listes de limitation
-				// ---------------------------------------
 				evgF = 0;
 				evgM = CEventGroup.EVGFLAGS_ONCE | CEventGroup.EVGFLAGS_LIMITED | CEventGroup.EVGFLAGS_STOPINGROUP;
 				for (evt = 0; evt < evgPtr.evgNCond + evgPtr.evgNAct; evt++)
@@ -32305,13 +30683,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 					{
 						switch (CEventProgram.getEventCode(code))
 						{
-							case (4 << 16):      // ACTL_EXTSTOP:
-							case (9 << 16):      // ACTL_EXTBOUNCE:
+							case (4 << 16):
+							case (9 << 16):
 
 								evgF |= CEventGroup.EVGFLAGS_STOPINGROUP;
 
-								// Recherche dans le groupe, la cause du STOP. limitList
-								// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 								oi = evtPtr.evtOi;
 								if ((oi & COI.OIFLAG_QUALIFIER) != 0)
 								{
@@ -32325,16 +30701,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 									colList = this.make_ColList1(evgPtr, colList, oi);
 								}
 								break;
-							case (25 << 16):      // ACTL_EXTSHUFFLE:
+							case (25 << 16):
 								evgF |= CEventGroup.EVGFLAGS_SHUFFLE;
 								break;
-							case (-14 << 16):     // CNDL_EXTCOLLISION:
+							case (-14 << 16):
 								evpPtr = evtPtr.evtParams[0];
 								var pEvpObject = evtPtr.evtParams[0];
 								this.addColList(evtPtr.evtOiList, evtPtr.evtOi, pEvpObject.oiList, pEvpObject.oi);
 								this.addColList(pEvpObject.oiList, pEvpObject.oi, evtPtr.evtOiList, evtPtr.evtOi);
 
-								// L'objet 1 est-il un sprite?
 								type1 = CEventProgram.EVTTYPE(evtPtr.evtCode);
 								if (this.isTypeRealSprite(type1))
 								{
@@ -32345,7 +30720,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 									d2 = CObjInfo.OILIMITFLAGS_QUICKCOL | CObjInfo.OILIMITFLAGS_QUICKEXT | CObjInfo.OILIMITFLAGS_ONCOLLIDE;
 								}
 
-								// L'objet 2 est-il un sprite?
 								type2 = pEvpObject.type;
 								if (this.isTypeRealSprite(type2))
 								{
@@ -32356,15 +30730,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 									d1 = CObjInfo.OILIMITFLAGS_QUICKCOL | CObjInfo.OILIMITFLAGS_QUICKEXT | CObjInfo.OILIMITFLAGS_ONCOLLIDE;
 	                            }
 
-	                            // Change box-mode collisions?
 	                            if (this.application.hdr2Options2 & CRunApp.AH2OPT2_WINDOWSLIKEBOXCOLLISIONS) {
 	                                this.replaceBoxCollisionModes(evtPtr.evtOiList, evtPtr.evtOi, pEvpObject.oiList, pEvpObject.oi);
 	                            }
 
 								n = 3;
 								break;
-							case (-4 << 16):     // CNDL_EXTISCOLLIDING:
-								// L'objet 1 est-il un sprite?
+							case (-4 << 16):
 								type1 = CEventProgram.EVTTYPE(evtPtr.evtCode);
 								if (this.isTypeRealSprite(type1))
 								{
@@ -32375,7 +30747,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 									d2 = CObjInfo.OILIMITFLAGS_QUICKCOL | CObjInfo.OILIMITFLAGS_QUICKEXT;
 								}
 
-								// L'objet 2 est-il un sprite?
 								evpPtr = evtPtr.evtParams[0];
 								type2 = evtPtr.evtParams[0].type;
 								if (this.isTypeRealSprite(type2))
@@ -32387,19 +30758,18 @@ window['Runtime'] = (function Runtime(__can, __path){
 									d1 = CObjInfo.OILIMITFLAGS_QUICKCOL | CObjInfo.OILIMITFLAGS_QUICKEXT;
 								}
 
-	                            // Change box-mode collisions?
 	                            if ((this.application.hdr2Options2 & CRunApp.AH2OPT2_WINDOWSLIKEBOXCOLLISIONS) != 0) {
 	                                this.replaceBoxCollisionModes(evtPtr.evtOiList, evtPtr.evtOi, evpPtr.oiList, evpPtr.oi);
 	                            }
 
 								n = 3;
 								break;
-							case (-11 << 16):     // CNDL_EXTINPLAYFIELD:
-							case (-12 << 16):     // CNDL_EXTOUTPLAYFIELD:
+							case (-11 << 16):
+							case (-12 << 16):
 								d1 = CObjInfo.OILIMITFLAGS_QUICKBORDER;
 								n = 1;
 								break;
-							case (-13 << 16):     // CNDL_EXTCOLBACK:
+							case (-13 << 16):
 								d1 = CObjInfo.OILIMITFLAGS_QUICKBACK;
 								n = 1;
 								break;
@@ -32409,31 +30779,30 @@ window['Runtime'] = (function Runtime(__can, __path){
 					{
 						switch (code)
 						{
-							case ((-6 << 16) | 65535):      // CNDL_ONCE
+							case ((-6 << 16) | 65535):
 								evgM &= ~CEventGroup.EVGFLAGS_ONCE;
 								break;
-							case ((-7 << 16) | 65535):      // CNDL_NOTALWAYS:
+							case ((-7 << 16) | 65535):
 								evgM |= CEventGroup.EVGFLAGS_NOMORE;
 								break;
-							case ((-5 << 16) | 65535):      // CNDL_REPEAT:
+							case ((-5 << 16) | 65535):
 								evgM |= CEventGroup.EVGFLAGS_NOMORE;
 								break;
-							case ((-4 << 16) | 65535):      // CNDL_NOMORE:
+							case ((-4 << 16) | 65535):
 								evgM |= CEventGroup.EVGFLAGS_NOTALWAYS + CEventGroup.EVGFLAGS_REPEAT;
 								break;
-							case ((-4 << 16) | 0xFFFA):     // CNDL_MONOBJECT:
+							case ((-4 << 16) | 0xFFFA):
 								d2 = CObjInfo.OILIMITFLAGS_QUICKCOL;
 								evpPtr = evtPtr.evtParams[0];
 								n = 2;
 								break;
-							case ((-7 << 16) | 0xFFFA):     // CNDL_MCLICKONOBJECT:
+							case ((-7 << 16) | 0xFFFA):
 								d2 = CObjInfo.OILIMITFLAGS_QUICKCOL;
 								evpPtr = evtPtr.evtParams[1];
 								n = 2;
 								break;
 						}
 					}
-					// Poke les flags collision
 					if ((n & 1) != 0)
 					{
 						for (o = this.qual_GetFirstOiList(evtPtr.evtOiList); o != -1; o = this.qual_GetNextOiList())
@@ -32449,22 +30818,19 @@ window['Runtime'] = (function Runtime(__can, __path){
 						}
 					}
 				}
-				// Inhibe les anciens flags
 				evgPtr.evgFlags &= ~evgM;
 				evgPtr.evgFlags |= evgF;
 			}
 			this.colBuffer[colList] = -1;
 
-	        // For each loop optimization
 	        var bOptimizeForEach = false;
-	        if (this.onEachLoopConditionIndexes == null && this.onEachLoopConditionIndexesActives == null)	// do it only if not already done
+	        if (this.onEachLoopConditionIndexes == null && this.onEachLoopConditionIndexesActives == null)
 	        {
 	            this.onEachLoopConditionIndexes = new Map();
 	            this.onEachLoopConditionIndexesActives = new Map();
 	            this.allOnEachLoopsAreOptimized = true;
 	            bOptimizeForEach = true;
 
-	            // Find all On Each loop names, and test if all On Each conditions use constant names and there is no For Each of Two action
 	            for (evg = 0; evg < this.events.length && bOptimizeForEach; evg++)
 	            {
 	                evgPtr = this.events[evg];
@@ -32478,9 +30844,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                        continue;
 
 	                    type = CEventProgram.EVTTYPE(evtPtr.evtCode);
-	                    if (type >= COI.OBJ_SPR && CEventProgram.getEventCode(evtPtr.evtCode) == (-41 << 16))	// CNDL_EXTONLOOP)
+	                    if (type >= COI.OBJ_SPR && CEventProgram.getEventCode(evtPtr.evtCode) == (-41 << 16))
 	                    {
-	                        // Name = simple string?
 	                        var pExp = evtPtr.evtParams[0];
 	                        if (pExp.tokens.length == 2 && pExp.tokens[0].code == CExp.EXP_STRING && pExp.tokens[1].code == 0)
 	                        {
@@ -32495,7 +30860,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 							}
 							else
 	                        {
-	                            // Can't use For Each optimization
 	                            bOptimizeForEach = false;
 	                            break;
 	                        }
@@ -32509,9 +30873,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                        continue;
 
 	                    type = CEventProgram.EVTTYPE(evtPtr.evtCode);
-	                    if (type >= COI.OBJ_SPR && CEventProgram.getEventCode(evtPtr.evtCode) == (77 << 16))		// ACT_EXTFOREACH2)
+	                    if (type >= COI.OBJ_SPR && CEventProgram.getEventCode(evtPtr.evtCode) == (77 << 16))
 	                    {
-	                        // Can't use For Each optimization
 	                        bOptimizeForEach = false;
 	                        break;
 	                    }
@@ -32525,8 +30888,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            }
 	            else
 	            {
-	                // If the number of loop names exceeds the maximum available condition numbers, remove the ones with the lower use count
-	                //var itk;
 	                while (this.onEachLoopConditionIndexes.size > CEventProgram.CNDIDX_EXTONLOOP_INTERNAL_MAXNUMBER)
 	                {
 	                    var minUseCount = 1000000000;
@@ -32547,15 +30908,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    }
 	                }
 
-	                // Transform counts to condition numbers in onEachLoopConditionIndexes map
 	                var cndIndex = CEventProgram.CNDIDX_EXTONLOOP_INTERNAL_FIRST;
 	                for (const loopname of this.onEachLoopConditionIndexes.keys())
 	                {
 	                    this.onEachLoopConditionIndexes.set(loopname, cndIndex++);
 	                }
 
-	                // Same thing for active object loops
-	                // If the number of loop names exceeds the maximum available condition numbers, remove the ones with the lower use count
 	                while (this.onEachLoopConditionIndexesActives.size > CEventProgram.CNDIDX_EXTONLOOP_INTERNAL_MAXNUMBER_ONLYACTIVEOBJECTS)
 	                {
 	                    var minUseCount = 1000000000;
@@ -32576,28 +30934,22 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    }
 	                }
 
-	                // Transform counts to condition numbers in onEachLoopConditionIndexesActives map
 	                cndIndex = CEventProgram.CNDIDX_EXTONLOOP_INTERNAL_FIRST;
 	                for (const loopname of this.onEachLoopConditionIndexesActives.keys())
 	                {
 	                    this.onEachLoopConditionIndexesActives.set(loopname, cndIndex++);
 	                    if (cndIndex == CEventProgram.EVENTS_EXTBASE + 1) {
-	                        // Skip first conditions of active object
 	                        cndIndex += CEventProgram.NUMBER_OF_ACTIVEOBJECT_CONDITIONS;
 	                    }
 	                }
 
-	                // Update number of conditions for active objects
 	                if (cndIndex > CEventProgram.EVENTS_EXTBASE + 1 + CEventProgram.NUMBER_OF_ACTIVEOBJECT_CONDITIONS)
 	                    this.nConditions[COI.NUMBEROF_SYSTEMTYPES + COI.OBJ_SPR] += cndIndex - (CEventProgram.EVENTS_EXTBASE + 1 + CEventProgram.NUMBER_OF_ACTIVEOBJECT_CONDITIONS);
 	            }
 	        }
 
-			// Reserve le buffer des pointeurs sur listes d'events
-			// ---------------------------------------------------
 			var aListPointers = new Array(COI.NUMBEROF_SYSTEMTYPES + oiMax + 1);
 
-			// Rempli cette table avec les offsets en fonction des types
 			ss = 0;
 			var alp;
 			for (alp = 0  , type = -COI.NUMBEROF_SYSTEMTYPES; type < 0; type++, alp++)
@@ -32605,7 +30957,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				aListPointers[alp] = ss;
 				ss += this.nConditions[COI.NUMBEROF_SYSTEMTYPES + type];
 			}
-			// Continue avec les OI, la taille juste pour le type de l'oi
 			for (oil = 0; oil < this.rhPtr.rhMaxOI; oil++, alp++)
 			{
 				aListPointers[alp] = ss;
@@ -32619,7 +30970,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 			}
 
-			// Reserve le buffer des pointeurs
 			var sListPointers = ss;
 			this.listPointers = new Array(sListPointers);
 			for (n = 0; n < sListPointers; n++)
@@ -32629,7 +30979,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			evtAlways = 0;
 			evtAlwaysRoot = 0;
 
-			// Explore le programme et repere les evenements
 			var wBufNear = new Array(this.rhPtr.rhFrame.maxObjects);
 			var wPtrNear;
 			for (evg = 0; evg < this.nEvents; evg++)
@@ -32645,15 +30994,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 					code = evtPtr.evtCode;
 					num = -CEventProgram.EVTNUM(code);
 
-	                // For each loop optimization
-	                // On Each condition?
-	                if (bOptimizeForEach && type >= COI.OBJ_SPR && CEventProgram.getEventCode(code) == (-41 << 16))	// CNDL_EXTONLOOP)
+	                if (bOptimizeForEach && type >= COI.OBJ_SPR && CEventProgram.getEventCode(code) == (-41 << 16))
 	                {
-	                    // Name = simple string?
 	                    var pExp = evtPtr.evtParams[0];
 	                    if (pExp.tokens.length == 2 && pExp.tokens[0].code == CExp.EXP_STRING && pExp.tokens[1].code == 0)
 	                    {
-	                        // New On Each condition?
 	                        var loopname = pExp.tokens[0].string.toLowerCase();
 	                        var conditionIndexMap = (type == COI.OBJ_SPR) ? this.onEachLoopConditionIndexesActives : this.onEachLoopConditionIndexes;
 	                        var cndUseCount = conditionIndexMap.get(loopname);
@@ -32666,9 +31011,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 		                }
 	                }
 
-					if (bOrBefore && evtPtr.evtCode != ((-42 << 16) | 0xFFFF))  // CNDL_ENDCHILDEVENT
+					if (bOrBefore && evtPtr.evtCode != ((-42 << 16) | 0xFFFF))
 					{
-						// Dans la liste des evenements ALWAYS
 						if ((evtPtr.evtFlags & CEvent.EVFLAGS_ALWAYS) != 0)
 						{
 							evtAlways++;
@@ -32676,13 +31020,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 							    evtAlwaysRoot++;
 	                    }
 
-						// Dans la liste des evenements generaux si objet systeme
 						if (type < 0)
 						{
 							this.listPointers[aListPointers[7 + type] + num]++;
 						}
 						else
-						// Un objet normal / qualifier : relie aux objets
 						{
 							wPtrNear = 0;
 							for (o = this.qual_GetFirstOiList(evtPtr.evtOiList); o != -1; o = this.qual_GetNextOiList())
@@ -32691,8 +31033,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 								wBufNear[wPtrNear++] = o;
 							}
 							wBufNear[wPtrNear] = -1;
-							// Cas special pour les collisions de sprites : branche aux deux sprites (sauf si meme!)
-							if (CEventProgram.getEventCode(code) == (-14 << 16))      // CNDL_EXTCOLLISION
+							if (CEventProgram.getEventCode(code) == (-14 << 16))
 							{
 								evpPtr = evtPtr.evtParams[0];
 								for (oo = this.qual_GetFirstOiList(evpPtr.oiList); oo != -1; oo = this.qual_GetNextOiList())
@@ -32708,11 +31049,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 						}
 					}
 					bOrBefore = false;
-					if (evtPtr.evtCode == ((-24 << 16) | 65535) || evtPtr.evtCode == ((-25 << 16) | 65535))     // CNDL_OR - CNDL_ORLOGICAL
+					if (evtPtr.evtCode == ((-24 << 16) | 65535) || evtPtr.evtCode == ((-25 << 16) | 65535))
 					{
 						bOrBefore = true;
 						evgPtr.evgFlags |= CEventGroup.EVGFLAGS_ORINGROUP;
-						// Un seul type de OR dans un groupe
 						if (cndOR == 0)
 						{
 							cndOR = evtPtr.evtCode;
@@ -32721,22 +31061,19 @@ window['Runtime'] = (function Runtime(__can, __path){
 						{
 							evtPtr.evtCode = cndOR;
 						}
-						// Marque les OR Logical
-						if (cndOR == ((-25 << 16) | 65535))       // CNDL_ORLOGICAL)
+						if (cndOR == ((-25 << 16) | 65535))
 						{
 							evgPtr.evgFlags |= CEventGroup.EVGFLAGS_ORLOGICAL;
 						}
 					}
-					if (evtPtr.evtCode == ((-42 << 16) | 0xFFFF))  // CNDL_ENDCHILDEVENT
+					if (evtPtr.evtCode == ((-42 << 16) | 0xFFFF))
 					{
-					    evtAlways++;				// for ending evgOffset (-1)
-					    evgPtr.evgFlags |= CEventGroup.EVGFLAGS_INACTIVE;		// set line as inactive
+					    evtAlways++;
+					    evgPtr.evgFlags |= CEventGroup.EVGFLAGS_INACTIVE;
 					}
 				}
 			}
 
-			// Calcule les tailles necessaires, poke les pointeurs dans les listes
-			// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 			var sEventPointers = evtAlways + 1;
 			var uil;
 			for (uil = 0; uil < sListPointers; uil++)
@@ -32762,7 +31099,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				lposBuffer[n] = this.listPointers[n];
 			}
 
-		    // 288.2 - fast loops were doubled if there was a frame fade-in transition
 			this.rhPtr.rh4PosOnLoop = null;
 
 			evtAlwaysPos = 0;
@@ -32783,9 +31119,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 					code = evtPtr.evtCode;
 					num = -CEventProgram.EVTNUM(code);
 
-					if (bOrBefore && evtPtr.evtCode != ((-42 << 16) | 0xFFFF))  // CNDL_ENDCHILDEVENT
+					if (bOrBefore && evtPtr.evtCode != ((-42 << 16) | 0xFFFF))
 					{
-						// Dans la liste des evenements ALWAYS
 						if ((evtPtr.evtFlags & CEvent.EVFLAGS_ALWAYS) != 0)
 						{
 						    if ((evgPtr.evgFlags & CEventGroup.EVGFLAGS_HASPARENT) != 0) {
@@ -32802,7 +31137,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						    }
 						}
 
-						// Dans la liste des evenements generaux si objet systeme
 						if (type < 0)
 						{
 							lposPtr = aListPointers[COI.NUMBEROF_SYSTEMTYPES + type] + num;
@@ -32885,7 +31219,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 						}
 						else
-						// Un objet normal : relie a l'objet
 						{
 							wPtrNear = 0;
 							for (o = this.qual_GetFirstOiList(evtPtr.evtOiList); o != -1; o = this.qual_GetNextOiList())
@@ -32897,8 +31230,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 								wBufNear[wPtrNear++] = o;
 							}
 							wBufNear[wPtrNear] = -1;
-							// Cas special pour les collisions de sprites : branche aux deux sprites (sauf si meme!)
-							if (CEventProgram.getEventCode(code) == (-14 << 16))      // CNDL_EXTCOLLISION
+							if (CEventProgram.getEventCode(code) == (-14 << 16))
 							{
 								evpPtr = evtPtr.evtParams[0];
 								for (oo = this.qual_GetFirstOiList(evpPtr.oiList); oo != -1; oo = this.qual_GetNextOiList())
@@ -32917,14 +31249,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 						}
 					}
 					bOrBefore = false;
-					if (evtPtr.evtCode == ((-24 << 16) | 65535) || evtPtr.evtCode == ((-25 << 16) | 65535))     // CNDL_OR - CNDL_ORLOGICAL
+					if (evtPtr.evtCode == ((-24 << 16) | 65535) || evtPtr.evtCode == ((-25 << 16) | 65535))
 					{
 						bOrBefore = true;
 					}
 
-					if (evtPtr.evtCode == ((-42 << 16) | 0xFFFF))  // CNDL_ENDCHILDEVENT
+					if (evtPtr.evtCode == ((-42 << 16) | 0xFFFF))
 					{
-					    // Copy events
 					    if (nestedEventOffsetStack.length > 0) {
 					        var param = nestedEventActionParamStack.pop();
 					        param.evgOffsetList = evtAlwaysChildrenPos;
@@ -32943,14 +31274,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 
 				if ((evgPtr.evgFlags & CEventGroup.EVGFLAGS_HASCHILDREN) != 0) {
-				    // Add new eventGroup offset list
 				    var curOffsets = new Array();
 				    nestedEventOffsetStack.push(curOffsets);
 
-				    // Look for action "Start child events"
 				    for (var n = 0; n < evgPtr.evgNAct; n++) {
 				        var evtPtr = evgPtr.evgEvents[evgPtr.evgNCond + n];
-				        if (evtPtr.evtCode == ((43 << 16) | 0xFFFF))    // ACTL_EXECUTECHILDEVENTS )
+				        if (evtPtr.evtCode == ((43 << 16) | 0xFFFF))
 				        {
 				            if (evtPtr.evtNParams > 0) {
 				                var evpPtr = evtPtr.evtParams[0];
@@ -32962,13 +31291,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 	        }
 
-			// Adresse des conditions timer
-			// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 			uil = aListPointers[COI.NUMBEROF_SYSTEMTYPES + COI.OBJ_TIMER];
-			aTimers = this.listPointers[uil - CEventProgram.EVTNUM(((-3 << 16) | 0xFFFC))];     // CNDL_TIMER
+			aTimers = this.listPointers[uil - CEventProgram.EVTNUM(((-3 << 16) | 0xFFFC))];
 
-			// Poke les adresses et les autres flags des pointeurs dans tous OI
-			// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 			this.limitBuffer = new Array(oiMax + 1 + colList / 2);
 			var limitListStart = 0;
 			var limitPos, limitCur;
@@ -32976,30 +31301,25 @@ window['Runtime'] = (function Runtime(__can, __path){
 			{
 				oilPtr = this.rhPtr.rhOiList[oil];
 
-				// Poke l'offset dans les events
-				// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 				uil = aListPointers[COI.NUMBEROF_SYSTEMTYPES + oil];
 				oilPtr.oilEvents = uil;
 
-				// Traitement des flags particuliers
-				// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 				var act;
 				if ((oilPtr.oilOEFlags & CObjectCommon.OEFLAG_MOVEMENTS) != 0)
 				{
-					// Recherche les flags WRAP dans les messages OUT OF PLAYFIELD
 					fWrap = 0;
-					ss = this.listPointers[uil - CEventProgram.EVTNUM(-12 << 16)];     // CNDL_EXTOUTPLAYFIELD
+					ss = this.listPointers[uil - CEventProgram.EVTNUM(-12 << 16)];
 					if (ss != 0)
 					{
 						while (this.eventPointersGroup[ss] != null)
 						{
 							evgPtr = this.eventPointersGroup[ss];
 							evtPtr = evgPtr.evgEvents[this.eventPointersCnd[ss]];
-							d = evtPtr.evtParams[0].value;	// Prend la direction
+							d = evtPtr.evtParams[0].value;
 							for (act = CEventProgram.evg_FindAction(evgPtr, 0), n = evgPtr.evgNAct; n > 0; n--, act++)
 							{
 								evtPtr = evgPtr.evgEvents[act];
-								if (evtPtr.evtCode == ((8 << 16) | (oilPtr.oilType & 0xFFFF))) // ACT_EXTWRAP
+								if (evtPtr.evtCode == ((8 << 16) | (oilPtr.oilType & 0xFFFF)))
 								{
 									fWrap |= d;
 								}
@@ -33009,8 +31329,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					}
 					oilPtr.oilWrap = fWrap;
 
-					// Fabrique la table de limitations des mouvements
-					// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 					oi1 = oilPtr.oilOi;
 					for (colList = 0  , limitPos = 0; this.colBuffer[colList] != -1; colList += 2)
 					{
@@ -33030,7 +31348,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 							}
 						}
 					}
-					// Marque la fin...
 					if (limitPos > 0)
 					{
 						oilPtr.oilLimitList = limitListStart;
@@ -33040,57 +31357,44 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 			}
 
-			// Met les adresses des tables de pointeur systeme
-			// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 			this.rhEvents[0] = 0;
 			for (n = 1; n <= COI.NUMBEROF_SYSTEMTYPES; n++)
 			{
 				this.rhEvents[n] = aListPointers[COI.NUMBEROF_SYSTEMTYPES - n];
 			}
 
-			// Poke les adresses et les autres flags des pointeurs dans tous les objets definis
-			// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 			for (oil = 0; oil < this.rhPtr.rhMaxOI; oil++)
 			{
 				oilPtr = this.rhPtr.rhOiList[oil];
 
-				// Explore tous les objets de meme OI dans le programme
 				o = oilPtr.oilObject;
 				if ((o & 0x80000000) == 0)
 				{
 					do
 					{
-						// Met les oi dans les ro
 						hoPtr = this.rhPtr.rhObjectList[o];
 						hoPtr.hoEvents = oilPtr.oilEvents;
 						hoPtr.hoOiList = oilPtr;
 						hoPtr.hoLimitFlags = oilPtr.oilLimitFlags;
-						// Flags Wrap pour les objets avec movement
 						if ((hoPtr.hoOEFlags & CObjectCommon.OEFLAG_MOVEMENTS) != 0)
 						{
 							hoPtr.rom.rmWrapping = oilPtr.oilWrap;
 						}
-						// Si le sprite n'est pas implique dans les collisions . le passe en neutre
 						if ((hoPtr.hoOEFlags & CObjectCommon.OEFLAG_SPRITES) != 0 && (hoPtr.hoLimitFlags & (CObjInfo.OILIMITFLAGS_QUICKCOL)) == 0)
 						{
 							hoPtr.ros.setColFlag(false);
 						}
-						// Sprite en mode inbitate?
 						if ((hoPtr.hoOEFlags & CObjectCommon.OEFLAG_MANUALSLEEP) == 0)
 						{
-							// On detruit... sauf si...
 							hoPtr.hoOEFlags &= ~CObjectCommon.OEFLAG_NEVERSLEEP;
 
-							// On teste des collisions avec le decor?
 							if ((hoPtr.hoLimitFlags & CObjInfo.OILIMITFLAGS_QUICKBACK) != 0)
 							{
-								// Si masque des collisions general
 								if ((this.rhPtr.rhFrame.leFlags & CRunFrame.LEF_TOTALCOLMASK) != 0)
 								{
 									hoPtr.hoOEFlags |= CObjectCommon.OEFLAG_NEVERSLEEP;
 								}
 							}
-							// Ou test des collisions normal
 							if ((hoPtr.hoLimitFlags & (CObjInfo.OILIMITFLAGS_QUICKCOL | CObjInfo.OILIMITFLAGS_QUICKBORDER)) != 0)
 							{
 								hoPtr.hoOEFlags |= CObjectCommon.OEFLAG_NEVERSLEEP;
@@ -33100,8 +31404,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					} while ((o & 0x80000000) == 0);
 				}
 			}
-			// Les messages speciaux
-			// ~~~~~~~~~~~~~~~~~~~~~
 			if (evtAlwaysRoot != 0)
 			{
 				this.rhEventAlways = true;
@@ -33110,7 +31412,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			{
 				this.rhEventAlways = false;
 			}
-			// Messages Timer (a bulle!)
 			if (aTimers != 0)
 			{
 				this.rh4TimerEventsBase = aTimers;
@@ -33120,7 +31421,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.rh4TimerEventsBase = 0;
 			}
 
-			// Liberation
 			this.colBuffer = null;
 			this.bReady = true;
 
@@ -33341,16 +31641,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        var oilPtr = this.rhPtr.rhOiList[oiList];
 	        var oilPtr2 = this.rhPtr.rhOiList[oiList2];
 
-	        // Only active objects
 	        if (oilPtr.oilType == COI.OBJ_SPR && oilPtr2.oilType == COI.OBJ_SPR) {
 
-	            // Is one of them in box collision mode and the other in fine collision mode?
 	            if ((oilPtr.oilOCFlags2 & CObjectCommon.OCFLAGS2_COLBOX) != (oilPtr2.oilOCFlags2 & CObjectCommon.OCFLAGS2_COLBOX)) {
 
-	                // Yes => clear box mode flag and mark images of this object as fully opaques for collisions
-	                // But not if object have physics movements (just check the first movement)
-
-	                // Get the object that has box collision mode
 	                var oi = oiNum;
 	                if ((oilPtr2.oilOCFlags2 & CObjectCommon.OCFLAGS2_COLBOX) != 0) {
 	                    oilPtr = oilPtr2;
@@ -33366,11 +31660,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                    }
 	                }
 	                if (!isPhysics) {
-	                    // No physics movement
-	                    // Clear box mode flag
 	                    oilPtr.oilOCFlags2 &= ~CObjectCommon.OCFLAGS2_COLBOX;
 
-	                    // Clear box mode flag in sprites that are already created
 	                    var i = oilPtr.oilObject;
 	                    while ((i & 0x80000000) == 0) {
 	                        var pHo = this.rhPtr.rhObjectList[i];
@@ -33380,7 +31671,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	                        i = pHo.hoNumNext;
 	                    }
 
-	                    // Enumerate images and set their opaque_for_collisions flag
 	                    if (this.application.OIList.oiLoaded != null && this.application.OIList.oiLoaded[oi])
 	                        oiPtr.enumElements(this, null);
 	                }
@@ -33388,7 +31678,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        }
 	    },
 
-	    // Set opaque-for-collisions image flag
 	    enumerate: function (num) {
 	        var image = this.application.imageBank.getImageFromHandle(num);
 	        if (image != null) {
@@ -33576,8 +31865,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	}
 
 
-	// CEventGroup object
-	// ----------------------------------------------------------
 	CEventGroup.EVGFLAGS_ONCE = 0x0001;
 	CEventGroup.EVGFLAGS_NOTALWAYS = 0x0002;
 	CEventGroup.EVGFLAGS_REPEAT = 0x0004;
@@ -33616,7 +31903,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		evg.evgNAct = app.file.readAByte();
 		evg.evgFlags = app.file.readAShort();
 		evg.evgLine = app.file.readAShort();
-		//app.file.skipBytes(2);
 		evg.evgInhibit = app.file.readAInt();
 		evg.evgInhibitCpt = app.file.readAInt();
 
@@ -33635,8 +31921,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		return evg;
 	}
 
-	// CEvent
-	// ------------------------------------------------------------
 	CEvent.EVFLAGS_REPEAT = 0x01;
 	CEvent.EVFLAGS_DONE = 0x02;
 	CEvent.EVFLAGS_DEFAULT = 0x04;
@@ -33653,8 +31937,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	{
 	}
 
-	// Various objects
-	// ------------------------------------------------------------
 	function CGroupFind()
 	{
 		this.id = 0;
@@ -33686,8 +31968,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		this.qoiList = null;
 	}
 
-	// ForEach
-	// -------------------------------------------------------------------------
 	function ForEach()
 	{
 		this.next = null;
@@ -33699,8 +31979,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		this.objects = new Array();
 	}
 
-	// TimerEvents
-	// -------------------------------------------------------------------------
 	TimerEvents.TIMEREVENTTYPE_ONESHOT = 0;
 	TimerEvents.TIMEREVENTTYPE_REPEAT = 1;
 	function TimerEvents()
@@ -33714,26 +31992,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 		this.loops = 0;
 		this.index = 0;
 		this.bDelete = false;
-	}	// CLO Object
-	// -------------------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
+	}
 	CLO.PARENT_NONE = 0;
 	CLO.PARENT_FRAME = 1;
 	CLO.PARENT_FRAMEITEM = 2;
@@ -33774,8 +32033,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CLOList object
-	// --------------------------------------------------------------
 	function CLOList()
 	{
 		this.list = null;
@@ -33829,7 +32086,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				do
 				{
 					plo = this.list[this.loFranIndex++];
-					if (plo.loType >= 2)		// OBJ_SPR
+					if (plo.loType >= 2)
 					{
 						return plo;
 					}
@@ -33845,8 +32102,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CLayer object
-	// --------------------------------------------------------------------------
 	CLayer.FLOPT_XCOEF = 0x0001;
 	CLayer.FLOPT_YCOEF = 0x0002;
 	CLayer.FLOPT_NOSAVEBKD = 0x0004;
@@ -34084,7 +32339,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		fillBack: function (sx, sy, color)
 		{
-			// TODO!
 		},
 
 		showHide:               function ()
@@ -34353,8 +32607,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CBackInstance object
-	// ------------------------------------------------------------------
 	function CBackInstance(a, xx, yy, plo, sprImage, colType)
 	{
 		this.app = a;
@@ -34456,14 +32708,14 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 					switch (pCOCQB.ocFillType)
 					{
-						case 0: /* no fill */
+						case 0:
 							break;
 
-						case 1: /* solid */
+						case 1:
 
 							switch (pCOCQB.ocShape)
 							{
-								case 1: /* line */
+								case 1:
 
 									context.renderLine(xx + this.x, yy + this.y, this.width,
 										this.height, this.color1, this.effect,
@@ -34471,7 +32723,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 									break;
 
-								case 2: /* rectangle */
+								case 2:
 
 									context.renderSolidColor(xx + this.x, yy + this.y, this.width,
 										this.height, this.color1, this.effect,
@@ -34479,7 +32731,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 									break;
 
-								case 3: /* ellipse */
+								case 3:
 									context.renderSolidColorEllipse(xx + this.x, yy + this.y, this.width,
 										this.height, this.color1, this.effect,
 										this.effectParam);
@@ -34489,11 +32741,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 							break;
 
-						case 2: /* gradient */
+						case 2:
 
 							switch (pCOCQB.ocShape)
 							{
-								case 1: /* line */
+								case 1:
 
 									context.renderLine(xx + this.x, yy + this.y, this.width,
 										this.height, this.color1, this.effect,
@@ -34501,7 +32753,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 									break;
 
-								case 2: /* rectangle */
+								case 2:
 
 									context.renderGradient(xx + this.x, yy + this.y, this.width,
 										this.height, this.color1, this.color2, this.gradientFlags != 0,
@@ -34509,7 +32761,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 									break;
 
-								case 3: /* ellipse */
+								case 3:
 
 									context.renderGradientEllipse(xx + this.x, yy + this.y, this.width,
 										this.height, this.color1, this.color2, this.gradientFlags != 0,
@@ -34521,20 +32773,20 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 							break;
 
-						case 3: /* motif */
+						case 3:
 
 							switch (pCOCQB.ocShape)
 							{
-								case 1: /* line */
+								case 1:
 									break;
 
-								case 2: /* rectangle */
+								case 2:
 									image = this.app.imageBank.getImageFromHandle(pCOCQB.ocImage);
 									context.renderPattern(image, xx + this.x, yy + this.y, this.width,
 										this.height, this.effect, this.effectParam);
 									break;
 
-								case 3: /* ellipse */
+								case 3:
 									image = this.app.imageBank.getImageFromHandle(pCOCQB.ocImage);
 									context.renderPatternEllipse(image, xx + this.x, yy + this.y, this.width,
 										this.height, this.effect, this.effectParam);
@@ -34547,7 +32799,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 					{
 						switch (pCOCQB.ocShape)
 						{
-							case 1: /* line */
+							case 1:
 
 								var xLine = 0;
 								var yLine = 0;
@@ -34570,14 +32822,14 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 								break;
 
-							case 2: /* rectangle */
+							case 2:
 
 								context.renderRect(xx + this.x, yy + this.y, this.width, this.height,
 									this.borderColor, this.borderWidth);
 
 								break;
 
-							case 3: /* ellipse */
+							case 3:
 
 								context.renderEllipse(xx + this.x, yy + this.y, this.width,
 									this.height, 1, this.borderColor, this.borderWidth);
@@ -34779,27 +33031,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	}
 
 
-	// COI Object
-	// -------------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
-
 	COI.OILF_OCLOADED = 0x0001;
 	COI.OILF_ELTLOADED = 0x0002;
 	COI.OILF_TOLOAD = 0x0004;
@@ -34888,8 +33119,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// COIList object
-	// ----------------------------------------------------------------------
 	function COIList()
 	{
 		this.oiMaxIndex = 0;
@@ -34904,11 +33133,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 	{
 		preLoad:         function (file)
 		{
-			// Alloue la table de OI
 			this.oiMaxIndex = file.readAInt();
 			this.ois = new Array(this.oiMaxIndex);
 
-			// Explore les chunks
 			var index;
 			this.oiMaxHandle = 0;
 			for (index = 0; index < this.oiMaxIndex; index++)
@@ -35059,8 +33286,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// COC object
-	// -------------------------------------------------------------------
 	COC.OBSTACLE_NONE = 0;
 	COC.OBSTACLE_SOLID = 1;
 	COC.OBSTACLE_PLATFORM = 2;
@@ -35070,8 +33295,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	{
 	}
 
-	// COCBackground object
-	// -------------------------------------------------------------------
 	function COCBackground()
 	{
 		this.ocImage = 0;
@@ -35080,7 +33303,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 	{
 		load: function (file, type)
 		{
-			file.skipBytes(4);		// ocDWSize
+			file.skipBytes(4);
 			this.ocObstacleType = file.readAShort();
 			this.ocColMode = file.readAShort();
 			this.ocCx = file.readAInt();
@@ -35101,8 +33324,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// COCQBackdrop object
-	// ------------------------------------------------------------------
 	COCQBackdrop.LINEF_INVX = 0x0001;
 	COCQBackdrop.LINEF_INVY = 0x0002;
 	function COCQBackdrop()
@@ -35170,8 +33391,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CObjectCommon object
-	// -------------------------------------------------------------------
 	CObjectCommon.OEFLAG_DISPLAYINFRONT = 0x0001;
 	CObjectCommon.OEFLAG_BACKGROUND = 0x0002;
 	CObjectCommon.OEFLAG_BACKSAVE = 0x0004;
@@ -35240,29 +33459,27 @@ window['Runtime'] = (function Runtime(__can, __path){
 	{
 		load:         function (file, type)
 		{
-			// Position de debut
 			var debut = file.getFilePointer();
 			this.ocQualifiers = new Array(8);
 
-			// Lis le header
 			var n;
 			file.skipBytes(4);
-			file.skipBytes(2);      // var oMovements = file.readAShort();
-			var oData = file.readAShort();  // var oAnimations = file.readAShort();
+			file.skipBytes(2);
+			var oData = file.readAShort();
 			file.skipBytes(2);
 			var oCounter = file.readAShort();
-			var oAnimations = file.readAShort(); // var oData = file.readAShort();
-			var oMovements = file.readAShort();    // file.skipBytes(2);
+			var oAnimations = file.readAShort();
+			var oMovements = file.readAShort();
 			this.ocOEFlags = file.readAInt();
 			for (n = 0; n < 8; n++)
 			{
 				this.ocQualifiers[n] = file.readShort();
 			}
-			this.ocOEPrefs = file.readAShort(); // var oExtension = file.readAShort();
+			this.ocOEPrefs = file.readAShort();
 			var oValues = file.readAShort();
 			var oStrings = file.readAShort();
 			this.ocFlags2 = file.readAShort();
-			var oExtension = file.readAShort(); // this.ocOEPrefs = file.readAShort();
+			var oExtension = file.readAShort();
 			this.ocIdentifier = file.readAInt();
 			this.ocBackColor = file.readAColor();
 			var oFadeIn = file.readAInt();
@@ -35350,7 +33567,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 						this.ocObject.load(file);
 						this.ocOEFlags &= ~(CObjectCommon.OEFLAG_SPRITES | CObjectCommon.OEFLAG_QUICKDISPLAY | CObjectCommon.OEFLAG_BACKSAVE);
 						break;
-					case 9:         // OBJ_CCA
+					case 9:
 						this.ocObject = new CDefCCA();
 						this.ocObject.load(file);
 						break;
@@ -35374,8 +33591,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CDefCCA object
-	// ---------------------------------------------------------
 	function CDefCCA()
 	{
 		this.odCx = 0;
@@ -35395,7 +33610,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 			this.odVersion = file.readAShort();
 			this.odNStartFrame = file.readAShort();
 			this.odOptions = file.readAInt();
-			file.skipBytes(4 + 4);                  // odFree+pad bytes
+			file.skipBytes(4 + 4);
 			this.odName = file.readAString();
 		},
 		enumElements: function (enumImages, enumFonts)
@@ -35403,8 +33618,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CDefCounter object 
-	// ----------------------------------------------------------
 	function CDefCounter()
 	{
 		this.ctInit = 0;
@@ -35425,8 +33638,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CDefCounters object
-	// --------------------------------------------------------------
 	CDefCounters.CTA_HIDDEN = 0;
 	CDefCounters.CTA_DIGITS = 1;
 	CDefCounters.CTA_VBAR = 2;
@@ -35522,11 +33733,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						if (enumImages != null)
 						{
 							num = enumImages.enumerate(this.frames[n]);
-							/*						if (num!=-1)
-							 {
-							 this.frames[n]=num;
-							 }
-							 */
 						}
 					}
 					break;
@@ -35534,19 +33740,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 					if (enumFonts != null)
 					{
 						num = enumFonts.enumerate(this.odFont);
-						/*			    	if (num!=-1)
-						 {
-						 this.odFont=num;
-						 }
-						 */
 					}
 					break;
 			}
 		}
 	}
 
-	// CDefRtf object
-	// ----------------------------------------------------------
 	function CDefRtf()
 	{
 		this.odDWSize = 0;
@@ -35577,8 +33776,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CDefText object
-	// -------------------------------------------------------------------
 	CDefText.TSF_LEFT = 0x0000;
 	CDefText.TSF_HCENTER = 0x0001;
 	CDefText.TSF_RIGHT = 0x0002;
@@ -35607,17 +33804,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 			if (enumFonts != null)
 			{
 				var num = enumFonts.enumerate(this.tsFont);
-				/*		    if (num!=-1)
-				 {
-				 this.tsFont=num;
-				 }
-				 */
 			}
 		}
 	}
 
-	// CDefTexts object
-	// -------------------------------------------------------------------
 	function CDefTexts()
 	{
 		this.otCx = 0;
@@ -35630,7 +33820,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 		load:         function (file)
 		{
 			var debut = file.getFilePointer();
-			file.skipBytes(4);          // Size
+			file.skipBytes(4);
 			this.otCx = file.readAInt();
 			this.otCy = file.readAInt();
 			this.otNumberOfText = file.readAInt();
@@ -35658,27 +33848,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		}
 	}
-
-	// CObject
-	// ----------------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 
 	CObject.HOF_DESTROYED = 0x0001;
 	CObject.HOF_TRUEEVENT = 0x0002;
@@ -35786,12 +33955,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 						}
 					}
 
-					// Met l'objet dans la liste des objets selectionnes
-					// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 					this.hoAdRunHeader.rhEvtProg.evt_AddCurrentObject(pHo);
 
-					// Force l'animation SHOOT si definie
-					// ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 					if ((this.hoOEFlags & CObjectCommon.OEFLAG_ANIMATIONS) != 0)
 					{
 						if (this.roa.anim_Exist(CAnim.ANIMID_SHOOT))
@@ -35901,8 +34066,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CActive class
-	// ----------------------------------------------------------------
 	function CActive()
 	{
 		this.smoothing = false;
@@ -36014,8 +34177,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		});
 
-	// Sub application object
-	// ----------------------------------------------------------------
 	CCCA.CCAF_SHARE_GLOBALVALUES = 0x00000001;
 	CCCA.CCAF_SHARE_LIVES = 0x00000002;
 	CCCA.CCAF_SHARE_SCORES = 0x00000004;
@@ -36060,7 +34221,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	}
 	CCCA.prototype = CServices.extend(new CObject(),
 		{
-			//    init:function(ocPtr, cob)
 			startCCA: function (ocPtr, bInit, nStartFrame)
 			{
 				var defCCA = ocPtr.ocObject;
@@ -36083,7 +34243,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					}
 				}
 
-				// Change l'extension
 				if (defCCA.odName == null || defCCA.odName.length != 0)
 					return;
 				if ((this.odOptions & CCCA.CCAF_INTERNAL) == 0)
@@ -36109,7 +34268,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				this.subApp.digest();
 
-			    //Register itself as the modal subapp
 				if ((this.odOptions & CCCA.CCAF_MODAL) != 0) {
 				    if (this.hoAdRunHeader.rhApp.modalSubappObject == null) {
 				        this.hoAdRunHeader.rhApp.modalSubappObject = this;
@@ -36175,7 +34333,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				{
 					switch (this.subApp.appRunningState)
 					{
-						case 3:	    // SL_FRAMELOOP:
+						case 3:
 							this.subApp.endFrame();
 							break;
 					}
@@ -36427,8 +34585,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		});
 
-	// CRCom object
-	// --------------------------------------------------------------------
 	function CRCom()
 	{
 		this.rcPlayer = 0;
@@ -36469,8 +34625,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CCounter object
-	// ---------------------------------------------------------------
 	CCounter.CPTDISPFLAG_INTNDIGITS = 0x000F;
 	CCounter.CPTDISPFLAG_FLOATNDIGITS = 0x00F0;
 	CCounter.CPTDISPFLAG_FLOATNDIGITS_SHIFT = 4
@@ -36883,10 +35037,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 									dx += ifo.width;
 									dy = Math.max(dy, ifo.height);
 								}
-								//else
-								//{
-									//toto = 2;
-								//}
 							}
 						}
 						this.hoImgXSpot = dx;
@@ -37006,8 +35156,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CScore object
-	// ------------------------------------------------------------
 	function CScore()
 	{
 		this.rsPlayer = 0;
@@ -37336,8 +35484,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CLives object
-	// ------------------------------------------------------------
 	function CLives()
 	{
 		this.rsPlayer = 0;
@@ -37702,8 +35848,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CText object
-	// ------------------------------------------------------------
 	function CText()
 	{
 		this.rsTextBuffer = null;
@@ -37943,7 +36087,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				var dtflags = (flags & (CServices.DT_LEFT | CServices.DT_CENTER | CServices.DT_RIGHT |
 					CServices.DT_TOP | CServices.DT_BOTTOM | CServices.DT_VCENTER |
 	                CServices.DT_SINGLELINE));
-	            this.textSurface.lastFont = null;   // force redisplay
+	            this.textSurface.lastFont = null;
 				var ht = this.textSurface.setText(s, dtflags, this.rect, this.font, this.rsTextColor);
 				if ((dtflags & (CServices.DT_BOTTOM | CServices.DT_VCENTER)) == 0)
 				    this.hoImgHeight = ht;
@@ -37962,8 +36106,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CQuestion object
-	// -------------------------------------------------------------
 	function CQuestion()
 	{
 		this.rsBoxCx = 0;
@@ -38261,8 +36403,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CExtension object
-	// -------------------------------------------------------------
 	function CExtension(type, rhPtr)
 	{
 		this.ext = rhPtr.rhApp.extLoader.loadRunObject(type);
@@ -38319,7 +36459,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 			delSprite: function ()
 			{
-			    //return this.plane.removeChild(this);
 
 				if (this.bAddedToPlane == false)
 				    return -1;
@@ -38415,11 +36554,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			{
 				this.bShown = false;
 			},
-
-			//setChildIndex: function (index)
-			//{
-			//	this.ext.setChildIndex(index);
-			//},
 
 			getChildIndex: function ()
 			{
@@ -38715,26 +36849,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.hoAdRunHeader.rhApp.closeHFile(path);
 			}
 		});
-	// CParam object
-	// ------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 
 	CParam.PARAM_EXPRESSIONNUM = 22;
 	CParam.create = function (app)
@@ -38766,7 +36880,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				param = new PARAM_SAMPLE(app);
 				break;
 	        case 7:
-	            param = new PARAM_INT(app);     // PARAM_MUSIC
+	            param = new PARAM_INT(app);
 	            break;
 			case 9:
 				param = new PARAM_CREATE(app);
@@ -38948,8 +37062,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	{
 	}
 
-	// CPositionInfo object
-	// ------------------------------------------------------------------------
 	function CPositionInfo()
 	{
 		this.x = 0;
@@ -38958,8 +37070,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		this.layer = 0;
 		this.bRepeat = false;
 	}
-	// Parameter objects
-	// ------------------------------------------------------------------------
 	function PARAM_2SHORTS(app)
 	{
 		this.value1 = app.file.readAShort();
@@ -39207,7 +37317,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 		this.posLayer = app.file.readShort();
 		this.cdpHFII = app.file.readShort();
 		this.cdpOi = app.file.readShort();
-		app.file.skipBytes(4);		//cdpFree
+		app.file.skipBytes(4);
 		this.shtSpeed = app.file.readAShort();
 	}
 	PARAM_SHOOT.prototype = CServices.extend(new CPosition(),
@@ -39276,14 +37386,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        if ( pHo.rov == null )
 	            return false;
 
-	        // Test multiple flags
 	        if ( this.flagMasks != 0 )
 	        {
 	            if ( (pHo.rov.rvValueFlags & this.flagMasks) != this.flagValues )
 	                return false;
 	        }
 
-	        // Test values
 	        for (var i = 0; i < this.values.length; i++) {
 	            var value = this.values[i];
 	            var v;
@@ -39304,14 +37412,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        if ( pHo.rov == null )
 	            return false;
 
-	        // Test multiple flags
 	        if ( this.flagMasks != 0 )
 	        {
 	            if ( (pHo.rov.rvValueFlags & this.flagMasks) != this.flagValues )
 	                return false;
 	        }
 
-	        // Test values
 	        for (var i = 0; i < this.values.length; i++) {
 	            var value = this.values[i];
 	            var v = pHo.rov.getValue(value.index);
@@ -39321,24 +37427,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        return true;
 	    }
 	}
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 	function Renderer()
 	{
 		this.clips = [];
@@ -39427,26 +37515,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	};
 
-	/* Renderer implementation using 2D canvas context
-	 */
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 	function StandardRenderer(element)
 	{
 	    this.xScale = 1.0;
@@ -39454,8 +37522,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    this.oldEffect = -1;
 		this.smoothing = false;
 		this.oldSmoothing = false;
-		this.dxw = 0.0;               // sub-pixel margin size for destination rectangle
-		this.dyw = 0.0;               // sub-pixel margin size for destination rectangle
+		this.dxw = 0.0;
+		this.dyw = 0.0;
 
 		if (!(this._context = element.getContext('2d')))
 			throw new Error("Failed to init standard renderer");
@@ -39480,17 +37548,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 			{
 				this._context.scale(sx, sy);
 
-			    // Adjust subpixel correction according to scale, to avoid seams between backdrop objects
-	            // todo: should it depend on the browser?
 				this.xScale = sx;
 				this.yScale = sy;
-				this.dxw = 0.0;             // no sub-pixel correction if no scaling
+				this.dxw = 0.0;
 				this.dyw = 0.0;
 
 				if (this.xScale > 1.0)
-				    this.dxw = 1.0;         // 1 pixel correction if zoom > 1.0
+				    this.dxw = 1.0;
 			    else if (this.xScale > 0.0 && this.xScale < 1.0)
-			        this.dxw = 1.0 / this.xScale;   // 1/scale pixel correction if zoom < 1.0
+			        this.dxw = 1.0 / this.xScale;
 				if (this.yScale > 1.0)
 				    this.dyw = 1.0;
 				if (this.yScale > 0.0 && this.yScale < 1.0)
@@ -39572,13 +37638,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 			renderImage: function (image, x, y, angle, scaleX, scaleY, inkEffect, inkEffectParam)
 			{
-				//        if(! (image instanceof CImage))
-				//            throw new Error("renderImage: bad image type: " + (typeof image));
 				var context = this._context;
 				var xi = x - image.xSpot;
 				var yi = y - image.ySpot;
-				//        if (xi+image.width<0 || xi>context.width || yi+image.height<0 || yi>context.height)
-				//        	return;
 
 				this.setInkEffect(inkEffect, inkEffectParam);
 
@@ -39786,7 +37848,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				var context = this._context;
 				var l_color = CServices.getColorString(color);
 				
-				if(orientation == 1)	//Vertical
+				if(orientation == 1)
 				{
 					context.beginPath();			
 					context.moveTo(x,y);
@@ -39923,27 +37985,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 
 
-	// CTRANSITIONDATA : données transitions
-	//----------------------------------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
-
 	CTransitionData.TRFLAG_COLOR = 0x0001;
 	function CTransitionData()
 	{
@@ -39975,8 +38016,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CTRANSITIONS : interface avec la dll
-	//----------------------------------------------------------------------------------
 	function CTransition()
 	{
 	}
@@ -39988,8 +38027,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CTRANS : interface avec un effet de transition
-	//----------------------------------------------------------------------------------
 	CTrans.LEFT_RIGHT = 0;
 	CTrans.RIGHT_LEFT = 1;
 	CTrans.TOP_BOTTOM = 2;
@@ -40109,8 +38146,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 	}
 
-	// CTRANSITIONMANAGER
-	//----------------------------------------------------------------------------------
 	function CTransitionManager(a)
 	{
 		this.app = a;
@@ -40160,12 +38195,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var width = img.width;
 			var height = img.height;
 
-			// L'image de fond
 			var display = document.createElement("canvas");
 			display.width = width;
 			display.height = height;
 
-			// Les images de debut et de fin
 			var surface1 = document.createElement("canvas");
 			surface1.width = width;
 			surface1.height = height;
@@ -40175,7 +38208,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var context;
 			if (bFadeOut)
 			{
-				// Source = image
 				context = surface1.getContext("2d");
 				context.drawImage(img, 0, 0);
 				context = display.getContext("2d");
@@ -40185,10 +38217,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 					this.copyColorMask(surface2, img, pData.transColor);
 				}
 			}
-			// Fade in
 			else
 			{
-				// Destination = image
 				context = surface2.getContext("2d");
 				context.drawImage(img, 0, 0);
 				if ((pData.transFlags & CTransitionData.TRFLAG_COLOR) != 0)
@@ -40197,7 +38227,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 			}
 
-			// Charge la transition
 			var pTrans = this.createTransition(pData, display, surface1, surface2);
 			if (pTrans != null)
 			{
@@ -40249,10 +38278,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 			var dll = null;
 
-			// STARTCUT
 			if (dllName.toLowerCase() == "cctrans")
 				dll = new CTransitionCCTrans();
-			// ENDCUT
 
 			if (dll != null)
 			{
@@ -40265,27 +38292,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return null;
 		}
 	}
-
-	// CTransitioncctrans : point d'entree des transitions standard
-	//----------------------------------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 * 
-	 * Permission is hereby granted to any person obtaining a legal copy 
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for 
-	 * debugging, optimizing, or customizing applications created with 
-	 * Clickteam Multimedia Fusion 2. 
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 
 	CTransitionCCTrans.identifiers =
 		[
@@ -40318,7 +38324,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			getTrans: function (data)
 			{
-				// Extrait l'identifier
 				var id = data.transID;
 				var idChars = "";
 				idChars += String.fromCharCode(id & 0xFF);
@@ -40329,7 +38334,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				id >>= 8;
 				idChars += String.fromCharCode(id & 0xFF);
 
-				// Recherche dans la liste
 				var n;
 				for (n = 0; n < CTransitionCCTrans.identifiers.length; n++)
 				{
@@ -40339,7 +38343,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					}
 				}
 
-				// Cree la transition
 				var trans = null;
 				switch (n)
 				{
@@ -40411,8 +38414,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CTransAdvancedScrolling
-	//----------------------------------------------------------------------------------
 	function CTransAdvancedScrolling()
 	{
 		this.dwStyle = 0;
@@ -40429,7 +38430,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time?
 				if (this.m_starting)
 				{
 					this.m_starting = false;
@@ -40446,7 +38446,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				if ((elapsedTime / this.m_duration) > 1.0)
 				{
-					this.blit(this.source2);													// completed
+					this.blit(this.source2);
 				}
 				else
 				{
@@ -40455,110 +38455,94 @@ window['Runtime'] = (function Runtime(__can, __path){
 					switch (this.m_style)
 					{
 						case 0:
-							// Scrolling (To right, to left and to down)
-							/////////////////////////////////////////////
 
 							w = this.m_source2Width / 3 * elapsedTime / this.m_duration;
 							h = this.m_source2Height;
-							this.blit(this.source2, 0, 0, this.m_source2Width / 3 - w, 0, w, h);					// Left Side
-							this.blit(this.source2, this.m_source2Width - w, 0, 2 * this.m_source2Width / 3, 0, w, h);	// Right Side
+							this.blit(this.source2, 0, 0, this.m_source2Width / 3 - w, 0, w, h);
+							this.blit(this.source2, this.m_source2Width - w, 0, 2 * this.m_source2Width / 3, 0, w, h);
 
 							w = this.m_source2Width / 3;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
-							this.blit(this.source2, w, 0, w, this.m_source2Height - h, w, h);					// Top side
+							this.blit(this.source2, w, 0, w, this.m_source2Height - h, w, h);
 							break;
 						case 1:
-							// Scrolling (To right, to left and to up)
-							/////////////////////////////////////////////
 
 							w = this.m_source2Width / 3 * elapsedTime / this.m_duration;
 							h = this.m_source2Height;
-							this.blit(this.source2, 0, 0, this.m_source2Width / 3 - w, 0, w, h);					// Left Side
-							this.blit(this.source2, this.m_source2Width - w, 0, 2 * this.m_source2Width / 3, 0, w, h);	// Right Side
+							this.blit(this.source2, 0, 0, this.m_source2Width / 3 - w, 0, w, h);
+							this.blit(this.source2, this.m_source2Width - w, 0, 2 * this.m_source2Width / 3, 0, w, h);
 
 							w = this.m_source2Width / 3;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
-							this.blit(this.source2, w, this.m_source2Height - h, w, 0, w, h);					// Bottom side
+							this.blit(this.source2, w, this.m_source2Height - h, w, 0, w, h);
 							break;
 						case 2:
-							// To right, to left and to up
-							////////////////////////////////
 
 							w = this.m_source2Width / 3 * elapsedTime / this.m_duration;
 							h = this.m_source2Height;
-							this.blit(this.source2, 0, 0, this.m_source2Width / 3 - w, 0, w, h);					// Left Side
-							this.blit(this.source2, this.m_source2Width - w, 0, 2 * this.m_source2Width / 3, 0, w, h);	// Right Side
+							this.blit(this.source2, 0, 0, this.m_source2Width / 3 - w, 0, w, h);
+							this.blit(this.source2, this.m_source2Width - w, 0, 2 * this.m_source2Width / 3, 0, w, h);
 
 							w = this.m_source2Width / 3;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
-							this.blit(this.source2, w, 0, w, 0, w, h);									// Top side
+							this.blit(this.source2, w, 0, w, 0, w, h);
 							break;
 						case 3:
-							// To right, to left and to down
-							/////////////////////////////////
 
 							w = this.m_source2Width / 3 * elapsedTime / this.m_duration;
 							h = this.m_source2Height;
-							this.blit(this.source2, 0, 0, this.m_source2Width / 3 - w, 0, w, h);					// Left Side
-							this.blit(this.source2, this.m_source2Width - w, 0, 2 * this.m_source2Width / 3, 0, w, h);	// Right Side
+							this.blit(this.source2, 0, 0, this.m_source2Width / 3 - w, 0, w, h);
+							this.blit(this.source2, this.m_source2Width - w, 0, 2 * this.m_source2Width / 3, 0, w, h);
 
 							w = this.m_source2Width / 3;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
-							this.blit(this.source2, w, this.m_source2Height - h, w, this.m_source2Height - h, w, h);	// Bottom side
+							this.blit(this.source2, w, this.m_source2Height - h, w, this.m_source2Height - h, w, h);
 							break;
 						case 4:
-							// To right, to left, to down and to up
-							////////////////////////////////////////
 
 							w = this.m_source2Width / 3 * elapsedTime / this.m_duration;
 							h = this.m_source2Height;
-							this.blit(this.source2, 0, 0, this.m_source2Width / 3 - w, 0, w, h);					// Left Side
-							this.blit(this.source2, this.m_source2Width - w, 0, 2 * this.m_source2Width / 3, 0, w, h);	// Right Side
+							this.blit(this.source2, 0, 0, this.m_source2Width / 3 - w, 0, w, h);
+							this.blit(this.source2, this.m_source2Width - w, 0, 2 * this.m_source2Width / 3, 0, w, h);
 
 							w = this.m_source2Width / 3;
 							h = this.m_source2Height / 2 * elapsedTime / this.m_duration;
-							this.blit(this.source2, w, 0, w, this.m_source2Height / 2 - h, w, h);					// Top side
-							this.blit(this.source2, w, this.m_source2Height - h, w, this.m_source2Height / 2, w, h);	// Bottom side
+							this.blit(this.source2, w, 0, w, this.m_source2Height / 2 - h, w, h);
+							this.blit(this.source2, w, this.m_source2Height - h, w, this.m_source2Height / 2, w, h);
 							break;
 						case 5:
-							// To right, to left, to down and to up
-							////////////////////////////////////////
 
 							w = this.m_source2Width / 3 * elapsedTime / this.m_duration;
 							h = this.m_source2Height;
-							this.blit(this.source2, 0, 0, this.m_source2Width / 3 - w, 0, w, h);					// Left Side
-							this.blit(this.source2, this.m_source2Width - w, 0, 2 * this.m_source2Width / 3, 0, w, h);	// Right Side
+							this.blit(this.source2, 0, 0, this.m_source2Width / 3 - w, 0, w, h);
+							this.blit(this.source2, this.m_source2Width - w, 0, 2 * this.m_source2Width / 3, 0, w, h);
 
 							w = this.m_source2Width / 3;
 							h = this.m_source2Height / 2 * elapsedTime / this.m_duration;
-							this.blit(this.source2, w, 0, w, 0, w, h);									// Top side
-							this.blit(this.source2, w, this.m_source2Height - h, w, this.m_source2Height - h, w, h);	// Bottom side
+							this.blit(this.source2, w, 0, w, 0, w, h);
+							this.blit(this.source2, w, this.m_source2Height - h, w, this.m_source2Height - h, w, h);
 							break;
 						case 6:
-							// Scrolling (3 bands)
-							///////////////////////
 
 							w = this.m_source2Width / 3;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
 
-							this.blit(this.source2, 0, this.m_source2Height - h, 0, 0, w, h);					// Band 1
-							this.blit(this.source2, w, 0, w, this.m_source2Height - h, w, h);					// Band 2
-							this.blit(this.source2, w * 2, this.m_source2Height - h, w * 2, 0, w, h);				// Band 3
+							this.blit(this.source2, 0, this.m_source2Height - h, 0, 0, w, h);
+							this.blit(this.source2, w, 0, w, this.m_source2Height - h, w, h);
+							this.blit(this.source2, w * 2, this.m_source2Height - h, w * 2, 0, w, h);
 							break;
 						case 7:
-							// Scrolling (7 bands)
-							///////////////////////
 
 							w = this.m_source2Width / 7;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
 
-							this.blit(this.source2, 0, this.m_source2Height - h, 0, 0, w, h);					// Band 1
-							this.blit(this.source2, w, 0, w, this.m_source2Height - h, w, h);					// Band 2
-							this.blit(this.source2, w * 2, this.m_source2Height - h, w * 2, 0, w, h);				// Band 3
-							this.blit(this.source2, w * 3, 0, w * 3, this.m_source2Height - h, w, h);				// Band 4
-							this.blit(this.source2, w * 4, this.m_source2Height - h, w * 4, 0, w, h);				// Band 5
-							this.blit(this.source2, w * 5, 0, w * 5, this.m_source2Height - h, w, h);				// Band 6
-							this.blit(this.source2, w * 6, this.m_source2Height - h, w * 6, 0, w * 2, h);				// Band 7
+							this.blit(this.source2, 0, this.m_source2Height - h, 0, 0, w, h);
+							this.blit(this.source2, w, 0, w, this.m_source2Height - h, w, h);
+							this.blit(this.source2, w * 2, this.m_source2Height - h, w * 2, 0, w, h);
+							this.blit(this.source2, w * 3, 0, w * 3, this.m_source2Height - h, w, h);
+							this.blit(this.source2, w * 4, this.m_source2Height - h, w * 4, 0, w, h);
+							this.blit(this.source2, w * 5, 0, w * 5, this.m_source2Height - h, w, h);
+							this.blit(this.source2, w * 6, this.m_source2Height - h, w * 6, 0, w * 2, h);
 							break;
 						default:
 							this.blit(this.source2);
@@ -40589,7 +38573,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time?
 				if (this.m_starting)
 				{
 					this.m_starting = false;
@@ -40601,7 +38584,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				if ((elapsedTime / this.m_duration) > 1.0)
 				{
-					this.blit(this.source2);												// completed
+					this.blit(this.source2);
 				}
 				else
 				{
@@ -40610,7 +38593,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 					switch (this.dwStyle)
 					{
-						// OPEN
 						case 0:
 							w = this.m_source2Width / 2 * elapsedTime / this.m_duration;
 							w = this.m_source2Width / 2 - w;
@@ -40632,7 +38614,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 							h = this.m_source2Height / 2 * elapsedTime / this.m_duration;
 							this.stretch(this.source1, this.m_source2Width / 2 + w, this.m_source2Height / 2 + h, this.m_source2Width / 2 - w, this.m_source2Height / 2 - h, this.m_source2Width / 2, this.m_source2Height / 2, this.m_source2Width / 2, this.m_source2Height / 2);
 							break;
-						// SLIDE
 						case 1:
 							w = this.m_source2Width * elapsedTime / this.m_duration;
 							w = this.m_source2Width - w;
@@ -40640,27 +38621,23 @@ window['Runtime'] = (function Runtime(__can, __path){
 							h = this.m_source2Height - h;
 							this.blit(this.source1, 0, 0, this.m_source2Width - w, this.m_source2Height - h, w, h);
 							break;
-						// SLIDE
 						case 2:
 							w = this.m_source2Width * elapsedTime / this.m_duration;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
 							h = this.m_source2Height - h;
 							this.blit(this.source1, w, 0, 0, this.m_source2Height - h, this.m_source2Width - w, h);
 							break;
-						// SLIDE
 						case 3:
 							w = this.m_source2Width * elapsedTime / this.m_duration;
 							w = this.m_source2Width - w;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
 							this.blit(this.source1, 0, h, this.m_source2Width - w, 0, w, this.m_source2Height - h);
 							break;
-						// SLIDE
 						case 4:
 							w = this.m_source2Width * elapsedTime / this.m_duration;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
 							this.blit(this.source1, w, h, 0, 0, this.m_source2Width - w, this.m_source2Height - h);
 							break;
-						// OPEN (SCROLLING)
 						case 5:
 							w = this.m_source2Width / 2 * elapsedTime / this.m_duration;
 							w = this.m_source2Width / 2 - w;
@@ -40682,7 +38659,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 							h = this.m_source2Height / 2 * elapsedTime / this.m_duration;
 							this.blit(this.source1, this.m_source2Width / 2 + w, this.m_source2Height / 2 + h, this.m_source2Width / 2, this.m_source2Height / 2, this.m_source2Width / 2, this.m_source2Height / 2);
 							break;
-						// SLIDE
 						case 6:
 							w = this.m_source2Width;
 							h = this.m_source2Height / 2 * elapsedTime / this.m_duration;
@@ -40690,7 +38666,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 							this.blit(this.source1, 0, h - this.m_source2Height / 2, 0, 0, this.m_source2Width, this.m_source2Height / 2);
 							this.blit(this.source1, 0, this.m_source2Height - h, 0, this.m_source2Height / 2, this.m_source2Width, this.m_source2Height / 2);
 							break;
-						// SLIDE
 						case 7:
 							w = this.m_source2Width / 2 * elapsedTime / this.m_duration;
 							w = this.m_source2Width / 2 - w;
@@ -40730,10 +38705,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 				var sh = this.source1.height;
 				var n;
 
-				// 1st time? create surface
 				if (this.m_starting)
 				{
-					// Security...
 					if (this.bpNbBands == 0)
 						this.bpNbBands = 1;
 
@@ -40761,9 +38734,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 					this.m_starting = false;
 				}
 
-				// Attention, passer la transparence en parametre...
 				if (this.bpNbBands <= 0 || this.m_wbande <= 0 || this.m_duration == 0)
-					this.blit(this.source2);	// termine
+					this.blit(this.source2);
 				else
 				{
 					var rw = this.m_wbande * this.getDeltaTime() / this.m_duration;
@@ -40841,7 +38813,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				if ((elapsedTime / this.m_duration) > 1.0)
 				{
-					this.blit(this.source2);					// completed
+					this.blit(this.source2);
 				}
 				else
 				{
@@ -40889,7 +38861,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time? create surface
 				if (this.m_starting)
 				{
 					switch (this.m_direction)
@@ -40906,16 +38877,14 @@ window['Runtime'] = (function Runtime(__can, __path){
 					this.m_starting = false;
 				}
 
-				// Attention, passer la transparence en parametre...
 				if (this.m_wbande == 0)
-					this.blit(this.source2);	// termine
+					this.blit(this.source2);
 				else
 				{
 					var x = 0, y = 0, w = 0, h = 0;
 					var rw = this.m_wbande * this.getDeltaTime() / this.m_duration;
 					if (rw > this.m_rw)
 					{
-						// 1st band
 						switch (this.m_direction)
 						{
 							case CTrans.CENTER_LEFTRIGHT:
@@ -40945,7 +38914,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						}
 						this.blit(this.source2, x, y, x, y, w, h);
 
-						// 2nd band
 						switch (this.m_direction)
 						{
 							case CTrans.CENTER_LEFTRIGHT:
@@ -40984,7 +38952,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time? create surface
 				if (this.m_starting)
 				{
 					this.m_starting = false;
@@ -40992,7 +38959,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				var fadeCoef;
 
-				// Fade in
 				if ((flag & CTrans.TRFLAG_FADEIN) != 0)
 				{
 					this.destContext.globalAlpha = 1.0;
@@ -41001,7 +38967,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					this.destContext.globalAlpha = fadeCoef;
 					this.blit(this.source2);
 				}
-				// Fade out
 				else
 				{
 					this.destContext.globalAlpha = 1.0;
@@ -41039,7 +39004,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time?
 				if (this.m_starting)
 				{
 					this.m_starting = false;
@@ -41051,16 +39015,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				if ((elapsedTime / this.m_duration) > 1.0)
 				{
-					this.blit(this.source2);      // completed
+					this.blit(this.source2);
 				}
 				else
 				{
 					var x, y, w, h;
-					var i = 0;		// Loop
-					var j = 0;		// Loop
+					var i = 0;
+					var j = 0;
 					var linesize = 0;
 
-					// Horizontal
 					if (this.dwStyle == 0)
 					{
 						linesize = this.m_source2Height / this.dwPos;
@@ -41072,13 +39035,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 								y = (i * linesize);
 								w = this.m_source2Width * elapsedTime / this.m_duration;
 
-								// Last
 								if (i == this.dwPos - 1)
 									h = this.m_source2Height;
 								else
 									h = (linesize + 1.0);
 
-								// Without scrolling or with scrolling
 								if (this.dwScrolling == 0)
 									this.blit(this.source2, x, y, x, y, w, h);
 								else
@@ -41088,17 +39049,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 							}
 							else
 							{
-								y = (i * linesize);//h;
+								y = (i * linesize);
 								w = this.m_source2Width * elapsedTime / this.m_duration;
 								x = this.m_source2Width - w;
 
-								// Last
 								if (i == this.dwPos - 1)
 									h = this.m_source2Height;
 								else
 									h = (linesize + 1.0);
 
-								// Without scrolling or with scrolling
 								if (this.dwScrolling == 0)
 									this.blit(this.source2, x, y, x, y, w, h);
 								else
@@ -41108,7 +39067,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 							}
 						}
 					}
-					// Vertical
 					else
 					{
 						linesize = this.m_source2Width / this.dwPos;
@@ -41120,13 +39078,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 								y = 0;
 								h = this.m_source2Height * elapsedTime / this.m_duration;
 
-								// Last
 								if (i == this.dwPos - 1)
 									w = this.m_source2Width;
 								else
 									w = (linesize + 1);
 
-								// Without scrolling or with scrolling
 								if (this.dwScrolling == 0)
 									this.blit(this.source2, x, y, x, y, w, h);
 								else
@@ -41140,13 +39096,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 								h = this.m_source2Height * elapsedTime / this.m_duration;
 								y = this.m_source2Height - h;
 
-								// Last
 								if (i == this.dwPos - 1)
 									w = this.m_source2Width;
 								else
 									w = (linesize + 1);
 
-								// Without scrolling or with scrolling
 								if (this.dwScrolling == 0)
 									this.blit(this.source2, x, y, x, y, w, h);
 								else
@@ -41167,10 +39121,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 	function CTransMosaic()
 	{
-		// Parameters
 		this.m_spotPercent;
 
-		// Runtime
 		this.m_spotSize = 0;
 		this.m_nbBlockPerLine = 0;
 		this.m_nbBlockPerCol = 0;
@@ -41187,23 +39139,20 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time? create surface
 				if (this.m_starting)
 				{
 					var sw = this.source1.width;
 					var sh = this.source1.height;
 
-					// Spot size: voir si ca rend bien
 					this.m_spotSize = Math.floor(((sw * this.m_spotPercent / 100) + (sh * this.m_spotPercent / 100)) / 2);
 					if (this.m_spotSize == 0)
 						this.m_spotSize = 1;
 
-					// Calcul buffer bits
 					var bufSize;
 					this.m_nbBlockPerLine = ((sw + this.m_spotSize - 1) / this.m_spotSize);
 					this.m_nbBlockPerCol = ((sh + this.m_spotSize - 1) / this.m_spotSize);
 					this.m_nbBlocks = this.m_nbBlockPerLine * this.m_nbBlockPerCol;
-					bufSize = Math.floor((this.m_nbBlocks + 7) / 8 + 2);	// 2 = security
+					bufSize = Math.floor((this.m_nbBlocks + 7) / 8 + 2);
 					this.m_lastNbBlocks = 0;
 					this.m_bitbuf = new Array(bufSize);
 					var n;
@@ -41213,7 +39162,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 
 				if (this.m_bitbuf == null || this.m_nbBlockPerLine < 2 || this.m_nbBlockPerCol < 2 || this.m_duration == 0)
-					this.blit(this.source2);	// termine
+					this.blit(this.source2);
 				else
 				{
 					var NB_TRIES = 1;
@@ -41226,7 +39175,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						this.m_lastNbBlocks = nbBlocks;
 						for (l = 0; l < nbCurrentBlocks; l++)
 						{
-							// Get random block coordinates
 							for (i = 0; i < NB_TRIES; i++)
 							{
 								xb = Math.floor(this.m_nbBlockPerLine * Math.random());
@@ -41338,7 +39286,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time?
 				if (this.m_starting)
 				{
 					this.m_starting = false;
@@ -41352,7 +39299,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				if (pourcentage > 1.0)
 				{
-					this.blit(this.source2);					// completed
+					this.blit(this.source2);
 				}
 				else
 				{
@@ -41425,7 +39372,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time?
 				if (this.m_starting)
 				{
 					this.m_starting = false;
@@ -41445,7 +39391,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				{
 					var x, y, w, h;
 
-					// First Scrolling
 					if (pourcentage <= 0.5)
 					{
 						switch (this.dwStyle)
@@ -41481,7 +39426,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						}
 					}
 
-					// Second Scrolling
 					if (pourcentage > 0.5)
 					{
 						if (this.m_refresh == false)
@@ -41496,7 +39440,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 						pourcentage = elapsedTime - this.m_duration / 2.0;
 						pourcentage /= this.m_duration / 2.0;
 						pourcentage *= 1000;
-						h = this.m_source2Height / 2 * pourcentage / 1000; // Math.floor()?
+						h = this.m_source2Height / 2 * pourcentage / 1000;
 
 						switch (this.dwStyle)
 						{
@@ -41540,7 +39484,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				var sw = this.source1.width;
 				var sh = this.source1.height;
 
-				// 1st time? create surface
 				if (this.m_starting)
 				{
 					switch (this.m_direction)
@@ -41558,7 +39501,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 
 				if (this.m_duration == 0)
-					this.blit(this.source2);  // termine
+					this.blit(this.source2);
 				else
 				{
 					var rw = this.m_wbande * this.getDeltaTime() / this.m_duration;
@@ -41617,7 +39560,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time?
 				if (this.m_starting)
 				{
 					this.m_starting = false;
@@ -41629,15 +39571,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				if (elapsedTime / this.m_duration > 1.0)
 				{
-					this.blit(this.source2);													// completed
+					this.blit(this.source2);
 				}
 				else
 				{
 					var x, y, w, h;
 					var width, height;
-
-					// Inside Square
-					/////////////////
 
 					width = this.m_source2Width * this.dwPos / 100;
 					height = this.m_source2Height * this.dwPos / 100;
@@ -41647,14 +39586,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 					x = this.m_source2Width / 2 - w / 2;
 					y = this.m_source2Height / 2 - h / 2;
 
-					// No Stretch
 					if (this.dwStretch == 0)
 						this.blit(this.source2, x, y, x, y, w, h);
 					else
 						this.stretch(this.source2, x, y, w, h, this.m_source2Width / 2 - width / 2, this.m_source2Height / 2 - height / 2, width, height);
-
-					// Outside Square
-					//////////////////
 
 					var pos = 100 - this.dwPos;
 					width = this.m_source2Width * pos / 100;
@@ -41662,10 +39597,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 					w = width / 2 * elapsedTime / this.m_duration;
 					h = height / 2 * elapsedTime / this.m_duration;
-					this.blit(this.source2, 0, 0, 0, 0, this.m_source2Width, h);									// Up To Down
-					this.blit(this.source2, 0, 0, 0, 0, w, this.m_source2Height);									// Left to Right
-					this.blit(this.source2, 0, this.m_source2Height - h, 0, this.m_source2Height - h, this.m_source2Width, h);	// Down To Up
-					this.blit(this.source2, this.m_source2Width - w, 0, this.m_source2Width - w, 0, w, this.m_source2Height);	// Right To Left
+					this.blit(this.source2, 0, 0, 0, 0, this.m_source2Width, h);
+					this.blit(this.source2, 0, 0, 0, 0, w, this.m_source2Height);
+					this.blit(this.source2, 0, this.m_source2Height - h, 0, this.m_source2Height - h, this.m_source2Width, h);
+					this.blit(this.source2, this.m_source2Width - w, 0, this.m_source2Width - w, 0, w, this.m_source2Height);
 				}
 				return null;
 			},
@@ -41691,7 +39626,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time?
 				if (this.m_starting)
 				{
 					this.m_starting = false;
@@ -41703,7 +39637,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				if ((elapsedTime / this.m_duration) > 1.0)
 				{
-					this.blit(this.source2);					// completed
+					this.blit(this.source2);
 				}
 				else
 				{
@@ -41711,95 +39645,77 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 					switch (this.dwStyle)
 					{
-						// Top Left
 						case 0:
 							w = this.m_source2Width * elapsedTime / this.m_duration;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
 							this.stretch(this.source2, 0, 0, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							break;
-						// Top Right
 						case 1:
 							w = this.m_source2Width * elapsedTime / this.m_duration;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
 							this.stretch(this.source2, this.m_source2Width - w, 0, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							break;
-						// Bottom Left
 						case 2:
 							w = this.m_source2Width * elapsedTime / this.m_duration;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
 							this.stretch(this.source2, 0, this.m_source2Height - h, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							break;
-						// Bottom Right
 						case 3:
 							w = this.m_source2Width * elapsedTime / this.m_duration;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
 							this.stretch(this.source2, this.m_source2Width - w, this.m_source2Height - h, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							break;
-						// 4 corners
 						case 4:
-							// Top Left
 							w = this.m_source2Width / 2 * elapsedTime / this.m_duration;
 							h = this.m_source2Height / 2 * elapsedTime / this.m_duration;
 							if (h < 5)
 								h = 5;
 							this.stretch(this.source2, 0, 0, w, h, 0, 0, this.source1.width / 2, this.source1.height / 2);
-							// Top Right
 							w = this.m_source2Width / 2 * elapsedTime / this.m_duration;
 							h = this.m_source2Height / 2 * elapsedTime / this.m_duration;
 							if (h < 5)
 								h = 5;
 							this.stretch(this.source2, this.m_source2Width - w, 0, w, h, this.m_source2Width / 2, 0, this.m_source2Width / 2, this.m_source2Height / 2);
-							// Bottom Left
 							w = this.m_source2Width / 2 * elapsedTime / this.m_duration;
 							h = this.m_source2Height / 2 * elapsedTime / this.m_duration;
 							this.stretch(this.source2, 0, this.m_source2Height - h, w, h, 0, this.m_source2Height / 2, this.m_source2Width / 2, this.m_source2Height / 2);
-							// Bottom Right
 							w = this.m_source2Width / 2 * elapsedTime / this.m_duration;
 							h = this.m_source2Height / 2 * elapsedTime / this.m_duration;
 							this.stretch(this.source2, this.m_source2Width - w, this.m_source2Height - h, w, h, this.m_source2Width / 2, this.m_source2Height / 2, this.m_source2Width / 2, this.m_source2Height / 2);
 							break;
-						// Center
 						case 5:
-							// Top Left
 							w = this.m_source2Width / 2 * elapsedTime / this.m_duration;
 							h = this.m_source2Height / 2 * elapsedTime / this.m_duration;
 							if (h < 5)
 								h = 5;
 							this.stretch(this.source2, this.m_source2Width / 2 - w, this.m_source2Height / 2 - h, w, h, 0, 0, this.source1.width / 2, this.source1.height / 2);
-							// Top Right
 							w = this.m_source2Width / 2 * elapsedTime / this.m_duration;
 							h = this.m_source2Height / 2 * elapsedTime / this.m_duration;
 							if (h < 5)
 								h = 5;
 							this.stretch(this.source2, this.m_source2Width / 2, this.m_source2Height / 2 - h, w, h, this.m_source2Width / 2, 0, this.m_source2Width / 2, this.m_source2Height / 2);
-							// Bottom Left
 							w = this.m_source2Width / 2 * elapsedTime / this.m_duration;
 							h = this.m_source2Height / 2 * elapsedTime / this.m_duration;
 							this.stretch(this.source2, this.m_source2Width / 2 - w, this.m_source2Height / 2, w, h, 0, this.m_source2Height / 2, this.m_source2Width / 2, this.m_source2Height / 2);
-							// Bottom Right
 							w = this.m_source2Width / 2 * elapsedTime / this.m_duration;
 							h = this.m_source2Height / 2 * elapsedTime / this.m_duration;
 							this.stretch(this.source2, this.m_source2Width / 2, this.m_source2Height / 2, w, h, this.m_source2Width / 2, this.m_source2Height / 2, this.m_source2Width / 2, this.m_source2Height / 2);
 							break;
-						// Top Middle
 						case 6:
 							w = this.m_source2Width;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
 							this.stretch(this.source2, 0, 0, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							break;
-						// Middle Left
 						case 7:
 							w = this.m_source2Width * elapsedTime / this.m_duration;
 							h = this.m_source2Height;
 							this.stretch(this.source2, 0, 0, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							break;
-						// Middle Right
 						case 8:
 							w = this.m_source2Width * elapsedTime / this.m_duration;
 							h = this.m_source2Height;
 							this.stretch(this.source2, this.m_source2Width - w, 0, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							break;
-						// Bottom Middle
 						case 9:
 							w = this.m_source2Width;
 							h = this.m_source2Height * elapsedTime / this.m_duration;
@@ -41832,7 +39748,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time?
 				if (this.m_starting)
 				{
 					this.m_starting = false;
@@ -41845,7 +39760,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				if ((elapsedTime / this.m_duration) > 1.0)
 				{
-					this.blit(this.source2);					// completed
+					this.blit(this.source2);
 				}
 				else
 				{
@@ -41853,7 +39768,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 					switch (this.dwStyle)
 					{
-						// Top Left
 						case 0:
 							if (this.m_phase == 0)
 							{
@@ -41876,7 +39790,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 								this.stretch(this.source2, 0, 0, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							}
 							break;
-						// Top Middle
 						case 1:
 							if (this.m_phase == 0)
 							{
@@ -41897,7 +39810,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 								this.stretch(this.source2, 0, 0, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							}
 							break;
-						// Top Right
 						case 2:
 							if (this.m_phase == 0)
 							{
@@ -41920,7 +39832,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 								this.stretch(this.source2, this.m_source2Width - w, 0, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							}
 							break;
-						// Middle Left
 						case 3:
 							if (this.m_phase == 0)
 							{
@@ -41941,7 +39852,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 								this.stretch(this.source2, 0, 0, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							}
 							break;
-						// Center H
 						case 4:
 							if (this.m_phase == 0)
 							{
@@ -41962,7 +39872,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 								this.stretch(this.source2, this.m_source2Width / 2 - w / 2, 0, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							}
 							break;
-						// Center V
 						case 5:
 							if (this.m_phase == 0)
 							{
@@ -41983,7 +39892,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 								this.stretch(this.source2, 0, this.m_source2Height / 2 - h / 2, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							}
 							break;
-						// Center H+V
 						case 6:
 							if (this.m_phase == 0)
 							{
@@ -42006,7 +39914,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 								this.stretch(this.source2, this.m_source2Width / 2 - w / 2, this.m_source2Height / 2 - h / 2, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							}
 							break;
-						// Middle Right
 						case 7:
 							if (this.m_phase == 0)
 							{
@@ -42027,7 +39934,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 								this.stretch(this.source2, this.m_source2Height - w, 0, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							}
 							break;
-						// Bottom Left
 						case 8:
 							if (this.m_phase == 0)
 							{
@@ -42050,7 +39956,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 								this.stretch(this.source2, 0, this.m_source2Height - h, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							}
 							break;
-						// Bottom Middle
 						case 9:
 							if (this.m_phase == 0)
 							{
@@ -42071,7 +39976,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 								this.stretch(this.source2, 0, this.m_source2Height - h, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 							}
 							break;
-						// Bottom Right
 						case 10:
 							if (this.m_phase == 0)
 							{
@@ -42122,7 +40026,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time?
 				if (this.m_starting)
 				{
 					this.m_starting = false;
@@ -42136,7 +40039,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				if ((elapsedTime / this.m_duration) > 1.0)
 				{
-					this.blit(this.source2);					// completed
+					this.blit(this.source2);
 				}
 				else
 				{
@@ -42251,7 +40154,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time?
 				if (this.m_starting)
 				{
 					this.m_starting = false;
@@ -42264,7 +40166,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				if ((elapsedTime / this.m_duration) > 1.0)
 				{
-					this.blit(this.source2);			// completed
+					this.blit(this.source2);
 				}
 				else
 				{
@@ -42276,7 +40178,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 					this.m_angle = this.dwPos * 6.28318 * elapsedTime / this.m_duration;
 
-					// Inverse ?
 					if (this.dwCheck2 == 1)
 					{
 						this.m_angle = 6.28318 - this.m_angle;
@@ -42291,7 +40192,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 					this.stretch(this.source1, 0, 0, this.m_source2Width, this.m_source2Height, 0, 0, this.source1.width, this.source1.height);
 
-					// Full Image ?
 					if (this.wCheck1 == 1)
 						this.stretch(this.source2, x - w / 2, y - h / 2, w, h, 0, 0, this.m_source2Width, this.m_source2Height);
 					else
@@ -42324,7 +40224,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time?
 				if (this.m_starting)
 				{
 					this.m_starting = false;
@@ -42337,7 +40236,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				if ((elapsedTime / this.m_duration) > 1.0)
 				{
-					this.blit(this.source2);				// completed
+					this.blit(this.source2);
 				}
 				else
 				{
@@ -42412,10 +40311,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 				var sw = this.source1.width;
 				var sh = this.source1.height;
 
-				// 1st time? create surface
 				if (this.m_starting)
 				{
-					// Spot size: voir si ca rend bien
 					this.m_spotSize = Math.floor(((sw * this.zpSpotPercent / 100) + (sh * this.zpSpotPercent / 100)) / 2);
 					if (this.m_spotSize == 0)
 						this.m_spotSize = 1;
@@ -42423,7 +40320,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					this.m_nbBlockPerLine = ((sw + this.m_spotSize - 1) / this.m_spotSize);
 					this.m_nbBlockPerCol = ((sh + this.m_spotSize - 1) / this.m_spotSize);
 
-					// Start point
 					this.m_currentDirection = this.zpDirection;
 					this.m_currentStartPoint = this.zpStartPoint;
 
@@ -42466,10 +40362,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 
 				if (this.m_spotSize >= sw || this.m_spotSize >= sh)
-					this.blit(this.source2);	// termine
+					this.blit(this.source2);
 				else
 				{
-					// Compute number of spots to display in 1 step
 					var l;
 					var nbBlocks = Math.floor(this.m_nbBlocks * this.getDeltaTime() / this.m_duration);
 					var nbCurrentBlocks = nbBlocks - this.m_lastNbBlocks;
@@ -42478,10 +40373,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 						this.m_lastNbBlocks = nbBlocks;
 						for (l = 0; l < nbCurrentBlocks; l++)
 						{
-							// Blit current spot
 							this.blit(this.source2, this.m_curx, this.m_cury, this.m_curx, this.m_cury, this.m_spotSize, this.m_spotSize);
 
-							// Increment spot coordinates
 							if (this.zpStartPoint == CTrans.CENTER)
 							{
 								switch (this.m_currentStartPoint)
@@ -42532,7 +40425,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 							{
 								switch (this.m_currentDirection)
 								{
-									// Horizontal
 									case CTrans.DIR_HORZ:
 										switch (this.m_currentStartPoint)
 										{
@@ -42575,7 +40467,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 										}
 										break;
 
-									// Vertical
 									case CTrans.DIR_VERT:
 										switch (this.m_currentStartPoint)
 										{
@@ -42650,7 +40541,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time?
 				if (this.m_starting)
 				{
 					this.m_starting = false;
@@ -42664,7 +40554,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				if ((elapsedTime / this.m_duration) > 1.0)
 				{
-					this.blit(this.source2);					// completed
+					this.blit(this.source2);
 				}
 				else
 				{
@@ -42675,7 +40565,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					{
 						nb = this.m_source2Height / this.dwPos;
 
-						// TOP
 						h = Math.floor(this.m_linepos * nb) + Math.floor(nb);
 						y = 0;
 						w = this.m_source2Width * elapsedTime / this.m_duration;
@@ -42687,7 +40576,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 							x = this.m_source2Width - w;
 						this.blit(this.source2, x, y, x, y, w, h);
 
-						// BOTTOM
 						y = this.m_source2Height - h;
 						if (this.m_dir == 1)
 							x = 0;
@@ -42695,7 +40583,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 							x = this.m_source2Width - w;
 						this.blit(this.source2, x, y, x, y, w, h);
 
-						// End of line
 						if (w >= this.m_source2Width)
 						{
 							this.m_linepos++;
@@ -42708,7 +40595,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					{
 						nb = this.m_source2Width / this.dwPos;
 
-						// LEFT
 						w = Math.floor(this.m_linepos * nb) + Math.floor(nb);
 						x = 0;
 						h = this.m_source2Height * elapsedTime / this.m_duration;
@@ -42720,7 +40606,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 							y = this.m_source2Height - h;
 						this.blit(this.source2, x, y, x, y, w, h);
 
-						// RIGHT
 						x = this.m_source2Width - w;
 						if (this.m_dir == 1)
 							y = 0;
@@ -42728,7 +40613,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 							y = this.m_source2Height - h;
 						this.blit(this.source2, x, y, x, y, w, h);
 
-						// End of line
 						if (h >= this.m_source2Height)
 						{
 							this.m_linepos++;
@@ -42762,44 +40646,35 @@ window['Runtime'] = (function Runtime(__can, __path){
 				var sw = this.source1.width;
 				var sh = this.source1.height;
 
-				// 1st time? 
 				if (this.m_starting)
 				{
-					// Reset m_starting
 					this.m_starting = false;
 				}
 
-				// Securites
-				if (this.m_duration == 0)	// || etc... )
+				if (this.m_duration == 0)
 					this.blit(this.source2);
 				else
 				{
 					var nw, nh;
 					var deltaTime = this.getDeltaTime();
 
-					// Fade out
 					if ((flag & CTrans.TRFLAG_FADEOUT) != 0)
 					{
 						nw = Math.floor(sw - sw * deltaTime / this.m_duration);
 						nh = Math.floor(sh - sh * deltaTime / this.m_duration);
 
-						// Fill background
 						this.blit(this.source2);
 
-						// Stretch new image
 						this.stretch(this.source1, (sw - nw) / 2, (sh - nh) / 2, nw, nh, 0, 0, sw, sh);
 					}
 
-					// Fade in
 					else
 					{
 						nw = Math.floor(sw * deltaTime / this.m_duration);
 						nh = Math.floor(sh * deltaTime / this.m_duration);
 
-						// Fill background
 						this.blit(this.source1);
 
-						// Stretch new image
 						this.stretch(this.source2, (sw - nw) / 2, (sh - nh) / 2, nw, nh, 0, 0, sw, sh);
 					}
 				}
@@ -42827,7 +40702,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			stepDraw: function (flag)
 			{
-				// 1st time?
 				if (this.m_starting)
 				{
 					this.m_starting = false;
@@ -42839,7 +40713,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				if ((elapsedTime / this.m_duration) > 1.0)
 				{
-					this.blit(this.source2);		// completed
+					this.blit(this.source2);
 				}
 				else
 				{
@@ -42873,41 +40747,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.finish();
 			}
 		});
-	/**
 
-	 JSZip - A Javascript class for generating and reading zip files
-	 <http://stuartk.com/jszip>
-
-	 (c) 2009-2012 Stuart Knightley <stuart [at] stuartk.com>
-	 Dual licenced under the MIT license or GPLv3. See LICENSE.markdown.
-
-	 Usage:
-	 zip = new JSZip();
-	 zip.file("hello.txt", "Hello, World!").file("tempfile", "nothing");
-	 zip.folder("images").file("smile.gif", base64Data, {base64: true});
-	 zip.file("Xmas.txt", "Ho ho ho !", {date : new Date("December 25, 2007 00:00:01")});
-	 zip.remove("tempfile");
-
-	 base64zip = zip.generate();
-
-	 **/
-
-	/**
-	 * Representation a of zip file in js
-	 * @constructor
-	 * @param {String=|ArrayBuffer=|Uint8Array=} data the data to load, if any (optional).
-	 * @param {Object=} options the options for creating this objects (optional).
-	 */
 	var JSZip = function (data, options)
 	{
-		// object containing the files :
-		// {
-		//   "folder/" : {...},
-		//   "folder/data.txt" : {...}
-		// }
 		this.files = {};
 
-		// Where we are in the hierarchy
 		this.root = "";
 
 		if (data)
@@ -42925,7 +40769,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		DATA_DESCRIPTOR:                 "\x50\x4b\x07\x08"
 	};
 
-	// Default properties for a new file
 	JSZip.defaults = {
 		base64:      false,
 		binary:      false,
@@ -42937,13 +40780,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 	JSZip.prototype = (function ()
 	{
-		/**
-		 * A simple object representing a file in the zip file.
-		 * @constructor
-		 * @param {string} name the name of the file
-		 * @param {string} data the data
-		 * @param {Object} options the options of the file
-		 */
 		var ZipObject = function (name, data, options)
 		{
 			this.name = name;
@@ -42952,10 +40788,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		};
 
 		ZipObject.prototype = {
-			/**
-			 * Return the content as UTF8 string.
-			 * @return {string} the UTF8 string.
-			 */
 			asText:        function ()
 			{
 				var result = this.data;
@@ -42973,10 +40805,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 				return result;
 			},
-			/**
-			 * Returns the binary content.
-			 * @return {string} the content as binary.
-			 */
 			asBinary:      function ()
 			{
 				var result = this.data;
@@ -42994,31 +40822,16 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 				return result;
 			},
-			/**
-			 * Returns the content as an Uint8Array.
-			 * @return {Uint8Array} the content as an Uint8Array.
-			 */
 			asUint8Array:  function ()
 			{
 				return JSZip.utils.string2Uint8Array(this.asBinary());
 			},
-			/**
-			 * Returns the content as an ArrayBuffer.
-			 * @return {ArrayBuffer} the content as an ArrayBufer.
-			 */
 			asArrayBuffer: function ()
 			{
 				return JSZip.utils.string2Uint8Array(this.asBinary()).buffer;
 			}
 		};
 
-		/**
-		 * Transform an integer into a string in hexadecimal.
-		 * @private
-		 * @param {number} dec the number to convert.
-		 * @param {number} bytes the number of bytes to generate.
-		 * @returns {string} the result.
-		 */
 		var decToHex = function (dec, bytes)
 		{
 			var hex = "", i;
@@ -43030,17 +40843,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return hex;
 		};
 
-		/**
-		 * Merge the objects passed as parameters into a new one.
-		 * @private
-		 * @param {...Object} var_args All objects to merge.
-		 * @return {Object} a new object with the data of the others.
-		 */
 		var extend = function ()
 		{
 			var result = {}, i, attr;
 			for (i = 0; i < arguments.length; i++)
-			{ // arguments is not enumerable in some browsers
+			{
 				for (attr in arguments[i])
 				{
 					if (arguments[i].hasOwnProperty(attr) && typeof result[attr] === "undefined")
@@ -43052,13 +40859,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return result;
 		};
 
-		/**
-		 * Transforms the (incomplete) options from the user into the complete
-		 * set of options to create a file.
-		 * @private
-		 * @param {Object} o the options from the user.
-		 * @return {Object} the complete set of options.
-		 */
 		var prepareFileAttrs = function (o)
 		{
 			o = o || {};
@@ -43073,17 +40873,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return o;
 		};
 
-		/**
-		 * Add a file in the current folder.
-		 * @private
-		 * @param {string} name the name of the file
-		 * @param {String|ArrayBuffer|Uint8Array} data the data of the file
-		 * @param {Object} o the options of the file
-		 * @return {Object} the new file.
-		 */
 		var fileAdd = function (name, data, o)
 		{
-			// be sure sub folders exist
 			var parent = parentFolder(name);
 			if (parent)
 			{
@@ -43113,14 +40904,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 			else if (o.binary && !o.base64)
 			{
-				// optimizedBinaryString == true means that the file has already been filtered with a 0xFF mask
 				if (o.optimizedBinaryString !== true)
 				{
-					// this is a string, not in a base64 format.
-					// Be sure that this is a correct "binary string"
 					data = JSZip.utils.string2binary(data);
 				}
-				// we remove this option since it's only relevant here
 				delete o.optimizedBinaryString;
 			}
 
@@ -43128,12 +40915,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		};
 
 
-		/**
-		 * Find the parent folder of the path.
-		 * @private
-		 * @param {string} path the path to use
-		 * @return {string} the parent folder, or ""
-		 */
 		var parentFolder = function (path)
 		{
 			if (path.slice(-1) == '/')
@@ -43144,24 +40925,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return (lastSlash > 0) ? path.substring(0, lastSlash) : "";
 		};
 
-		/**
-		 * Add a (sub) folder in the current folder.
-		 * @private
-		 * @param {string} name the folder's name
-		 * @return {Object} the new folder.
-		 */
 		var folderAdd = function (name)
 		{
-			// Check the name ends with a /
 			if (name.slice(-1) != "/")
 			{
-				name += "/"; // IE doesn't like substr(-1)
+				name += "/";
 			}
 
-			// Does this folder already exist?
 			if (!this.files[name])
 			{
-				// be sure sub folders exist
 				var parent = parentFolder(name);
 				if (parent)
 				{
@@ -43173,15 +40945,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return this.files[name];
 		};
 
-		/**
-		 * Generate the data found in the local header of a zip file.
-		 * Do not create it now, as some parts are re-used later.
-		 * @private
-		 * @param {Object} file the file to use.
-		 * @param {string} utfEncodedFileName the file name, utf8 encoded.
-		 * @param {string} compressionType the compression to use.
-		 * @return {Object} an object containing header and compressedData.
-		 */
 		var prepareLocalHeaderData = function (file, utfEncodedFileName, compressionType)
 		{
 			var useUTF8 = utfEncodedFileName !== file.name,
@@ -43189,11 +40952,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				o = file.options,
 				dosTime,
 				dosDate;
-
-			// date
-			// @see http://www.delorie.com/djgpp/doc/rbinter/it/52/13.html
-			// @see http://www.delorie.com/djgpp/doc/rbinter/it/65/16.html
-			// @see http://www.delorie.com/djgpp/doc/rbinter/it/66/16.html
 
 			dosTime = o.date.getHours();
 			dosTime = dosTime << 6;
@@ -43220,26 +40978,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 			var header = "";
 
-			// version needed to extract
 			header += "\x0A\x00";
-			// general purpose bit flag
-			// set bit 11 if utf8
 			header += useUTF8 ? "\x00\x08" : "\x00\x00";
-			// compression method
 			header += hasData ? compression.magic : JSZip.compressions['STORE'].magic;
-			// last mod file time
 			header += decToHex(dosTime, 2);
-			// last mod file date
 			header += decToHex(dosDate, 2);
-			// crc-32
 			header += hasData ? decToHex(this.crc32(data), 4) : '\x00\x00\x00\x00';
-			// compressed size
 			header += hasData ? decToHex(compressedData.length, 4) : '\x00\x00\x00\x00';
-			// uncompressed size
 			header += hasData ? decToHex(data.length, 4) : '\x00\x00\x00\x00';
-			// file name length
 			header += decToHex(utfEncodedFileName.length, 2);
-			// extra field length
 			header += "\x00\x00";
 
 			return {
@@ -43249,28 +40996,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 		};
 
 
-		// return the actual prototype of JSZip
 		return {
-			/**
-			 * Read an existing zip and merge the data in the current JSZip object.
-			 * The implementation is in jszip-load.js, don't forget to include it.
-			 * @param {String|ArrayBuffer|Uint8Array} stream  The stream to load
-			 * @param {Object} options Options for loading the stream.
-			 *  options.base64 : is the stream in base64 ? default : false
-			 * @return {JSZip} the current JSZip object
-			 */
 			load: function (stream, options)
 			{
 				throw new Error("Load method is not defined. Is the file jszip-load.js included ?");
 			},
 
-			/**
-			 * Filter nested files/folders with the specified function.
-			 * @param {Function} search the predicate to use :
-			 * function (relativePath, file) {...}
-			 * It takes 2 arguments : the relative path and the file.
-			 * @return {Array} An array of matching elements.
-			 */
 			filter: function (search)
 			{
 				var result = [], filename, relativePath, file, fileClone;
@@ -43281,27 +41012,17 @@ window['Runtime'] = (function Runtime(__can, __path){
 						continue;
 					}
 					file = this.files[filename];
-					// return a new object, don't let the user mess with our internal objects :)
 					fileClone = new ZipObject(file.name, file.data, extend(file.options));
 					relativePath = filename.slice(this.root.length, filename.length);
-					if (filename.slice(0, this.root.length) === this.root && // the file is in the current root
+					if (filename.slice(0, this.root.length) === this.root &&
 						search(relativePath, fileClone))
-					{ // and the file matches the function
+					{
 						result.push(fileClone);
 					}
 				}
 				return result;
 			},
 
-			/**
-			 * Add a file to the zip file, or search a file.
-			 * @param   {string|RegExp} name The name of the file to add (if data is defined),
-			 * the name of the file to find (if no data) or a regex to match files.
-			 * @param   {String|ArrayBuffer|Uint8Array} data  The file data, either raw or base64 encoded
-			 * @param   {Object} o     File options
-			 * @return  {JSZip|Object|Array} this JSZip object (when adding a file),
-			 * a file (when searching by string) or an array of files (when searching by regex).
-			 */
 			file: function (name, data, o)
 			{
 				if (arguments.length === 1)
@@ -43315,7 +41036,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 						});
 					}
 					else
-					{ // text
+					{
 						return this.filter(function (relativePath, file)
 						{
 							return !file.options.dir && relativePath === name;
@@ -43323,18 +41044,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 					}
 				}
 				else
-				{ // more than one argument : we have data !
+				{
 					name = this.root + name;
 					fileAdd.call(this, name, data, o);
 				}
 				return this;
 			},
 
-			/**
-			 * Add a directory to the zip file, or search.
-			 * @param   {String|RegExp} arg The name of the directory to add, or a regex to search folders.
-			 * @return  {JSZip} an object with the new directory as the root, or an array containing matching folders.
-			 */
 			folder: function (arg)
 			{
 				if (!arg)
@@ -43350,28 +41066,20 @@ window['Runtime'] = (function Runtime(__can, __path){
 					});
 				}
 
-				// else, name is a new folder
 				var name = this.root + arg;
 				var newFolder = folderAdd.call(this, name);
 
-				// Allow chaining by returning a new object with this folder as the root
 				var ret = this.clone();
 				ret.root = newFolder.name;
 				return ret;
 			},
 
-			/**
-			 * Delete a file, or a directory and all sub-files, from the zip
-			 * @param {string} name the name of the file to delete
-			 * @return {JSZip} this JSZip object
-			 */
 			remove: function (name)
 			{
 				name = this.root + name;
 				var file = this.files[name];
 				if (!file)
 				{
-					// Look for any folders
 					if (name.slice(-1) != "/")
 					{
 						name += "/";
@@ -43383,12 +41091,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 				{
 					if (!file.options.dir)
 					{
-						// file
 						delete this.files[name];
 					}
 					else
 					{
-						// folder
 						var kids = this.filter(function (relativePath, file)
 						{
 							return file.name.slice(0, name.length) === name;
@@ -43403,14 +41109,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return this;
 			},
 
-			/**
-			 * Generate the complete zip file
-			 * @param {Object} options the options to generate the zip file :
-			 * - base64, (deprecated, use type instead) true to generate base64.
-			 * - compression, "STORE" by default.
-			 * - type, "base64" by default. Values are : string, base64, uint8array, arraybuffer, blob.
-			 * @return {String|Uint8Array|ArrayBuffer|Blob} the zip file
-			 */
 			generate: function (options)
 			{
 				options = extend(options || {}, {
@@ -43425,7 +41123,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					throw compression + " is not a valid compression method !";
 				}
 
-				// The central directory, and files data
 				var directory = [], files = [], fileOffset = 0;
 
 				for (var name in this.files)
@@ -43445,21 +41142,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 					fileRecord = JSZip.signature.LOCAL_FILE_HEADER + data.header + utfEncodedFileName + data.compressedData;
 
 					dirRecord = JSZip.signature.CENTRAL_FILE_HEADER +
-						// version made by (00: DOS)
 						"\x14\x00" +
-						// file header (common to file and central directory)
 						data.header +
-						// file comment length
 						"\x00\x00" +
-						// disk number start
 						"\x00\x00" +
-						// internal file attributes TODO
 						"\x00\x00" +
-						// external file attributes
 						(this.files[name].options.dir === true ? "\x10\x00\x00\x00" : "\x00\x00\x00\x00") +
-						// relative offset of local header
 						decToHex(fileOffset, 4) +
-						// file name
 						utfEncodedFileName;
 
 					fileOffset += fileRecord.length;
@@ -43473,21 +41162,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				var dirEnd = "";
 
-				// end of central dir signature
 				dirEnd = JSZip.signature.CENTRAL_DIRECTORY_END +
-					// number of this disk
 					"\x00\x00" +
-					// number of the disk with the start of the central directory
 					"\x00\x00" +
-					// total number of entries in the central directory on this disk
 					decToHex(files.length, 2) +
-					// total number of entries in the central directory
 					decToHex(files.length, 2) +
-					// size of the central directory   4 bytes
 					decToHex(dirData.length, 4) +
-					// offset of start of central directory with respect to the starting disk number
 					decToHex(fileData.length, 4) +
-					// .ZIP file comment length
 					"\x00\x00";
 
 				var zip = fileData + dirData + dirEnd;
@@ -43503,17 +41184,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 						return JSZip.utils.string2Blob(zip);
 					case "base64" :
 						return (options.base64) ? JSZipBase64.encode(zip) : zip;
-					default : // case "string" :
+					default :
 						return zip;
 				}
 			},
 
-			/**
-			 *
-			 *  Javascript crc32
-			 *  http://www.webtoolkit.info/
-			 *
-			 */
 			crc32: function (str, crc)
 			{
 
@@ -43607,7 +41282,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return crc ^ (-1);
 			},
 
-			// Inspired by http://my.opera.com/GreyWyvern/blog/show.dml/1725165
 			clone: function ()
 			{
 				var newObj = new JSZip();
@@ -43622,9 +41296,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 
 
-			/**
-			 * http://www.webtoolkit.info/javascript-utf8.html
-			 */
 			utf8encode: function (string)
 			{
 				var utftext = "";
@@ -43655,9 +41326,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return utftext;
 			},
 
-			/**
-			 * http://www.webtoolkit.info/javascript-utf8.html
-			 */
 			utf8decode: function (utftext)
 			{
 				var string = "";
@@ -43695,56 +41363,31 @@ window['Runtime'] = (function Runtime(__can, __path){
 		};
 	}());
 
-	/*
-	 * Compression methods
-	 * This object is filled in as follow :
-	 * name : {
-	 *    magic // the 2 bytes indentifying the compression method
-	 *    compress // function, take the uncompressed content and return it compressed.
-	 *    uncompress // function, take the compressed content and return it uncompressed.
-	 * }
-	 *
-	 * STORE is the default compression method, so it's included in this file.
-	 * Other methods should go to separated files : the user wants modularity.
-	 */
 	JSZip.compressions = {
 		"STORE": {
 			magic:      "\x00\x00",
 			compress:   function (content)
 			{
-				return content; // no compression
+				return content;
 			},
 			uncompress: function (content)
 			{
-				return content; // no compression
+				return content;
 			}
 		}
 	};
 
-	/*
-	 * List features that require a modern browser, and if the current browser support them.
-	 */
 	JSZip.support = {
-		// contains true if JSZip can read/generate ArrayBuffer, false otherwise.
 		arraybuffer: (function ()
 		{
 			return typeof ArrayBuffer !== "undefined" && typeof Uint8Array !== "undefined";
 		})(),
-		// contains true if JSZip can read/generate Uint8Array, false otherwise.
 		uint8array:  (function ()
 		{
 			return typeof Uint8Array !== "undefined";
 		})(),
-		// contains true if JSZip can read/generate Blob, false otherwise.
 		blob:        (function ()
 		{
-			// the spec started with BlobBuilder then replaced it with a construtor for Blob.
-			// Result : we have browsers that :
-			// * know the BlobBuilder (but with prefix)
-			// * know the Blob constructor
-			// * know about Blob but not about how to build them
-			// About the "=== 0" test : if given the wrong type, it may be converted to a string.
-			// Instead of an empty content, we will get "[object Uint8Array]" for example.
 			if (typeof ArrayBuffer === "undefined")
 			{
 				return false;
@@ -43774,11 +41417,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	};
 
 	JSZip.utils = {
-		/**
-		 * Convert a string to a "binary string" : a string containing only char codes between 0 and 255.
-		 * @param {string} str the string to transform.
-		 * @return {String} the binary string.
-		 */
 		string2binary:     function (str)
 		{
 			var result = "";
@@ -43788,12 +41426,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 			return result;
 		},
-		/**
-		 * Create a Uint8Array from the string.
-		 * @param {string} str the string to transform.
-		 * @return {Uint8Array} the typed array.
-		 * @throws {Error} an Error if the browser doesn't support the requested feature.
-		 */
 		string2Uint8Array: function (str)
 		{
 			if (!JSZip.support.uint8array)
@@ -43810,12 +41442,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return bufferView;
 		},
 
-		/**
-		 * Create a string from the Uint8Array.
-		 * @param {Uint8Array} array the array to transform.
-		 * @return {string} the string.
-		 * @throws {Error} an Error if the browser doesn't support the requested feature.
-		 */
 		uint8Array2String: function (array)
 		{
 			if (!JSZip.support.uint8array)
@@ -43830,12 +41456,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 			return result;
 		},
-		/**
-		 * Create a blob from the given string.
-		 * @param {string} str the string to transform.
-		 * @return {Blob} the string.
-		 * @throws {Error} an Error if the browser doesn't support the requested feature.
-		 */
 		string2Blob:       function (str)
 		{
 			if (!JSZip.support.blob)
@@ -43846,7 +41466,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			var buffer = JSZip.utils.string2Uint8Array(str).buffer;
 			try
 			{
-				// Blob constructor
 				return new Blob([buffer], { type: "application/zip" });
 			}
 			catch (e)
@@ -43855,7 +41474,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 			try
 			{
-				// deprecated, browser only, old way
 				var builder = new (window.BlobBuilder || window.WebKitBlobBuilder ||
 					window.MozBlobBuilder || window.MSBlobBuilder)();
 				builder.append(buffer);
@@ -43865,25 +41483,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 			{
 			}
 
-			// well, fuck ?!
 			throw new Error("Bug : can't construct the Blob.");
 		}
 	};
 
-	/**
-	 *
-	 *  Base64 encode / decode
-	 *  http://www.webtoolkit.info/
-	 *
-	 *  Hacked so that it doesn't utf8 en/decode everything
-	 **/
 	var JSZipBase64 = (function ()
 	{
-		// private property
 		var _keyStr = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
 
 		return {
-			// public method for encoding
 			encode: function (input, utf8)
 			{
 				var output = "";
@@ -43920,7 +41528,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return output;
 			},
 
-			// public method for decoding
 			decode: function (input, utf8)
 			{
 				var output = "";
@@ -43961,98 +41568,63 @@ window['Runtime'] = (function Runtime(__can, __path){
 		};
 	}());
 
-	// enforcing Stuk's coding style
-	// vim: set shiftwidth=3 softtabstop=3:
-	/*
-	 * Port of a script by Masanao Izumo.
-	 *
-	 * Only changes : wrap all the variables in a function and add the 
-	 * main function to JSZip (DEFLATE compression method).
-	 * Everything else was written by M. Izumo.
-	 *
-	 * Original code can be found here: http://www.onicos.com/staff/iz/amuse/javascript/expert/inflate.txt
-	 */
-
 	if (!JSZip)
 	{
 		throw "JSZip not defined";
 	}
 
-	/*
-	 * Original:
-	 *   http://www.onicos.com/staff/iz/amuse/javascript/expert/inflate.txt
-	 */
-
 	(function ()
 	{
-		// the original implementation leaks a global variable.
-		// Defining the variable here doesn't break anything.
 		var zip_fixed_bd;
 
-		/* Copyright (C) 1999 Masanao Izumo <iz@onicos.co.jp>
-		 * Version: 1.0.0.1
-		 * LastModified: Dec 25 1999
-		 */
-
-		/* Interface:
-		 * data = zip_inflate(src);
-		 */
-
-		/* constant parameters */
-		var zip_WSIZE = 32768;		// Sliding Window size
+		var zip_WSIZE = 32768;
 		var zip_STORED_BLOCK = 0;
 		var zip_STATIC_TREES = 1;
 		var zip_DYN_TREES = 2;
 
-		/* for inflate */
-		var zip_lbits = 9; 		// bits in base literal/length lookup table
-		var zip_dbits = 6; 		// bits in base distance lookup table
-		var zip_INBUFSIZ = 32768;	// Input buffer size
-		var zip_INBUF_EXTRA = 64;	// Extra buffer
+		var zip_lbits = 9;
+		var zip_dbits = 6;
+		var zip_INBUFSIZ = 32768;
+		var zip_INBUF_EXTRA = 64;
 
-		/* variables (inflate) */
 		var zip_slide;
-		var zip_wp;			// current position in slide
-		var zip_fixed_tl = null;	// inflate static
-		var zip_fixed_td;		// inflate static
-		var zip_fixed_bl, fixed_bd;	// inflate static
-		var zip_bit_buf;		// bit buffer
-		var zip_bit_len;		// bits in bit buffer
+		var zip_wp;
+		var zip_fixed_tl = null;
+		var zip_fixed_td;
+		var zip_fixed_bl, fixed_bd;
+		var zip_bit_buf;
+		var zip_bit_len;
 		var zip_method;
 		var zip_eof;
 		var zip_copy_leng;
 		var zip_copy_dist;
-		var zip_tl, zip_td;	// literal/length and distance decoder tables
-		var zip_bl, zip_bd;	// number of bits decoded by tl and td
+		var zip_tl, zip_td;
+		var zip_bl, zip_bd;
 
 		var zip_inflate_data;
 		var zip_inflate_pos;
 
 
-		/* constant tables (inflate) */
 		var zip_MASK_BITS = new Array(
 			0x0000,
 			0x0001, 0x0003, 0x0007, 0x000f, 0x001f, 0x003f, 0x007f, 0x00ff,
 			0x01ff, 0x03ff, 0x07ff, 0x0fff, 0x1fff, 0x3fff, 0x7fff, 0xffff);
-		// Tables for deflate from PKZIP's appnote.txt.
-		var zip_cplens = new Array( // Copy lengths for literal codes 257..285
+		var zip_cplens = new Array(
 			3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31,
 			35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258, 0, 0);
-		/* note: see note #13 above about the 258 in this list. */
-		var zip_cplext = new Array( // Extra bits for literal codes 257..285
+		var zip_cplext = new Array(
 			0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2,
-			3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0, 99, 99); // 99==invalid
-		var zip_cpdist = new Array( // Copy offsets for distance codes 0..29
+			3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0, 99, 99);
+		var zip_cpdist = new Array(
 			1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193,
 			257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145,
 			8193, 12289, 16385, 24577);
-		var zip_cpdext = new Array( // Extra bits for distance codes
+		var zip_cpdext = new Array(
 			0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6,
 			7, 7, 8, 8, 9, 9, 10, 10, 11, 11,
 			12, 12, 13, 13);
-		var zip_border = new Array(  // Order of the bit length code lengths
+		var zip_border = new Array(
 			16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15);
-		/* objects (inflate) */
 
 		function zip_HuftList()
 		{
@@ -44062,60 +41634,51 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		function zip_HuftNode()
 		{
-			this.e = 0; // number of extra bits or operation
-			this.b = 0; // number of bits in this code or subcode
+			this.e = 0;
+			this.b = 0;
 
-			// union
-			this.n = 0; // literal, length base, or distance base
-			this.t = null; // (zip_HuftNode) pointer to next level of table
+			this.n = 0;
+			this.t = null;
 		}
 
-		function zip_HuftBuild(b,	// code lengths in bits (all assumed <= BMAX)
-			n,	// number of codes (assumed <= N_MAX)
-			s,	// number of simple-valued codes (0..s-1)
-			d,	// list of base values for non-simple codes
-			e,	// list of extra bits for non-simple codes
-			mm	// maximum lookup bits
+		function zip_HuftBuild(b,
+			n,
+			s,
+			d,
+			e,
+			mm
 			)
 		{
-			this.BMAX = 16;   // maximum bit length of any code
-			this.N_MAX = 288; // maximum number of codes in any set
-			this.status = 0;	// 0: success, 1: incomplete table, 2: bad input
-			this.root = null;	// (zip_HuftList) starting table
-			this.m = 0;		// maximum lookup bits, returns actual
+			this.BMAX = 16;
+			this.N_MAX = 288;
+			this.status = 0;
+			this.root = null;
+			this.m = 0;
 
-			/* Given a list of code lengths and a maximum table size, make a set of
-			 tables to decode that set of codes.	Return zero on success, one if
-			 the given code set is incomplete (the tables are still built in this
-			 case), two if the input is invalid (all zero length codes or an
-			 oversubscribed set of lengths), and three if not enough memory.
-			 The code with value 256 is special, and the tables are constructed
-			 so that no bits beyond that code are fetched when that code is
-			 decoded. */
 			{
-				var a;			// counter for codes of length k
-				var c = new Array(this.BMAX + 1);	// bit length count table
-				var el;			// length of EOB code (value 256)
-				var f;			// i repeats in table every f entries
-				var g;			// maximum code length
-				var h;			// table level
-				var i;			// counter, current code
-				var j;			// counter
-				var k;			// number of bits in current code
-				var lx = new Array(this.BMAX + 1);	// stack of bits per table
-				var p;			// pointer into c[], b[], or v[]
-				var pidx;		// index of p
-				var q;			// (zip_HuftNode) points to current table
-				var r = new zip_HuftNode(); // table entry for structure assignment
-				var u = new Array(this.BMAX); // zip_HuftNode[BMAX][]  table stack
-				var v = new Array(this.N_MAX); // values in order of bit length
+				var a;
+				var c = new Array(this.BMAX + 1);
+				var el;
+				var f;
+				var g;
+				var h;
+				var i;
+				var j;
+				var k;
+				var lx = new Array(this.BMAX + 1);
+				var p;
+				var pidx;
+				var q;
+				var r = new zip_HuftNode();
+				var u = new Array(this.BMAX);
+				var v = new Array(this.N_MAX);
 				var w;
-				var x = new Array(this.BMAX + 1);// bit offsets, then code stack
-				var xp;			// pointer into x or c
-				var y;			// number of dummy codes added
-				var z;			// number of entries in current table
+				var x = new Array(this.BMAX + 1);
+				var xp;
+				var y;
+				var z;
 				var o;
-				var tail;		// (zip_HuftList)
+				var tail;
 
 				tail = this.root = null;
 				for (i = 0; i < c.length; i++)
@@ -44129,42 +41692,39 @@ window['Runtime'] = (function Runtime(__can, __path){
 				for (i = 0; i < x.length; i++)
 					x[i] = 0;
 
-				// Generate counts for each bit length
-				el = n > 256 ? b[256] : this.BMAX; // set length of EOB code, if any
+				el = n > 256 ? b[256] : this.BMAX;
 				p = b;
 				pidx = 0;
 				i = n;
 				do {
-					c[p[pidx]]++;	// assume all entries <= BMAX
+					c[p[pidx]]++;
 					pidx++;
 				} while (--i > 0);
 				if (c[0] == n)
-				{	// null input--all zero length codes
+				{
 					this.root = null;
 					this.m = 0;
 					this.status = 0;
 					return;
 				}
 
-				// Find minimum and maximum length, bound *m by those
 				for (j = 1; j <= this.BMAX; j++)
 					if (c[j] != 0)
 						break;
-				k = j;			// minimum code length
+				k = j;
 				if (mm < j)
 					mm = j;
 				for (i = this.BMAX; i != 0; i--)
 					if (c[i] != 0)
 						break;
-				g = i;			// maximum code length
+				g = i;
 				if (mm > i)
 					mm = i;
 
-				// Adjust last length count to fill out codes, if needed
 				for (y = 1 << j; j < i; j++, y <<= 1)
 					if ((y -= c[j]) < 0)
 					{
-						this.status = 2;	// bad input: more codes than bits
+						this.status = 2;
 						this.m = mm;
 						return;
 					}
@@ -44176,15 +41736,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 				c[i] += y;
 
-				// Generate starting offsets into the value table for each length
 				x[1] = j = 0;
 				p = c;
 				pidx = 1;
 				xp = 2;
-				while (--i > 0)		// note that i == g from above
+				while (--i > 0)
 					x[xp++] = (j += p[pidx++]);
 
-				// Make a table of values in order of bit lengths
 				p = b;
 				pidx = 0;
 				i = 0;
@@ -44192,50 +41750,43 @@ window['Runtime'] = (function Runtime(__can, __path){
 					if ((j = p[pidx++]) != 0)
 						v[x[j]++] = i;
 				} while (++i < n);
-				n = x[g];			// set n to length of v
+				n = x[g];
 
-				// Generate the Huffman codes and for each, make the table entries
-				x[0] = i = 0;		// first Huffman code is zero
+				x[0] = i = 0;
 				p = v;
-				pidx = 0;		// grab values in bit order
-				h = -1;			// no tables yet--level -1
-				w = lx[0] = 0;		// no bits decoded yet
-				q = null;			// ditto
-				z = 0;			// ditto
+				pidx = 0;
+				h = -1;
+				w = lx[0] = 0;
+				q = null;
+				z = 0;
 
-				// go through the bit lengths (k already is bits in shortest code)
 				for (; k <= g; k++)
 				{
 					a = c[k];
 					while (a-- > 0)
 					{
-						// here i is the Huffman code of length k bits for value p[pidx]
-						// make tables up to required level
 						while (k > w + lx[1 + h])
 						{
-							w += lx[1 + h]; // add bits already decoded
+							w += lx[1 + h];
 							h++;
 
-							// compute minimum size table less than or equal to *m bits
-							z = (z = g - w) > mm ? mm : z; // upper limit
+							z = (z = g - w) > mm ? mm : z;
 							if ((f = 1 << (j = k - w)) > a + 1)
-							{ // try a k-w bit table
-								// too few codes for k-w bit table
-								f -= a + 1;	// deduct codes from patterns left
+							{
+								f -= a + 1;
 								xp = k;
 								while (++j < z)
-								{ // try smaller tables up to z bits
+								{
 									if ((f <<= 1) <= c[++xp])
-										break;	// enough codes to use up j bits
-									f -= c[xp];	// else deduct codes from patterns
+										break;
+									f -= c[xp];
 								}
 							}
 							if (w + j > el && w < el)
-								j = el - w;	// make EOB code end at table
-							z = 1 << j;	// table entries for j-bit table
-							lx[1 + h] = j; // set table size in stack
+								j = el - w;
+							z = 1 << j;
+							lx[1 + h] = j;
 
-							// allocate and link in new table
 							q = new Array(z);
 							for (o = 0; o < z; o++)
 							{
@@ -44248,15 +41799,14 @@ window['Runtime'] = (function Runtime(__can, __path){
 								tail = tail.next = new zip_HuftList();
 							tail.next = null;
 							tail.list = q;
-							u[h] = q;	// table starts after link
+							u[h] = q;
 
-							/* connect to last table, if there is one */
 							if (h > 0)
 							{
-								x[h] = i;		// save pattern for backing up
-								r.b = lx[h];	// bits to dump before this table
-								r.e = 16 + j;	// bits in this table
-								r.t = q;		// pointer to this table
+								x[h] = i;
+								r.b = lx[h];
+								r.e = 16 + j;
+								r.t = q;
 								j = (i & ((1 << w) - 1)) >> (w - lx[h]);
 								u[h - 1][j].e = r.e;
 								u[h - 1][j].b = r.b;
@@ -44265,22 +41815,20 @@ window['Runtime'] = (function Runtime(__can, __path){
 							}
 						}
 
-						// set up table entry in r
 						r.b = k - w;
 						if (pidx >= n)
-							r.e = 99;		// out of values--invalid code
+							r.e = 99;
 						else if (p[pidx] < s)
 						{
-							r.e = (p[pidx] < 256 ? 16 : 15); // 256 is end-of-block code
-							r.n = p[pidx++];	// simple code is just the value
+							r.e = (p[pidx] < 256 ? 16 : 15);
+							r.n = p[pidx++];
 						}
 						else
 						{
-							r.e = e[p[pidx] - s];	// non-simple--look up in lists
+							r.e = e[p[pidx] - s];
 							r.n = d[p[pidx++] - s];
 						}
 
-						// fill code-like entries with r //
 						f = 1 << (k - w);
 						for (j = i >> w; j < z; j += f)
 						{
@@ -44290,31 +41838,24 @@ window['Runtime'] = (function Runtime(__can, __path){
 							q[j].t = r.t;
 						}
 
-						// backwards increment the k-bit code i
 						for (j = 1 << (k - 1); (i & j) != 0; j >>= 1)
 							i ^= j;
 						i ^= j;
 
-						// backup over finished tables
 						while ((i & ((1 << w) - 1)) != x[h])
 						{
-							w -= lx[h];		// don't need to update q
+							w -= lx[h];
 							h--;
 						}
 					}
 				}
 
-				/* return actual size of base table */
 				this.m = lx[1];
 
-				/* Return true (1) if we were given an incomplete table */
 				this.status = ((y != 0 && g != 1) ? 1 : 0);
 			}
-			/* end of constructor */
 		}
 
-
-		/* routines (inflate) */
 
 		function zip_GET_BYTE()
 		{
@@ -44345,19 +41886,16 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		function zip_inflate_codes(buff, off, size)
 		{
-			/* inflate (decompress) the codes in a deflated (compressed) block.
-			 Return an error code or zero if it all goes ok. */
-			var e;		// table entry flag/number of extra bits
-			var t;		// (zip_HuftNode) pointer to table entry
+			var e;
+			var t;
 			var n;
 
 			if (size == 0)
 				return 0;
 
-			// inflate the coded data
 			n = 0;
 			for (; ;)
-			{			// do until end of block
+			{
 				zip_NEEDBITS(zip_bl);
 				t = zip_tl.list[zip_GETBITS(zip_bl)];
 				e = t.e;
@@ -44374,7 +41912,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				zip_DUMPBITS(t.b);
 
 				if (e == 16)
-				{		// then it's a literal
+				{
 					zip_wp &= zip_WSIZE - 1;
 					buff[off + n++] = zip_slide[zip_wp++] = t.n;
 					if (n == size)
@@ -44382,18 +41920,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 					continue;
 				}
 
-				// exit if end of block
 				if (e == 15)
 					break;
 
-				// it's an EOB or a length
-
-				// get length of block to copy
 				zip_NEEDBITS(e);
 				zip_copy_leng = t.n + zip_GETBITS(e);
 				zip_DUMPBITS(e);
 
-				// decode distance of block to copy
 				zip_NEEDBITS(zip_bd);
 				t = zip_td.list[zip_GETBITS(zip_bd)];
 				e = t.e;
@@ -44413,7 +41946,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				zip_copy_dist = zip_wp - t.n - zip_GETBITS(e);
 				zip_DUMPBITS(e);
 
-				// do the copy
 				while (zip_copy_leng > 0 && n < size)
 				{
 					zip_copy_leng--;
@@ -44427,29 +41959,25 @@ window['Runtime'] = (function Runtime(__can, __path){
 					return size;
 			}
 
-			zip_method = -1; // done
+			zip_method = -1;
 			return n;
 		}
 
 		function zip_inflate_stored(buff, off, size)
 		{
-			/* "decompress" an inflated type 0 (stored) block. */
 			var n;
 
-			// go to byte boundary
 			n = zip_bit_len & 7;
 			zip_DUMPBITS(n);
 
-			// get the length and its complement
 			zip_NEEDBITS(16);
 			n = zip_GETBITS(16);
 			zip_DUMPBITS(16);
 			zip_NEEDBITS(16);
 			if (n != ((~zip_bit_buf) & 0xffff))
-				return -1;			// error in compressed data
+				return -1;
 			zip_DUMPBITS(16);
 
-			// read and output the compressed data
 			zip_copy_leng = n;
 
 			n = 0;
@@ -44464,31 +41992,26 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 
 			if (zip_copy_leng == 0)
-				zip_method = -1; // done
+				zip_method = -1;
 			return n;
 		}
 
 		function zip_inflate_fixed(buff, off, size)
 		{
-			/* decompress an inflated type 1 (fixed Huffman codes) block.  We should
-			 either replace this with a custom decoder, or at least precompute the
-			 Huffman tables. */
 
-			// if first time, set up tables for fixed blocks
 			if (zip_fixed_tl == null)
 			{
-				var i;			// temporary variable
-				var l = new Array(288);	// length list for huft_build
-				var h;	// zip_HuftBuild
+				var i;
+				var l = new Array(288);
+				var h;
 
-				// literal table
 				for (i = 0; i < 144; i++)
 					l[i] = 8;
 				for (; i < 256; i++)
 					l[i] = 9;
 				for (; i < 280; i++)
 					l[i] = 7;
-				for (; i < 288; i++)	// make a complete, but wrong code set
+				for (; i < 288; i++)
 					l[i] = 8;
 				zip_fixed_bl = 7;
 
@@ -44502,8 +42025,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				zip_fixed_tl = h.root;
 				zip_fixed_bl = h.m;
 
-				// distance table
-				for (i = 0; i < 30; i++)	// make an incomplete code set
+				for (i = 0; i < 30; i++)
 					l[i] = 5;
 				zip_fixed_bd = 5;
 
@@ -44527,35 +42049,32 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		function zip_inflate_dynamic(buff, off, size)
 		{
-			// decompress an inflated type 2 (dynamic Huffman codes) block.
-			var i;		// temporary variables
+			var i;
 			var j;
-			var l;		// last length
-			var n;		// number of lengths to get
-			var t;		// (zip_HuftNode) literal/length code table
-			var nb;		// number of bit length codes
-			var nl;		// number of literal/length codes
-			var nd;		// number of distance codes
-			var ll = new Array(286 + 30); // literal/length and distance code lengths
-			var h;		// (zip_HuftBuild)
+			var l;
+			var n;
+			var t;
+			var nb;
+			var nl;
+			var nd;
+			var ll = new Array(286 + 30);
+			var h;
 
 			for (i = 0; i < ll.length; i++)
 				ll[i] = 0;
 
-			// read in table lengths
 			zip_NEEDBITS(5);
-			nl = 257 + zip_GETBITS(5);	// number of literal/length codes
+			nl = 257 + zip_GETBITS(5);
 			zip_DUMPBITS(5);
 			zip_NEEDBITS(5);
-			nd = 1 + zip_GETBITS(5);	// number of distance codes
+			nd = 1 + zip_GETBITS(5);
 			zip_DUMPBITS(5);
 			zip_NEEDBITS(4);
-			nb = 4 + zip_GETBITS(4);	// number of bit length codes
+			nb = 4 + zip_GETBITS(4);
 			zip_DUMPBITS(4);
 			if (nl > 286 || nd > 30)
-				return -1;		// bad lengths
+				return -1;
 
-			// read in bit-length-code lengths
 			for (j = 0; j < nb; j++)
 			{
 				zip_NEEDBITS(3);
@@ -44565,16 +42084,14 @@ window['Runtime'] = (function Runtime(__can, __path){
 			for (; j < 19; j++)
 				ll[zip_border[j]] = 0;
 
-			// build decoding table for trees--single level, 7 bit lookup
 			zip_bl = 7;
 			h = new zip_HuftBuild(ll, 19, 19, null, null, zip_bl);
 			if (h.status != 0)
-				return -1;	// incomplete code set
+				return -1;
 
 			zip_tl = h.root;
 			zip_bl = h.m;
 
-			// read in literal and distance code lengths
 			n = nl + nd;
 			i = l = 0;
 			while (i < n)
@@ -44584,10 +42101,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 				j = t.b;
 				zip_DUMPBITS(j);
 				j = t.n;
-				if (j < 16)		// length of code in bits (0..15)
-					ll[i++] = l = j;	// save last length in l
+				if (j < 16)
+					ll[i++] = l = j;
 				else if (j == 16)
-				{	// repeat last length 3 to 6 times
+				{
 					zip_NEEDBITS(2);
 					j = 3 + zip_GETBITS(2);
 					zip_DUMPBITS(2);
@@ -44597,7 +42114,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 						ll[i++] = l;
 				}
 				else if (j == 17)
-				{	// 3 to 10 zero length codes
+				{
 					zip_NEEDBITS(3);
 					j = 3 + zip_GETBITS(3);
 					zip_DUMPBITS(3);
@@ -44608,7 +42125,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 					l = 0;
 				}
 				else
-				{		// j == 18: 11 to 138 zero length codes
+				{
 					zip_NEEDBITS(7);
 					j = 11 + zip_GETBITS(7);
 					zip_DUMPBITS(7);
@@ -44620,16 +42137,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 			}
 
-			// build the decoding tables for literal/length and distance codes
 			zip_bl = zip_lbits;
 			h = new zip_HuftBuild(ll, nl, 257, zip_cplens, zip_cplext, zip_bl);
-			if (zip_bl == 0)	// no literals or lengths
+			if (zip_bl == 0)
 				h.status = 1;
 			if (h.status != 0)
 			{
 				if (h.status == 1)
-					;// **incomplete literal tree**
-				return -1;		// incomplete code set
+					;
+				return -1;
 			}
 			zip_tl = h.root;
 			zip_bl = h.m;
@@ -44642,19 +42158,17 @@ window['Runtime'] = (function Runtime(__can, __path){
 			zip_bd = h.m;
 
 			if (zip_bd == 0 && nl > 257)
-			{   // lengths but no distances
-				// **incomplete distance tree**
+			{
 				return -1;
 			}
 
 			if (h.status == 1)
 			{
-				;// **incomplete distance tree**
+				;
 			}
 			if (h.status != 0)
 				return -1;
 
-			// decompress until an end-of-block code
 			return zip_inflate_codes(buff, off, size);
 		}
 
@@ -44675,7 +42189,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		function zip_inflate_internal(buff, off, size)
 		{
-			// decompress an inflated entry
 			var n, i;
 
 			n = 0;
@@ -44688,7 +42201,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				{
 					if (zip_method != zip_STORED_BLOCK)
 					{
-						// STATIC_TREES or DYN_TREES
 						while (zip_copy_leng > 0 && n < size)
 						{
 							zip_copy_leng--;
@@ -44709,7 +42221,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 							zip_DUMPBITS(8);
 						}
 						if (zip_copy_leng == 0)
-							zip_method = -1; // done
+							zip_method = -1;
 					}
 					if (n == size)
 						return n;
@@ -44720,13 +42232,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 					if (zip_eof)
 						break;
 
-					// read in last block bit
 					zip_NEEDBITS(1);
 					if (zip_GETBITS(1) != 0)
 						zip_eof = true;
 					zip_DUMPBITS(1);
 
-					// read in block type
 					zip_NEEDBITS(2);
 					zip_method = zip_GETBITS(2);
 					zip_DUMPBITS(2);
@@ -44736,25 +42246,25 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				switch (zip_method)
 				{
-					case 0: // zip_STORED_BLOCK
+					case 0:
 						i = zip_inflate_stored(buff, off + n, size - n);
 						break;
 
-					case 1: // zip_STATIC_TREES
+					case 1:
 						if (zip_tl != null)
 							i = zip_inflate_codes(buff, off + n, size - n);
 						else
 							i = zip_inflate_fixed(buff, off + n, size - n);
 						break;
 
-					case 2: // zip_DYN_TREES
+					case 2:
 						if (zip_tl != null)
 							i = zip_inflate_codes(buff, off + n, size - n);
 						else
 							i = zip_inflate_dynamic(buff, off + n, size - n);
 						break;
 
-					default: // error
+					default:
 						i = -1;
 						break;
 				}
@@ -44786,15 +42296,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 				for (j = 0; j < i; j++)
 					out += String.fromCharCode(buff[j]);
 			}
-			zip_inflate_data = null; // G.C.
+			zip_inflate_data = null;
 			return out;
 		}
 
-		//
-		// end of the script of Masanao Izumo.
-		//
-
-		// we add the compression method for JSZip
 		if (!JSZip.compressions["DEFLATE"])
 		{
 			JSZip.compressions["DEFLATE"] = {
@@ -44809,29 +42314,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 	})();
 
-	// enforcing Stuk's coding style
-	// vim: set shiftwidth=3 softtabstop=3:
-	/**
-
-	 JSZip - A Javascript class for generating and reading zip files
-	 <http://stuartk.com/jszip>
-
-	 (c) 2011 David Duponchel <d.duponchel@gmail.com>
-	 Dual licenced under the MIT license or GPLv3. See LICENSE.markdown.
-
-	 **/
-	/*global JSZip,JSZipBase64 */
 	(function ()
 	{
 
 		var MAX_VALUE_16BITS = 65535;
-		var MAX_VALUE_32BITS = -1; // well, "\xFF\xFF\xFF\xFF\xFF\xFF\xFF\xFF" is parsed as -1
+		var MAX_VALUE_32BITS = -1;
 
-		/**
-		 * Prettify a string read as binary.
-		 * @param {string} str the string to prettify.
-		 * @return {string} a pretty string.
-		 */
 		var pretty = function (str)
 		{
 			var res = '', code, i;
@@ -44843,11 +42331,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return res;
 		};
 
-		/**
-		 * Find a compression registered in JSZip.
-		 * @param {string} compressionMethod the method magic to find.
-		 * @return {Object|null} the JSZip compression object, null if none found.
-		 */
 		var findCompression = function (compressionMethod)
 		{
 			for (var method in JSZip.compressions)
@@ -44864,14 +42347,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return null;
 		};
 
-		// class StreamReader {{{
-		/**
-		 * Read bytes from a stream.
-		 * Developer tip : when debugging, a watch on pretty(this.reader.stream.slice(this.reader.index))
-		 * is very useful :)
-		 * @constructor
-		 * @param {String|ArrayBuffer|Uint8Array} stream the stream to read.
-		 */
 		function StreamReader(stream)
 		{
 			this.stream = "";
@@ -44892,20 +42367,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 
 		StreamReader.prototype = {
-			/**
-			 * Check that the offset will not go too far.
-			 * @param {string} offset the additional offset to check.
-			 * @throws {Error} an Error if the offset is out of bounds.
-			 */
 			checkOffset: function (offset)
 			{
 				this.checkIndex(this.index + offset);
 			},
-			/**
-			 * Check that the specifed index will not be too far.
-			 * @param {string} newIndex the index to check.
-			 * @throws {Error} an Error if the index is out of bounds.
-			 */
 			checkIndex:  function (newIndex)
 			{
 				if (this.stream.length < newIndex || newIndex < 0)
@@ -44915,39 +42380,19 @@ window['Runtime'] = (function Runtime(__can, __path){
 						(newIndex) + "). Corrupted zip ?");
 				}
 			},
-			/**
-			 * Change the index.
-			 * @param {number} newIndex The new index.
-			 * @throws {Error} if the new index is out of the stream.
-			 */
 			setIndex:    function (newIndex)
 			{
 				this.checkIndex(newIndex);
 				this.index = newIndex;
 			},
-			/**
-			 * Skip the next n bytes.
-			 * @param {number} n the number of bytes to skip.
-			 * @throws {Error} if the new index is out of the stream.
-			 */
 			skip:        function (n)
 			{
 				this.setIndex(this.index + n);
 			},
-			/**
-			 * Get the byte at the specified index.
-			 * @param {number} i the index to use.
-			 * @return {number} a byte.
-			 */
 			byteAt:      function (i)
 			{
 				return this.stream.charCodeAt(i);
 			},
-			/**
-			 * Get the next number with a given byte size.
-			 * @param {number} size the number of bytes to read.
-			 * @return {number} the corresponding number.
-			 */
 			readInt:     function (size)
 			{
 				var result = 0, i;
@@ -44959,44 +42404,26 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.index += size;
 				return result;
 			},
-			/**
-			 * Get the next string with a given byte size.
-			 * @param {number} size the number of bytes to read.
-			 * @return {string} the corresponding string.
-			 */
 			readString:  function (size)
 			{
 				this.checkOffset(size);
-				// this will work because the constructor applied the "& 0xff" mask.
 				var result = this.stream.slice(this.index, this.index + size);
 				this.index += size;
 				return result;
 			},
-			/**
-			 * Get the next date.
-			 * @return {Date} the date.
-			 */
 			readDate:    function ()
 			{
 				var dostime = this.readInt(4);
 				return new Date(
-					((dostime >> 25) & 0x7f) + 1980, // year
-					((dostime >> 21) & 0x0f) - 1, // month
-					(dostime >> 16) & 0x1f, // day
-					(dostime >> 11) & 0x1f, // hour
-					(dostime >> 5) & 0x3f, // minute
-					(dostime & 0x1f) << 1); // second
+					((dostime >> 25) & 0x7f) + 1980,
+					((dostime >> 21) & 0x0f) - 1,
+					(dostime >> 16) & 0x1f,
+					(dostime >> 11) & 0x1f,
+					(dostime >> 5) & 0x3f,
+					(dostime & 0x1f) << 1);
 			}
 		};
-		// }}} end of StreamReader
 
-		// class ZipEntry {{{
-		/**
-		 * An entry in the zip file.
-		 * @constructor
-		 * @param {Object} options Options of the current file.
-		 * @param {Object} loadOptions Options for loading the stream.
-		 */
 		function ZipEntry(options, loadOptions)
 		{
 			this.options = options;
@@ -45004,51 +42431,21 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 
 		ZipEntry.prototype = {
-			/**
-			 * say if the file is encrypted.
-			 * @return {boolean} true if the file is encrypted, false otherwise.
-			 */
 			isEncrypted:   function ()
 			{
-				// bit 1 is set
 				return (this.bitFlag & 0x0001) === 0x0001;
 			},
-			/**
-			 * say if the file has utf-8 filename/comment.
-			 * @return {boolean} true if the filename/comment is in utf-8, false otherwise.
-			 */
 			useUTF8:       function ()
 			{
-				// bit 11 is set
 				return (this.bitFlag & 0x0800) === 0x0800;
 			},
-			/**
-			 * Read the local part of a zip file and add the info in this object.
-			 * @param {StreamReader} reader the reader to use.
-			 */
 			readLocalPart: function (reader)
 			{
 				var compression, localExtraFieldsLength;
 
-				// we already know everything from the central dir !
-				// If the central dir data are false, we are doomed.
-				// On the bright side, the local part is scary  : zip64, data descriptors, both, etc.
-				// The less data we get here, the more reliable this should be.
-				// Let's skip the whole header and dash to the data !
 				reader.skip(22);
-				// in some zip created on windows, the filename stored in the central dir contains \ instead of /.
-				// Strangely, the filename here is OK.
-				// I would love to treat these zip files as corrupted (see http://www.info-zip.org/FAQ.html#backslashes
-				// or APPNOTE#4.4.17.1, "All slashes MUST be forward slashes '/'") but there are a lot of bad zip generators...
-				// Search "unzip mismatching "local" filename continuing with "central" filename version" on
-				// the internet.
-				//
-				// I think I see the logic here : the central directory is used to display
-				// content and the local directory is used to extract the files. Mixing / and \
-				// may be used to display \ to windows users and use / when extracting the files.
-				// Unfortunately, this lead also to some issues : http://seclists.org/fulldisclosure/2009/Sep/394
 				this.fileNameLength = reader.readInt(2);
-				localExtraFieldsLength = reader.readInt(2); // can't be sure this will be the same as the central dir
+				localExtraFieldsLength = reader.readInt(2);
 				this.fileName = reader.readString(this.fileNameLength);
 				reader.skip(localExtraFieldsLength);
 
@@ -45061,7 +42458,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				compression = findCompression(this.compressionMethod);
 				if (compression === null)
-				{ // no compression found
+				{
 					throw new Error("Corrupted zip : compression " + pretty(this.compressionMethod) +
 						" unknown (inner file : " + this.fileName + ")");
 				}
@@ -45078,10 +42475,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 			},
 
-			/**
-			 * Read the central part of a zip file and add the info in this object.
-			 * @param {StreamReader} reader the reader to use.
-			 */
 			readCentralPart:      function (reader)
 			{
 				this.versionMadeBy = reader.readString(2);
@@ -45110,13 +42503,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.parseZIP64ExtraField(reader);
 				this.fileComment = reader.readString(this.fileCommentLength);
 
-				// warning, this is true only for zip with madeBy == DOS (plateform dependent feature)
 				this.dir = this.externalFileAttributes & 0x00000010 ? true : false;
 			},
-			/**
-			 * Parse the ZIP64 extra field and merge the info in the current ZipEntry.
-			 * @param {StreamReader} reader the reader to use.
-			 */
 			parseZIP64ExtraField: function (reader)
 			{
 
@@ -45125,11 +42513,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 					return;
 				}
 
-				// should be something, preparing the extra reader
 				var extraReader = new StreamReader(this.extraFields[0x0001].value);
 
-				// I really hope that these 64bits integer can fit in 32 bits integer, because js
-				// won't let us have more.
 				if (this.uncompressedSize === MAX_VALUE_32BITS)
 				{
 					this.uncompressedSize = extraReader.readInt(8);
@@ -45147,10 +42532,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					this.diskNumberStart = extraReader.readInt(4);
 				}
 			},
-			/**
-			 * Read the central part of a zip file and add the info in this object.
-			 * @param {StreamReader} reader the reader to use.
-			 */
 			readExtraFields:      function (reader)
 			{
 				var start = reader.index,
@@ -45173,9 +42554,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					};
 				}
 			},
-			/**
-			 * Apply an UTF8 transformation if needed.
-			 */
 			handleUTF8:           function ()
 			{
 				if (this.useUTF8())
@@ -45185,15 +42563,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 			}
 		};
-		// }}} end of ZipEntry
 
-		//  class ZipEntries {{{
-		/**
-		 * All the entries in the zip file.
-		 * @constructor
-		 * @param {String|ArrayBuffer|Uint8Array} data the binary stream to load.
-		 * @param {Object} loadOptions Options for loading the stream.
-		 */
 		function ZipEntries(data, loadOptions)
 		{
 			this.files = [];
@@ -45205,11 +42575,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 
 		ZipEntries.prototype = {
-			/**
-			 * Check that the reader is on the speficied signature.
-			 * @param {string} expectedSignature the expected signature.
-			 * @throws {Error} if it is an other signature.
-			 */
 			checkSignature:                    function (expectedSignature)
 			{
 				var signature = this.reader.readString(4);
@@ -45219,9 +42584,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 						"(" + pretty(signature) + ", expected " + pretty(expectedSignature) + ")");
 				}
 			},
-			/**
-			 * Read the end of the central directory.
-			 */
 			readBlockEndOfCentral:             function ()
 			{
 				this.diskNumber = this.reader.readInt(2);
@@ -45234,12 +42596,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.zipCommentLength = this.reader.readInt(2);
 				this.zipComment = this.reader.readString(this.zipCommentLength);
 			},
-			/**
-			 * Read the end of the Zip 64 central directory.
-			 * Not merged with the method readEndOfCentral :
-			 * The end of central can coexist with its Zip64 brother,
-			 * I don't want to read the wrong number of bytes !
-			 */
 			readBlockZip64EndOfCentral:        function ()
 			{
 				this.zip64EndOfCentralSize = this.reader.readInt(8);
@@ -45270,9 +42626,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					};
 				}
 			},
-			/**
-			 * Read the end of the Zip 64 central directory locator.
-			 */
 			readBlockZip64EndOfCentralLocator: function ()
 			{
 				this.diskWithZip64CentralDirStart = this.reader.readInt(4);
@@ -45283,9 +42636,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					throw new Error("Multi-volumes zip are not supported");
 				}
 			},
-			/**
-			 * Read the local files, based on the offset read in the central part.
-			 */
 			readLocalFiles:                    function ()
 			{
 				var i, file;
@@ -45298,9 +42648,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					file.handleUTF8();
 				}
 			},
-			/**
-			 * Read the central directory.
-			 */
 			readCentralDir:                    function ()
 			{
 				var file;
@@ -45315,9 +42662,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					this.files.push(file);
 				}
 			},
-			/**
-			 * Read the end of central directory.
-			 */
 			readEndOfCentral:                  function ()
 			{
 				var offset = this.reader.stream.lastIndexOf(JSZip.signature.CENTRAL_DIRECTORY_END);
@@ -45330,16 +42674,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.readBlockEndOfCentral();
 
 
-				/* extract from the zip spec :
-				 4)  If one of the fields in the end of central directory
-				 record is too small to hold required data, the field
-				 should be set to -1 (0xFFFF or 0xFFFFFFFF) and the
-				 ZIP64 format record should be created.
-				 5)  The end of central directory record and the
-				 Zip64 end of central directory locator record must
-				 reside on the same disk when splitting or spanning
-				 an archive.
-				 */
 				if (this.diskNumber === MAX_VALUE_16BITS
 					|| this.diskWithCentralDirStart === MAX_VALUE_16BITS
 					|| this.centralDirRecordsOnThisDisk === MAX_VALUE_16BITS
@@ -45350,16 +42684,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				{
 					this.zip64 = true;
 
-					/*
-					 Warning : the zip64 extension is supported, but ONLY if the 64bits integer read from
-					 the zip file can fit into a 32bits integer. This cannot be solved : Javascript represents
-					 all numbers as 64-bit double precision IEEE 754 floating point numbers.
-					 So, we have 53bits for integers and bitwise operations treat everything as 32bits.
-					 see https://developer.mozilla.org/en-US/docs/JavaScript/Reference/Operators/Bitwise_Operators
-					 and http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-262.pdf section 8.5
-					 */
-
-					// should look for a zip64 EOCD locator
 					offset = this.reader.stream.lastIndexOf(JSZip.signature.ZIP64_CENTRAL_DIRECTORY_LOCATOR);
 					if (offset === -1)
 					{
@@ -45369,16 +42693,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 					this.checkSignature(JSZip.signature.ZIP64_CENTRAL_DIRECTORY_LOCATOR);
 					this.readBlockZip64EndOfCentralLocator();
 
-					// now the zip64 EOCD record
 					this.reader.setIndex(this.relativeOffsetEndOfZip64CentralDir);
 					this.checkSignature(JSZip.signature.ZIP64_CENTRAL_DIRECTORY_END);
 					this.readBlockZip64EndOfCentral();
 				}
 			},
-			/**
-			 * Read a zip file and create ZipEntries.
-			 * @param {String|ArrayBuffer|Uint8Array} data the binary string representing a zip file.
-			 */
 			load:                              function (data)
 			{
 				this.reader = new StreamReader(data);
@@ -45388,15 +42707,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.readLocalFiles();
 			}
 		};
-		// }}} end of ZipEntries
 
-		/**
-		 * Implementation of the load method of JSZip.
-		 * It uses the above classes to decode a zip file, and load every files.
-		 * @param {String|ArrayBuffer|Uint8Array} data the data to load.
-		 * @param {Object} options Options for loading the stream.
-		 *  options.base64 : is the stream in base64 ? default : false
-		 */
 		JSZip.prototype.load = function (data, options)
 		{
 			var files, zipEntries, i, input;
@@ -45423,26 +42734,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		};
 
 	}());
-	// enforcing Stuk's coding style
-	// vim: set shiftwidth=3 softtabstop=3 foldmethod=marker:
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 	var scripts = document.getElementsByTagName("script");
 	var path = scripts[scripts.length - 1].src;
 	document.srcPath = path.substring(0, path.lastIndexOf("/") + 1);
@@ -45466,24 +42757,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	__scope.ua = 'updateApplication';
 	__scope[window.ua] = updateApplication;
 
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 	function Sprite()
 	{
 		this.x = 0;
@@ -45600,8 +42873,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CColMask object
-	// ------------------------------------------------------------
 	CColMask.CM_TEST_OBSTACLE = 0;
 	CColMask.CM_TEST_PLATFORM = 1;
 	CColMask.CM_OBSTACLE = 0x0001;
@@ -45613,8 +42884,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	{
 	}
 
-	// CMask object
-	// ----------------------------------------------------------------
 	CMask.SCMF_FULL = 0x0000;
 	CMask.SCMF_PLATFORM = 0x0001;
 	CMask.GCMF_OBSTACLE = 0x0000;
@@ -45957,7 +43226,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				{
 					var bd = 0;
 
-					// 1
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -45973,7 +43241,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 2
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -45989,7 +43256,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 3
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -46005,7 +43271,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 4
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -46021,7 +43286,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 5
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -46037,7 +43301,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 6
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -46053,7 +43316,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 7
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -46069,7 +43331,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 8
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -46085,7 +43346,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 9
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -46101,7 +43361,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 10
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -46117,7 +43376,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 11
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -46133,7 +43391,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 12
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -46149,7 +43406,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 13
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -46165,7 +43421,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 14
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -46181,7 +43436,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 15
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -46197,7 +43451,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					txs += ncosa;
 					tys += nsina;
 
-					// 16
 					if (txs >= 0 && txs < cxs)
 					{
 						if (tys >= 0 && tys < cys)
@@ -46292,8 +43545,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				y1Right += pRight.height - yBaseRight;
 				startYRight = pRight.height - yBaseRight;
 			}
-			//        syLeft = pLeft.height - yBaseLeft;
-			//        syRight = pRight.height - yBaseRight;
 
 			if (x1Left >= x1Right + pRight.width || x1Left + pLeft.width <= x1Right)
 			{
@@ -46337,7 +43588,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					case 1:
 						for (y = 0; y < countY; y++)
 						{
-							// Premier mot
 							leftX = pLeft.mask[offsetYLeft + offsetX] << shiftX;
 							if ((leftX & pRight.mask[offsetYRight]) != 0)
 							{
@@ -46360,7 +43610,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					case 2:
 						for (y = 0; y < countY; y++)
 						{
-							// Premier mot
 							leftX = pLeft.mask[offsetYLeft + offsetX] << shiftX;
 							if ((leftX & pRight.mask[offsetYRight]) != 0)
 							{
@@ -46373,7 +43622,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 								return true;
 							}
 
-							// Milieu
 							if ((middleX & pRight.mask[offsetYRight + 1]) != 0)
 							{
 								return true;
@@ -46395,7 +43643,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					default:
 						for (y = 0; y < countY; y++)
 						{
-							// Premier mot
 							leftX = pLeft.mask[offsetYLeft + offsetX] << shiftX;
 							if ((leftX & pRight.mask[offsetYRight]) != 0)
 							{
@@ -46411,7 +43658,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 									return true;
 								}
 
-								// Milieu
 								if ((middleX & pRight.mask[offsetYRight + x + 1]) != 0)
 								{
 									return true;
@@ -46561,94 +43807,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 			return false;
 		},
-		/*
-		 testRect:function(yBase1, xx, yy, w, h)
-		 {
-		 var x1 = xx;
-		 if (x1 < 0)
-		 {
-		 w += x1;
-		 x1 = 0;
-		 }
-		 var y1 = yy;
-		 if (yBase1 != 0 && y1 >= 0)
-		 {
-		 y1 = yBase1 + y1;
-		 h = height - y1;
-		 }
-		 if (y1 < 0)
-		 {
-		 h += y1;
-		 y1 = 0;
-		 }
-		 var x2 = x1 + w;
-		 if (x2 > this.width)
-		 {
-		 x2 = this.width;
-		 }
-		 var y2 = y1 + h;
-		 if (y2 > this.height)
-		 {
-		 y2 = this.height;
-		 }
-
-		 var offset = (y1) * this.lineWidth;
-		 var yCount = y2 - y1;
-		 var xCount = Math.floor((x2 - x1) / 16) + 1;
-		 var xOffset = Math.floor(x1 / 16);
-		 var x, y;
-
-		 var m;
-		 var yOffset;
-		 for (y = 0; y < yCount; y++)
-		 {
-		 yOffset = y * this.lineWidth + offset;
-
-		 switch (xCount)
-		 {
-		 case 1:
-		 m = (CMask.lMask[x1 & 15] & rMask[(x2 - 1) & 15]);
-		 if ((this.mask[yOffset + xOffset] & m) != 0)
-		 {
-		 return true;
-		 }
-		 break;
-		 case 2:
-		 m = CMask.lMask[x1 & 15];
-		 if ((this.mask[yOffset + xOffset] & m) != 0)
-		 {
-		 return true;
-		 }
-		 m = CMask.rMask[(x2 - 1) & 15];
-		 if ((mask[yOffset + xOffset + 1] & m) != 0)
-		 {
-		 return true;
-		 }
-		 break;
-		 default:
-		 m = CMask.lMask[x1 & 15];
-		 if ((this.mask[yOffset + xOffset] & m) != 0)
-		 {
-		 return true;
-		 }
-		 for (x = 1; x < xCount - 1; x++)
-		 {
-		 if (this.mask[yOffset + xOffset + 1] != 0)
-		 {
-		 return true;
-		 }
-		 }
-		 m = CMask.rMask[(x2 - 1) & 15];
-		 if ((this.mask[yOffset + xOffset + x] & m) != 0)
-		 {
-		 return true;
-		 }
-		 break;
-		 }
-		 }
-		 return false;
-		 },
-		 */
 		testPoint: function (x1Mask, y1Mask, x1, y1)
 		{
 			var xx = Math.floor(x1 - x1Mask);
@@ -46668,8 +43826,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return false;
 		},
 
-	    // Test a point in the mask
-		// DeltaX/Y = screen coordinates relative to the mask's hot spot
 		testPointEx: function (deltaX, deltaY, angle, xScale, yScale)
 		{
 		    var xx = Math.floor(deltaX);
@@ -46677,10 +43833,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 		    var xo = xx;
 		    var yo = yy;
 
-		    // Convert screen coordinates to mask coordinates
 		    if (angle == 0)
 		    {
-		        // Scaling?
 		        if ( xScale != 1.0 || yScale != 1.0 )
 		        {
 		            xo = Math.floor(xo / xScale);
@@ -46692,7 +43846,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        }
 		    else
 		    {
-		        // Rotate position
 		        var alpha = angle * 3.141592653589 / 180.0;
 		        var cosa = Math.cos(alpha);
 		        var sina = Math.sin(alpha);
@@ -46700,19 +43853,16 @@ window['Runtime'] = (function Runtime(__can, __path){
 		        xo = xx * cosa - yy * sina;
 		        yo = yy * cosa + xx * sina;
 
-		        // Scaling?
 		        if ( xScale != 1.0 || yScale != 1.0 )
 		        {
 		            xo /= xScale;
 		            yo /= yScale;
 		        }
 
-		        // Get position relative to top-left corner of rectangle
 		        xo += this.xSpot;
 		        yo += this.ySpot;
 		    }
 
-	        // Test pixel at mask coordinates
 		    xx = Math.floor(xo);
 		    yy = Math.floor(yo);
 		    if (xx < 0 || xx >= this.width || yy < 0 || yy >= this.height) {
@@ -46730,8 +43880,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 	}
 
-	// CRotatedMask object
-	// -----------------------------------------------------------------------
 	function CRotatedMask()
 	{
 		this.mask = null;
@@ -46741,8 +43889,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		this.tick = 0;
 	}
 
-	// CRSpr object
-	// -----------------------------------------------------------------------
 	CRSpr.RSFLAG_HIDDEN = 0x0001;
 	CRSpr.RSFLAG_INACTIVE = 0x0002;
 	CRSpr.RSFLAG_SLEEPING = 0x0004;
@@ -46897,7 +44043,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 					return;
 				if ((this.hoPtr.hoOEFlags & CObjectCommon.OEFLAG_NEVERSLEEP) != 0)
 				{
-				    // Build 285.1: handle "Destroy if too far" even if "Inactivate if too far" is set to No
 				    if ((this.hoPtr.hoOEFlags & CObjectCommon.OEFLAG_NEVERKILL) == 0 && (rhPtr.rhApp.dwOptions & CRunApp.AH2OPT_DESTROYIFNOINACTIVATE) != 0 )
 				    {
 				        x1 = this.hoPtr.hoX - this.hoPtr.hoImgXSpot;
@@ -46971,7 +44116,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			this.hoPtr.hoFlags &= ~(CObject.HOF_FADEIN | CObject.HOF_FADEOUT);
 
-			// Un fade?
 			if (bFadeOut == false)
 			{
 				if (!this.hoPtr.hoCommon.ocFadeIn)
@@ -46989,7 +44133,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.hoPtr.hoFlags |= CObject.HOF_FADEOUT;
 			}
 
-			// Demarre le fade
 			this.rsTrans = this.hoPtr.hoAdRunHeader.rhApp.getTransitionManager().startObjectFade(this.hoPtr, bFadeOut);
 			if (!this.rsTrans)
 			{
@@ -47110,26 +44253,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 
 	}
-	// CDefStrings object
-	// --------------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 
 	function CDefStrings()
 	{
@@ -47150,8 +44273,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CDefValues object
-	// --------------------------------------------------------------
 	function CDefValues()
 	{
 		this.nValues = 0;
@@ -47174,8 +44295,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    }
 	}
 
-	// CRVal object
-	// --------------------------------------------------------------
 	CRVal.VALUES_NUMBEROF_ALTERABLE_DEFAULT = 26;
 	CRVal.STRINGS_NUMBEROF_ALTERABLE_DEFAULT = 10;
 	function CRVal()
@@ -47270,26 +44389,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	}
 
 
-	// CEXTLOADER extension loading
-	//----------------------------------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
 	CExtLoader.KPX_BASE = 32;
 	function CExtLoader(a)
 	{
@@ -47314,11 +44413,9 @@ window['Runtime'] = (function Runtime(__can, __path){
 	            }
 
 	            var e;
-	            // START_ADDEXT
 	            e = new CExtLoad();
 	            e.handle = 0;
 	            this.addExt(e);
-	            // INCLUDE_ADDEXT
 	        }
 	    },
 
@@ -47353,11 +44450,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	//----------------------------------------------------------------------------------
-	//
-	// CEXTLOADER: Chargement des extensions
-	//
-	//----------------------------------------------------------------------------------
 	function CExtLoad()
 	{
 		this.handle = 0;
@@ -47369,29 +44461,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    loadRunObject: function ()
 		{
 	        switch (this.handle) {
-	            // START_NEWEXT
 	        case 0:
 	        return new CRungstorex();
-	            // INCLUDE_NEWEXT
 	        }
 
 
 			return null;
-	        /*
-			 if (document.debug==undefined)
-			 {
-			 var type = CExtLoad.types[this.name];
-			 if (type)
-			 return new type;
-			 }
-			 else
-			 return new window['CRun' + this.name];
-			 */
 	    }
 	}
 
-	// CRUNEXTENSION Object
-	//----------------------------------------------------------------------------------
 	CRunExtension.REFLAG_DISPLAY = 1;
 	CRunExtension.REFLAG_ONESHOT = 2;
 	function CRunExtension()
@@ -47490,8 +44568,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CEXPEXTENSION : expressions extension
-	// -----------------------------------------------------------------------------
 	function CExpExtension()
 	{
 	}
@@ -47505,14 +44581,11 @@ window['Runtime'] = (function Runtime(__can, __path){
 				rhPtr.rh4Results[rhPtr.rh4PosPile] = 0;
 				return;
 			}
-			var exp = (this.code >> 16) - CEventProgram.EVENTS_EXTBASE;				// Vire le type
+			var exp = (this.code >> 16) - CEventProgram.EVENTS_EXTBASE;
 			rhPtr.currentPtr = this;
 			rhPtr.rh4Results[rhPtr.rh4PosPile] = pHo.expression(exp);
 		}
 	}
-
-	// CACTEXTENSION : actions extension
-	// -----------------------------------------------------------------------------
 
 	function CActExtension()
 	{
@@ -47699,8 +44772,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// EXTENSION conditions
-	// ------------------------------------------------------------------------------
 	function CCndExtension()
 	{
 	}
@@ -47815,7 +44886,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 		getParamPosition: function (rhPtr, num)
 		{
-			//return this.evtParams[num];
 		    var position = this.evtParams[num];
 		    var pInfo = new CPositionInfo();
 		    if (position.read_Position(rhPtr, 0, pInfo))
@@ -47879,8 +44949,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			return CRun.compareTo(t, p.timer, p.comparaison);
 		}
 	}
-
-	/* Base for control extensions (James) */
 
 	function CRunControl()
 	{
@@ -48070,27 +45138,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMoveDef object
-	// ----------------------------------------------------------------
-	/* Copyright (c) 1996-2012 Clickteam
-	 *
-	 * This source code is part of the HTML5 exporter for Clickteam Multimedia Fusion 2.
-	 *
-	 * Permission is hereby granted to any person obtaining a legal copy
-	 * of Clickteam Multimedia Fusion 2 to use or modify this source code for
-	 * debugging, optimizing, or customizing applications created with
-	 * Clickteam Multimedia Fusion 2.
-	 * Any other use of this source code is prohibited.
-	 *
-	 * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-	 * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-	 * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-	 * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-	 * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-	 * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-	 * IN THE SOFTWARE.
-	 */
-
 	CMoveDef.MVTYPE_STATIC = 0;
 	CMoveDef.MVTYPE_MOUSE = 1;
 	CMoveDef.MVTYPE_RACE = 2;
@@ -48122,8 +45169,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CMoveDefList object
-	// ----------------------------------------------------------------
 	function CMoveDefList()
 	{
 		this.nMovements = 0;
@@ -48194,8 +45239,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CMoveDefBall object
-	// ------------------------------------------------------------------
 	function CMoveDefBall()
 	{
 		this.mbSpeed = 0;
@@ -48216,8 +45259,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMoveDefGeneric object
-	// -----------------------------------------------------------------
 	function CMoveDefGeneric()
 	{
 		this.mgSpeed = 0;
@@ -48238,8 +45279,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMoveDefMouse object
-	// -----------------------------------------------------------------
 	function CMoveDefMouse()
 	{
 		this.mmDx = 0;
@@ -48260,8 +45299,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMoveDefPath object
-	// -----------------------------------------------------------------
 	function CMoveDefPath()
 	{
 		this.mtNumber = 0;
@@ -48299,8 +45336,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CPathStep object
-	// ----------------------------------------------------------
 	function CPathStep()
 	{
 		this.mdSpeed = 0;
@@ -48331,8 +45366,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 		}
 	}
 
-	// CMoveDefPlatform object
-	// -------------------------------------------------------------
 	function CMoveDefPlatform()
 	{
 		this.mpSpeed = 0;
@@ -48355,8 +45388,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMoveDefRace object
-	// ------------------------------------------------------------
 	function CMoveDefRace()
 	{
 		this.mrSpeed = 0;
@@ -48381,8 +45412,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMoveDefStatic object
-	// ------------------------------------------------------------
 	function CMoveDefStatic()
 	{
 	}
@@ -48393,8 +45422,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMoveDefStatic object
-	// ------------------------------------------------------------
 	function CMoveDefExtension()
 	{
 		this.moduleName = null;
@@ -48428,8 +45455,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMove object
-	// ------------------------------------------------------------
 	CMove.Cosinus32 =
 		[
 			256, 251, 236, 212, 181, 142, 97, 49,
@@ -48609,7 +45634,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 			switch (this.hoPtr.hoAdRunHeader.rhEvtProg.rhCurCode & 0xFFFF0000)
 			{
-				case (-12 << 16):         // CNDL_EXTOUTPLAYFIELD:
+				case (-12 << 16):
 					var x = this.hoPtr.hoX - this.hoPtr.hoImgXSpot;
 					var y = this.hoPtr.hoY - this.hoPtr.hoImgYSpot;
 					var dir = this.hoPtr.hoAdRunHeader.quadran_Out(x, y, x + this.hoPtr.hoImgWidth, y + this.hoPtr.hoImgHeight);
@@ -48626,8 +45651,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 					this.hoPtr.hoX = x;
 					this.hoPtr.hoY = y;
 					return;
-				case (-13 << 16):	    // CNDL_EXTCOLBACK:
-				case (-14 << 16):	    // CNDL_EXTCOLLISION:
+				case (-13 << 16):
+				case (-14 << 16):
 					var index = (this.hoPtr.hoAdRunHeader.getDir(this.hoPtr) >> 2) * 18;
 					do
 					{
@@ -48658,7 +45683,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 		{
 			switch (this.hoPtr.hoAdRunHeader.rhEvtProg.rhCurCode & 0xFFFF0000)
 			{
-				case (-12 << 16):         // CNDL_EXTOUTPLAYFIELD:
+				case (-12 << 16):
 					var x = this.hoPtr.hoX - this.hoPtr.hoImgXSpot;
 					var y = this.hoPtr.hoY - this.hoPtr.hoImgYSpot;
 					var dir = this.hoPtr.hoAdRunHeader.quadran_Out(x, y, x + this.hoPtr.hoImgWidth, y + this.hoPtr.hoImgHeight);
@@ -48676,8 +45701,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 					this.hoPtr.hoY = y;
 					return;
 
-				case (-13 << 16):	    // CNDL_EXTCOLBACK:
-				case (-14 << 16):	    // CNDL_EXTCOLLISION:
+				case (-13 << 16):
+				case (-14 << 16):
 					var pt = new CPoint();
 					if (this.mbApproachSprite(this.hoPtr.hoX, this.hoPtr.hoY, this.hoPtr.roc.rcOldX, this.hoPtr.roc.rcOldY, flag, pt))
 					{
@@ -48738,7 +45763,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			if (oilPtr.oilLimitList == -1)
 				return true;
 
-			// Demande les collisions a cette position...
 			var list = this.hoPtr.hoAdRunHeader.objectAllCol_IXY(this.hoPtr, this.hoPtr.roc.rcImage, this.hoPtr.roc.rcAngle, this.hoPtr.roc.rcScaleX, this.hoPtr.roc.rcScaleY, x, y, oilPtr.oilColList);
 			if (list == null)
 				return true;
@@ -49029,8 +46053,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	}
 
 
-	// CMoveBall object
-	// -----------------------------------------------------------------------
 	CMoveBall.rebond_List =
 		[
 			0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
@@ -49079,15 +46101,15 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.hoPtr.roc.rcMaxSpeed = mbPtr.mbSpeed;
 				this.hoPtr.roc.rcMinSpeed = mbPtr.mbSpeed;
 				this.MB_Speed = mbPtr.mbSpeed << 8;
-				var dec = mbPtr.mbDecelerate;						//; Deceleration
+				var dec = mbPtr.mbDecelerate;
 				if (dec != 0)
 				{
 					dec = this.getAccelerator(dec);
-					this.hoPtr.roc.rcMinSpeed = 0;							//; Vitesse mini= 0
+					this.hoPtr.roc.rcMinSpeed = 0;
 				}
 				this.rmDecValue = dec;
-				this.MB_Bounce = mbPtr.mbBounce;				//; Randomizator
-				this.MB_Angles = mbPtr.mbAngles;				//; Securite 0.100
+				this.MB_Bounce = mbPtr.mbBounce;
+				this.MB_Angles = mbPtr.mbAngles;
 				this.MB_MaskBounce = CMoveBall.MaskBounce[this.MB_Angles];
 				this.MB_Blocked = false;
 				this.MB_LastBounce = -1;
@@ -49324,8 +46346,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMoveBuller object
-	// --------------------------------------------------------------
 	function CMoveBullet()
 	{
 		this.MBul_Wait = false;
@@ -49481,8 +46501,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMoveDisappear object
-	// ----------------------------------------------------------------
 	function CMoveDisappear()
 	{
 	}
@@ -49547,8 +46565,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMoveGeneric object
-	// ---------------------------------------------------------------------
 	function CMoveGeneric()
 	{
 		this.MG_Bounce = 0;
@@ -49811,8 +46827,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMoveMouse object
-	// ------------------------------------------------------------
 	function CMoveMouse()
 	{
 		this.MM_DXMouse = 0;
@@ -49983,8 +46997,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMovePath object
-	// --------------------------------------------------------------
 	function CMovePath()
 	{
 		this.MT_Speed = 0;
@@ -50154,7 +47166,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				this.hoPtr.hoMark1 = this.hoPtr.hoAdRunHeader.rhLoopCount;
 				this.hoPtr.hoMT_NodeName = null;
 
-				// Passe au node suivant
 				var number = this.MT_MoveNumber;
 				this.MT_Calculs = 0;
 				if (this.MT_Direction == false)
@@ -50217,7 +47228,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 							if (CServices.compareStringsIgnoreCase(this.MT_GotoNode, this.MT_Movement.steps[number].mdName))
 							{
 								this.mtMessages();
-								return this.mtTheEnd();			//; Fin du mouvement
+								return this.mtTheEnd();
 							}
 						}
 					}
@@ -50317,13 +47328,13 @@ window['Runtime'] = (function Runtime(__can, __path){
 				if (this.hoPtr.hoMark1 == this.hoPtr.hoAdRunHeader.rhLoopCount)
 				{
 					this.hoPtr.hoAdRunHeader.rhEvtProg.rhCurParam0 = 0;
-					this.hoPtr.hoAdRunHeader.rhEvtProg.handle_Event(this.hoPtr, (-20 << 16) | (this.hoPtr.hoType & 0xFFFF));	    // CNDL_EXTPATHNODE
-					this.hoPtr.hoAdRunHeader.rhEvtProg.handle_Event(this.hoPtr, (-35 << 16) | (this.hoPtr.hoType & 0xFFFF));	    // CNDL_EXTPATHNODENAME
+					this.hoPtr.hoAdRunHeader.rhEvtProg.handle_Event(this.hoPtr, (-20 << 16) | (this.hoPtr.hoType & 0xFFFF));
+					this.hoPtr.hoAdRunHeader.rhEvtProg.handle_Event(this.hoPtr, (-35 << 16) | (this.hoPtr.hoType & 0xFFFF));
 				}
 				if (this.hoPtr.hoMark2 == this.hoPtr.hoAdRunHeader.rhLoopCount)
 				{
 					this.hoPtr.hoAdRunHeader.rhEvtProg.rhCurParam0 = 0;
-					this.hoPtr.hoAdRunHeader.rhEvtProg.handle_Event(this.hoPtr, (-21 << 16) | (this.hoPtr.hoType & 0xFFFF));   // CNDL_EXTENDPATH
+					this.hoPtr.hoAdRunHeader.rhEvtProg.handle_Event(this.hoPtr, (-21 << 16) | (this.hoPtr.hoType & 0xFFFF));
 				}
 			},
 
@@ -50582,8 +47593,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMovePlatform object
-	// -----------------------------------------------------------------
 	CMovePlatform.MPJC_NOJUMP = 0;
 	CMovePlatform.MPJC_DIAGO = 1;
 	CMovePlatform.MPJC_BUTTON1 = 2;
@@ -50721,8 +47730,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 				{
 					switch (this.MP_Type)
 					{
-						case 2:     // MPTYPE_FALL:
-						case 3:     // MPTYPE_JUMP:
+						case 2:
+						case 3:
 							dSpeed = this.MP_Gravity << 5;
 							if ((this.hoPtr.hoAdRunHeader.rhFrame.leFlags & CRunFrame.LEF_TIMEDMVTS) != 0)
 								dSpeed = dSpeed * this.hoPtr.hoAdRunHeader.rh4MvtTimerCoef;
@@ -50730,7 +47739,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 							if (ySpeed > 0xFA00)
 								ySpeed = 0xFA00;
 							break;
-						case 0:     // MPTYPE_WALK:
+						case 0:
 							if ((joyDir & 1) != 0)
 							{
 								if (this.rhPtr.check_Ladder(this.hoPtr.hoLayer, this.hoPtr.hoX + this.MP_XMB, this.hoPtr.hoY + this.MP_YMB - 4) == CRun.INTBAD)
@@ -50748,7 +47757,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 								continue;
 							}
 							break;
-						case 1:         // MPTYPE_CLIMB:
+						case 1:
 							if (flag == false)
 							{
 								this.MP_JumpStopped = 0;
@@ -50893,19 +47902,19 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				switch (this.MP_Type)
 				{
-					case 4:      // MPTYPE_CROUCH:
+					case 4:
 						this.hoPtr.roc.rcAnim = CAnim.ANIMID_CROUCH;
 						break;
-					case 5:     // MPTYPE_UNCROUCH:
+					case 5:
 						this.hoPtr.roc.rcAnim = CAnim.ANIMID_UNCROUCH;
 						break;
-					case 3:     // MPTYPE_FALL:
+					case 3:
 						this.hoPtr.roc.rcAnim = CAnim.ANIMID_FALL;
 						break;
-					case 2:     // MPTYPE_JUMP:
+					case 2:
 						this.hoPtr.roc.rcAnim = CAnim.ANIMID_JUMP;
 						break;
-					case 1:     // MPTYPE_CLIMB:
+					case 1:
 						this.hoPtr.roc.rcAnim = CAnim.ANIMID_CLIMB;
 						break;
 					default:
@@ -50948,12 +47957,12 @@ window['Runtime'] = (function Runtime(__can, __path){
 				}
 				switch (this.MP_Type)
 				{
-					case 2:         // MPTYPE_JUMP:
+					case 2:
 						if (this.MP_YSpeed >= 0)
 							this.MP_Type = CMovePlatform.MPTYPE_FALL;
 						break;
 
-					case 3:         // MPTYPE_FALL:
+					case 3:
 						if (this.rhPtr.check_Ladder(this.hoPtr.hoLayer, this.hoPtr.hoX + this.MP_XMB, this.hoPtr.hoY + this.MP_YMB) != CRun.INTBAD)
 						{
 							this.MP_YSpeed = 0;
@@ -50962,7 +47971,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 						}
 						break;
 
-					case 0:         // MPTYPE_WALK:
+					case 0:
 						if ((joyDir & 3) != 0 && (joyDir & 12) == 0)
 						{
 							if (this.rhPtr.check_Ladder(this.hoPtr.hoLayer, this.hoPtr.hoX + this.MP_XMB, this.hoPtr.hoY + this.MP_YMB) != CRun.INTBAD)
@@ -51005,7 +48014,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 						}
 						break;
 
-					case 1:         // MPTYPE_CLIMB:
+					case 1:
 						if (this.rhPtr.check_Ladder(this.hoPtr.hoLayer, this.hoPtr.hoX + this.MP_XMB, this.hoPtr.hoY + this.MP_YMB) == CRun.INTBAD)
 						{
 							if (this.MP_YSpeed < 0)
@@ -51028,7 +48037,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 						}
 						break;
 
-					case 4:         // MPTYPE_CROUCH:
+					case 4:
 						if ((joyDir & 2) == 0)
 						{
 							if (this.hoPtr.roa != null)
@@ -51046,7 +48055,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 						}
 						break;
 
-					case 5:         // MPTYPE_UNCROUCH:
+					case 5:
 						if (this.hoPtr.roa != null)
 						{
 							if (this.hoPtr.roa.raAnimNumberOfFrame == 0)
@@ -51131,7 +48140,7 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 				switch (this.hoPtr.hoAdRunHeader.rhEvtProg.rhCurCode & 0xFFFF0000)
 				{
-					case (-12 << 16):         // CNDL_EXTOUTPLAYFIELD:
+					case (-12 << 16):
 						x = this.hoPtr.hoX - this.hoPtr.hoImgXSpot;
 						y = this.hoPtr.hoY - this.hoPtr.hoImgYSpot;
 						dir = this.hoPtr.hoAdRunHeader.quadran_Out(x, y, x + this.hoPtr.hoImgWidth, y + this.hoPtr.hoImgHeight);
@@ -51171,8 +48180,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 						this.MP_JumpStopped = 0;
 						return;
 
-					case (-13 << 16):	    // CNDL_EXTCOLBACK:
-					case (-14 << 16):	    // CNDL_EXTCOLLISION:
+					case (-13 << 16):
+					case (-14 << 16):
 						this.MP_NoJump = false;
 						var pt = new CPoint();
 						if (this.MP_Type == CMovePlatform.MPTYPE_FALL)
@@ -51345,8 +48354,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMoveRace object
-	// -----------------------------------------------------------
 	CMoveRace.RaceMask =
 		[
 			0xFFFFFFF8,
@@ -51643,8 +48650,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMoveStatic object
-	// -----------------------------------------------------------
 	function CMoveStatic()
 	{
 	}
@@ -51663,7 +48668,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				{
 					if (this.hoPtr.roa.animate())
 					{
-						//return; Removed in build 291, see bug #4750
 					}
 				}
 				if (this.hoPtr.roc.rcCheckCollides)
@@ -51715,8 +48719,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			}
 		});
 
-	// CMoveExtension object
-	// -----------------------------------------------------------
 	function CMoveExtension(m)
 	{
 		this.movement = m;
@@ -51739,13 +48741,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 			},
 			move:         function ()
 			{
-				/*      // FRANCOIS
-				 if (typeof this.movement == 'undefined')
-				 {
-				 debugger;
-				 return;
-				 }
-				 */
 				if (this.movement.move())
 				{
 					this.hoPtr.roc.rcChanged = true;
@@ -51799,9 +48794,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 				return this.movement.actionEntry(func);
 			}
 		});
-
-	// CRunMvtExtension object
-	// ---------------------------------------------------------------
 
 	function CRunMvtExtension()
 	{
@@ -51992,8 +48984,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 	}
 
-	// CRMvt object
-	// ---------------------------------------------------------------
 	CRMvt.EF_GOESINPLAYFIELD = 0x0001;
 	CRMvt.EF_GOESOUTPLAYFIELD = 0x0002;
 	CRMvt.EF_WRAP = 0x0004;
@@ -52083,37 +49073,8 @@ window['Runtime'] = (function Runtime(__can, __path){
 		loadMvtExtension: function (hoPtr, mvDef)
 		{
 			var extName = mvDef.moduleName;
-			/*
-			 var index = extName.indexOf('-');
-			 while (index > 0)
-			 {
-			 extName = extName.substring(0, index) + '_' + extName.substring(index+1, extName.length);
-			 index = extName.indexOf('-');
-			 }
-			 */
 			var object = null;
 
-			// STARTCUT
-			// ENDCUT
-
-			/*
-			 if (document.debug==undefined)
-			 {
-			 if (!CRMvt.types[extName])
-			 {
-			 var extFile = new CFile();
-			 extFile.openFile(document.srcPath + extName+ '.js');
-			 (new Function(extFile.ccfBytes)).call(CRMvt.types);
-			 }
-			 var type = CRMvt.types[extName];
-			 if (type)
-			 object=new type;
-			 }
-			 else
-			 {
-			 object=new window['CRunMvt' + extName];
-			 }
-			 */
 			if (object != null)
 			{
 				object.init(hoPtr);
@@ -52245,19 +49206,10 @@ window['Runtime'] = (function Runtime(__can, __path){
 
 
 
-	/*
-	 * Global Store X (gstorex.mfx) for the Clickteam Fusion 2.5 HTML5 runtime.
-	 * Reimplemented from the behaviour of the Windows extension.
-	 *
-	 * Install: <Fusion folder>\Data\Runtime\Html5\gstorex.js
-	 * The file name must match the .mfx name, including capital letters.
-	 */
-
 	var CRungstorexCP1252 =
 	    "\u20AC\u0081\u201A\u0192\u201E\u2026\u2020\u2021\u02C6\u2030\u0160\u2039\u0152\u008D\u017D\u008F" +
 	    "\u0090\u2018\u2019\u201C\u201D\u2022\u2013\u2014\u02DC\u2122\u0161\u203A\u0153\u009D\u017E\u0178";
 
-	/* Text to single bytes (Windows-1252), stored as one character per byte. */
 	function CRungstorexEncode(s)
 	{
 	    return s.replace(/[\u0080-\uFFFF]/g, function (c)
@@ -52291,18 +49243,16 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    return value;
 	}
 
-	/* One of the four stores: integers, bools, shorts or strings. */
-	/** @constructor */
 	function CRungstorexBank(blank, cast, width, version, countKey, suffix)
 	{
 	    this.v = [];
-	    this.base = 0;            /* 0-based or 1-based, from the object's properties */
+	    this.base = 0;
 	    this.blank = blank;
 	    this.cast = cast;
-	    this.width = width;       /* bytes per value in binary files, 0 = zero-terminated string */
-	    this.version = version;   /* binary file type number when saved on its own */
-	    this.countKey = countKey; /* INI key holding the size */
-	    this.suffix = suffix;     /* INI section suffix used by "save/load all" */
+	    this.width = width;
+	    this.version = version;
+	    this.countKey = countKey;
+	    this.suffix = suffix;
 	}
 
 	CRungstorexBank.prototype =
@@ -52317,7 +49267,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        var i = this.slot(index);
 	        return i < 0 ? this.blank : this.v[i];
 	    },
-	    /* Writes outside the array are ignored, as on Windows. */
 	    set: function (index, value)
 	    {
 	        var i = this.slot(index);
@@ -52345,7 +49294,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    {
 	        for (var i = 0; i < this.v.length; i++) this.v[i] = this.blank;
 	    },
-	    /* "Expand" keeps the contents (and can also shrink). */
 	    expand: function (size)
 	    {
 	        size = size | 0;
@@ -52354,7 +49302,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        this.v.length = size;
 	        for (var i = old; i < size; i++) this.v[i] = this.blank;
 	    },
-	    /* "Resize" also wipes the contents. */
 	    resize: function (size)
 	    {
 	        if ((size | 0) < 0) return;
@@ -52401,7 +49348,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    }
 	};
 
-	/* The store is global: every Global Store X object shares it until the page closes. */
 	var CRungstorexStore =
 	{
 	    ready: false,
@@ -52411,12 +49357,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    strs: new CRungstorexBank("", function (x) { return String(x); }, 0, 1, "NoOfStrings", "Strings")
 	};
 
-	/*
-	 * "Files" live in the browser's window.localStorage. If there is no saved copy, a file of the
-	 * same name next to index.html is used, so data shipped with a game still loads.
-	 * These are plain functions on purpose: the Final Project compressor breaks "this"
-	 * inside grouped helper objects.
-	 */
 	var CRungstorexCache = {};
 
 	function CRungstorexName(path)
@@ -52442,7 +49382,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    catch (e) { }
 	    var name = CRungstorexName(path);
 	    if (name === "") return null;
-	    /* Remember the answer, so the server is asked only once per file. */
 	    var data = null;
 	    try
 	    {
@@ -52482,7 +49421,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        if (line.charAt(0) === "[" && line.indexOf("]") > 0)
 	        {
 	            var name = line.substring(1, line.lastIndexOf("]")).toLowerCase();
-	            /* Windows only reads the first section of a given name. */
 	            if (name in ini) keys = null;
 	            else keys = ini[name] = Object.create(null);
 	            continue;
@@ -52501,7 +49439,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    return ini;
 	}
 
-	/* bank = one store, or null for "save all". */
 	function CRungstorexSaveBinary(rh, path, bank)
 	{
 	    var s = CRungstorexStore;
@@ -52511,7 +49448,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    CRungstorexWrite(rh, path, data);
 	}
 
-	/* A single store can be loaded from its own file type or out of a "save all" file. */
 	function CRungstorexLoadBinary(rh, path, bank)
 	{
 	    var s = CRungstorexStore;
@@ -52555,7 +49491,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	    }
 	}
 
-	/* Saving replaces the whole file, as on Windows. */
 	function CRungstorexSaveIni(rh, path, group, bank)
 	{
 	    var s = CRungstorexStore;
@@ -52587,10 +49522,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	{
 	}
 
-	/*
-	 * Methods are assigned one by one instead of through CServices.extend, because that
-	 * helper takes different arguments in different Clickteam runtimes.
-	 */
 	CRungstorex.prototype = new CRunExtension();
 
 	CRungstorex.prototype.getNumberOfConditions = function ()
@@ -52601,7 +49532,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	CRungstorex.prototype.createRunObject = function (file, cob, version)
 	{
 	    var s = CRungstorexStore;
-	    /* Only the first object created sets up the sizes, as on Windows. */
 	    if (s.ready) return false;
 	    s.ready = true;
 	    file.skipBytes(8);
@@ -52689,7 +49619,6 @@ window['Runtime'] = (function Runtime(__can, __path){
 	        case 39: s.shorts.resize(n(0)); break;
 	        case 40: s.shorts.expand(n(0)); break;
 
-	        /* The Windows "shorts (ini)" actions have no group parameter and do not work there. */
 	        case 41:
 	        case 42: console.log("gstorex: shorts INI actions are not supported"); break;
 
