@@ -22,7 +22,7 @@
 
   function onHome() {
     var key = location.hash.slice(1);
-    return typeof TABS === "undefined" || !TABS[key] || key === Object.keys(TABS)[0];
+    return key !== "videos" && (typeof TABS === "undefined" || !TABS[key] || key === Object.keys(TABS)[0]);
   }
 
   function start(images) {
