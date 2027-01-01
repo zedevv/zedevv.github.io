@@ -5,8 +5,8 @@ var LINKS = [
 ];
 
 var VIDEOS = [
-  { video: "videos/bartbash.mp4", desc: "31.12.26 | Bart Bash fully recoded in HTML5, done this in roughly 2-3 hours, and also Happy New Years!!!!" },
-  { video: "videos/kspmodprogress.mp4", desc: "1.1.27 | Working on a Kerbal Space Program mod that fetches data from a repository and a plain infrared EUMETSAT map (slightly modified) and loads in it into KSP! Happy new years!!" }
+  { video: "videos/kspmodprogress.mp4", desc: "1.1.27 | Working on a Kerbal Space Program mod that fetches data from a repository and a plain infrared EUMETSAT map (slightly modified) and loads in it into KSP! Happy new years!!" },
+  { video: "videos/bartbash.mp4", desc: "31.12.26 | Bart Bash fully recoded in HTML5, done this in roughly 2-3 hours, and also Happy New Years!!!!" }
 ];
 
 var TABS = {
