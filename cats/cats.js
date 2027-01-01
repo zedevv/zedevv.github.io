@@ -28,6 +28,7 @@
   function start(images) {
     var rainbow = images[0], frames = images.slice(1), fliers = [], swarms = [];
     var canvas, ctx, now = 0, last = null, pending = 0, wait = 0;
+    var edges = { left: 0, top: 0, right: 0, bottom: 0 };
 
     function view() {
       var w = document.documentElement.clientWidth, h = innerHeight;
@@ -76,10 +77,7 @@
         for (var n = Math.floor(Math.random() * 4); n > 0; n--) orbit(planet, reach * 0.12);
       }
       group.forEach(function (c) {
-        c.box = box;
         c.r = frames[0].width * 0.7 * k * c.scale / 2;
-        c.x = Math.max(box.left + c.r, Math.min(box.right - c.r, c.x));
-        c.y = Math.max(box.top + c.r, Math.min(box.bottom - c.r, c.y));
       });
       swarms.push(group);
       if (swarms.length > MAX_SWARMS) swarms.shift();
@@ -100,16 +98,16 @@
       var outer = { left: box.left - c.r, right: box.right + c.r, top: box.top - c.r, bottom: box.bottom + c.r };
       var back = toEdge(outer, x, y, -dx, -dy);
       c.x = x - dx * back; c.y = y - dy * back;
-      c.dx = dx; c.dy = dy; c.turn = 1; c.box = box;
+      c.dx = dx; c.dy = dy; c.turn = 1; c.wave = box.w;
       c.speed = Math.max(box.w, box.h) / 5;
       c.age = 0; c.travelled = 0;
     }
 
     function fly(c, dt) {
-      var b = c.box;
+      var b = edges;
       c.age += dt;
       c.travelled += c.speed * dt;
-      var a = c.turn * Math.PI / 4 * Math.cos(4 * Math.PI * c.travelled / b.w);
+      var a = c.turn * Math.PI / 4 * Math.cos(4 * Math.PI * c.travelled / c.wave);
       var vx = c.dx * Math.cos(a) - c.dy * Math.sin(a);
       var vy = c.dx * Math.sin(a) + c.dy * Math.cos(a);
       if (c.age < BOUNCE_FOR) {
@@ -127,7 +125,7 @@
     }
 
     function alive(c) {
-      var b = c.box, m = c.r + c.speed * c.life;
+      var b = edges, m = c.r + c.speed * c.life;
       return c.age < BOUNCE_FOR ||
              (c.x > b.left - m && c.x < b.right + m && c.y > b.top - m && c.y < b.bottom + m);
     }
@@ -145,12 +143,12 @@
       group.forEach(function (c) {
         c.vx += STEP * c.fx / c.mass; c.vy += STEP * c.fy / c.mass;
         c.x += STEP * c.vx; c.y += STEP * c.vy;
-        var b = c.box, hit = false;
+        var b = edges, hit = false;
         if (c.x < b.left + c.r) { c.x = b.left + c.r; c.vx = Math.abs(c.vx); hit = true; }
         if (c.x > b.right - c.r) { c.x = b.right - c.r; c.vx = -Math.abs(c.vx); hit = true; }
         if (c.y < b.top + c.r) { c.y = b.top + c.r; c.vy = Math.abs(c.vy); hit = true; }
         if (c.y > b.bottom - c.r) { c.y = b.bottom - c.r; c.vy = -Math.abs(c.vy); hit = true; }
-        var max = Math.max(b.w, b.h) / 4, speed = Math.hypot(c.vx, c.vy);
+        var max = Math.max(innerWidth, innerHeight) / 4, speed = Math.hypot(c.vx, c.vy);
         if (hit && speed > max) { c.vx *= max / speed; c.vy *= max / speed; }
         c.angle = Math.atan2(c.vy, c.vx);
       });
@@ -195,6 +193,7 @@
       if (canvas.hidden) return;
       now += dt;
       var W = document.body.offsetWidth, H = document.body.offsetHeight;
+      edges.right = W; edges.bottom = H;
       var dpr = Math.min(devicePixelRatio || 1, Math.sqrt(8e6 / (W * H)));
       if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
         canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
