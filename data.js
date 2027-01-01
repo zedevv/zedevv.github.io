@@ -4,6 +4,10 @@ var LINKS = [
   { text: "MFX Fusion Decompiler", url: "https://github.com/zedevv/MFX-Fusion-Decompiler" }
 ];
 
+var VIDEOS = [
+  { video: "videos/bartbash.mp4", desc: "1.1.27 | Bart Bash fully recoded in HTML5, done this in roughly 2-3 hours, and also Happy New Years!!!!" }
+];
+
 var TABS = {
   home: { title: "Home",
     welcome: "hi! wonderful warm welcomes to my website where I put downloads for my tools, programs, ports and whatnot ;)",
@@ -15,7 +19,7 @@ var TABS = {
       "making more stuff :DD"
     ],
     goodbye: "enjoy the stay! ;))",
-    sneak: { heading: "project sneak peaks", video: "videos/bartbash.mp4", desc: "1.1.27 | Bart Bash fully recoded in HTML5, done this in roughly 2-3 hours, and also Happy New Years!!!!" } },
+    sneak: { heading: "project sneak peaks" } },
   webports: { title: "Ports", items: [
     { name: "TDH", icon: "icon/tdh.png", about: "A webport of one of Scott Cawthons games; The Desolate Hope", repo: "https://github.com/zedevv/The-Desolate-Ports", play: "TDHWeb/" },
     { name: "TDR", icon: "icon/tdr.png", about: "A webport of one of Scott Cawthons games; The Desolate Room", repo: "https://github.com/zedevv/The-Desolate-Ports", play: "TDRWeb/" },
