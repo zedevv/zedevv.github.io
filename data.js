@@ -15,7 +15,7 @@ var TABS = {
       "making more stuff :DD"
     ],
     goodbye: "enjoy the stay! ;))",
-    sneak: { heading: "project sneak peaks", video: "videos/FNACRWebProgress.mp4", desc: "31.12.26 | FNACRWeb ported to the web, really rough around the edges. ill need to recode some js files and conditions in the .MFA" } },
+    sneak: { heading: "project sneak peaks", video: "videos/bartbash.mp4", desc: "1.1.27 | Bart Bash fully recoded in HTML5, done this in roughly 2-3 hours, and also Happy New Years!!!!" } },
   webports: { title: "Ports", items: [
     { name: "TDH", icon: "icon/tdh.png", about: "A webport of one of Scott Cawthons games; The Desolate Hope", repo: "https://github.com/zedevv/The-Desolate-Ports", play: "TDHWeb/" },
     { name: "TDR", icon: "icon/tdr.png", about: "A webport of one of Scott Cawthons games; The Desolate Room", repo: "https://github.com/zedevv/The-Desolate-Ports", play: "TDRWeb/" },
