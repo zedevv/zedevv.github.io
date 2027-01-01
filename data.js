@@ -11,7 +11,6 @@ var TABS = {
   focus: [
       "updating MFXFD so it can do its job more effectively",
       "decompiling much more CTF extensions and transpiling them to work in HTML5",
-      "porting Uncanny Cat Golf to the Wii and Five Nights at Candys: Remastered to the web.",
       "A Kerbal Space Program mod able to stream in live cloud data into the game. (If this doesn't work, I'll scrub this off the board)",
       "making more stuff :DD"
     ],
