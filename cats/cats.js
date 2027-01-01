@@ -2,6 +2,8 @@
   "use strict";
   var CHANCE = 0.1;
   var SWARM_SHARE = 0.5;
+  var FLY_EVERY = 1.5;
+  var BOUNCE_FOR = 7;
   var mode = new URLSearchParams(location.search).get("cats");
   if (mode !== "fly" && mode !== "orbit") {
     if (Math.random() >= CHANCE) return;
@@ -26,32 +28,80 @@
   function start(images) {
     var rainbow = images[0], frames = images.slice(1), cats = [];
     var canvas = document.createElement("canvas");
-    canvas.style.cssText = "position:fixed;left:0;top:0;pointer-events:none;z-index:2147483647";
+    canvas.style.cssText = "position:absolute;left:0;top:0;pointer-events:none;z-index:2147483647";
     document.body.appendChild(canvas);
     var ctx = canvas.getContext("2d");
-    var W = innerWidth, H = innerHeight, now = 0, last = null, pending = 0, update;
+    var now = 0, last = null, pending = 0, wait = 0, update;
+
+    function view() {
+      var w = document.documentElement.clientWidth, h = innerHeight;
+      return { left: scrollX, top: scrollY, right: scrollX + w, bottom: scrollY + h, w: w, h: h };
+    }
 
     function cat(scale, life, fadeAt, endAlpha) {
-      var c = { x: 0, y: 0, vx: 0, vy: 0, angle: 0, mass: 0, scale: scale,
+      var c = { x: 0, y: 0, vx: 0, vy: 0, angle: 0, flip: false, mass: 0, scale: scale,
                 life: life, fadeAt: fadeAt, endAlpha: endAlpha, trail: [] };
       cats.push(c);
       return c;
     }
 
+    function toEdge(box, x, y, dx, dy) {
+      return Math.min((dx > 0 ? box.right - x : x - box.left) / Math.abs(dx),
+                      (dy > 0 ? box.bottom - y : y - box.top) / Math.abs(dy));
+    }
+
+    function launch() {
+      var box = view(), c = cat(1, 1.25, 0.75, 0.2);
+      var heading = Math.random() * 2 * Math.PI, dx = Math.cos(heading), dy = Math.sin(heading);
+      var x = box.left + box.w * (0.2 + 0.6 * Math.random());
+      var y = box.top + box.h * (0.2 + 0.6 * Math.random());
+      c.r = frames[0].width * 0.7 * k / 2;
+      var outer = { left: box.left - c.r, right: box.right + c.r, top: box.top - c.r, bottom: box.bottom + c.r };
+      var back = toEdge(outer, x, y, -dx, -dy);
+      c.x = x - dx * back; c.y = y - dy * back;
+      c.dx = dx; c.dy = dy; c.turn = 1; c.box = box;
+      c.speed = Math.max(box.w, box.h) / 5;
+      c.age = 0; c.travelled = 0;
+    }
+
+    function fly(c, dt) {
+      var b = c.box;
+      c.age += dt;
+      c.travelled += c.speed * dt;
+      var a = c.turn * Math.PI / 4 * Math.cos(4 * Math.PI * c.travelled / b.w);
+      var vx = c.dx * Math.cos(a) - c.dy * Math.sin(a);
+      var vy = c.dx * Math.sin(a) + c.dy * Math.cos(a);
+      // if on edge, bounce
+      if (c.age < BOUNCE_FOR) {
+        if ((c.x < b.left + c.r && vx < 0) || (c.x > b.right - c.r && vx > 0)) {
+          c.dx = -c.dx; c.turn = -c.turn; vx = -vx;
+        }
+        if ((c.y < b.top + c.r && vy < 0) || (c.y > b.bottom - c.r && vy > 0)) {
+          c.dy = -c.dy; c.turn = -c.turn; vy = -vy;
+        }
+      }
+      c.x += vx * c.speed * dt;
+      c.y += vy * c.speed * dt;
+      c.angle = Math.atan2(vy, vx);
+      c.flip = c.dx < 0;
+    }
+
+    function alive(c) {
+      var b = c.box, m = c.r + c.speed * c.life;
+      return c.age < BOUNCE_FOR ||
+             (c.x > b.left - m && c.x < b.right + m && c.y > b.top - m && c.y < b.bottom + m);
+    }
+
     if (mode === "fly") {
-      var m = cat(1, 1.25, 0.75, 0.2);
-      var travelled = 0, total = Math.floor(W / 5 * 1.5) + 150, base = Math.floor(0.2 * H);
       update = function (dt) {
-        travelled += W / 5 * dt;
-        if (travelled > W + total) { travelled = -frames[0].width; m.trail.length = 0; }
-        var p = 2 * Math.PI * travelled / (W * 0.5);
-        m.x = travelled;
-        m.y = base + Math.sin(p) * frames[0].height * 2;
-        m.angle = Math.cos(p) * Math.PI / 4;
+        if ((wait -= dt) <= 0) { launch(); wait = FLY_EVERY; }
+        cats.forEach(function (c) { fly(c, dt); });
+        cats = cats.filter(alive);
       };
     } else {
+      var screenNow = view(), H = screenNow.h;
       var sun = cat(1, 1.5, 0.75, 0.2);
-      sun.x = W / 2; sun.y = H / 2; sun.mass = 2e17;
+      sun.x = screenNow.left + screenNow.w / 2; sun.y = screenNow.top + H / 2; sun.mass = 2e17;
       var orbit = function (parent, soi) {
         var c = cat(parent.scale * 0.6, 1.5, 0.7, 0);
         var r = Math.sqrt(Math.random()), a = Math.random() * 2 * Math.PI;
@@ -62,7 +112,7 @@
         var dx = parent.x - c.x, dy = parent.y - c.y, d = Math.hypot(dx, dy);
         var v = Math.sqrt(G * (c.mass + parent.mass) / d);
         if (parent === sun) v *= 0.9 + Math.random() * 0.2;
-        var s = Math.random() >= 0.3 ? -1 : 1;
+        var s = Math.random() >= 0.3 ? 1 : -1;
         c.vx = parent.vx + s * dy / d * v;
         c.vy = parent.vy - s * dx / d * v;
         return c;
@@ -95,7 +145,7 @@
 
     function drawTrail(c) {
       var pts = c.trail;
-      pts.push({ x: c.x, y: H - c.y, t: now });
+      pts.push({ x: c.x, y: c.y, t: now, flip: c.flip });
       while (pts.length && now - pts[0].t > c.life) pts.shift();
       var width = 0.6 * k * rainbow.height * c.scale;
       for (var i = 1; i < pts.length; i++) {
@@ -107,6 +157,7 @@
         ctx.globalAlpha = u < c.fadeAt ? 1 : 1 - (1 - c.endAlpha) * (u - c.fadeAt) / (1 - c.fadeAt);
         ctx.translate(a.x, a.y);
         ctx.rotate(Math.atan2(b.y - a.y, b.x - a.x));
+        if (b.flip) ctx.scale(1, -1);
         ctx.drawImage(rainbow, Math.floor(u * (rainbow.width - 1)), 0, 1, rainbow.height, 0, -w / 2, len + 0.5, w);
         ctx.restore();
       }
@@ -115,8 +166,9 @@
     function drawCat(c) {
       var img = frames[(1 + Math.floor(now / 0.07)) % frames.length], s = 0.7 * k * c.scale;
       ctx.save();
-      ctx.translate(c.x, H - c.y);
-      ctx.rotate(-c.angle);
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.angle);
+      if (c.flip) ctx.scale(1, -1);
       ctx.drawImage(img, -img.width * s / 2, -img.height * s / 2, img.width * s, img.height * s);
       ctx.restore();
     }
@@ -128,8 +180,9 @@
       var key = location.hash.slice(1);
       canvas.hidden = typeof TABS !== "undefined" && !!TABS[key] && key !== Object.keys(TABS)[0];
       if (canvas.hidden) return;
-      W = innerWidth; H = innerHeight; now += dt;
-      var dpr = devicePixelRatio || 1;
+      now += dt;
+      var W = document.body.offsetWidth, H = document.body.offsetHeight;
+      var dpr = Math.min(devicePixelRatio || 1, Math.sqrt(8e6 / (W * H)));
       if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
         canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
         canvas.style.width = W + "px"; canvas.style.height = H + "px";
