@@ -121,6 +121,10 @@
         var planet = orbit(sun, H * 0.5);
         for (var n = Math.floor(Math.random() * 4); n > 0; n--) orbit(planet, H * 0.06);
       }
+      cats.forEach(function (c) {
+        c.box = screenNow;
+        c.r = frames[0].width * 0.7 * k * c.scale / 2;
+      });
       update = function (dt) {
         for (pending += dt; pending >= STEP; pending -= STEP) physics();
       };
@@ -139,6 +143,13 @@
       cats.forEach(function (c) {
         c.vx += STEP * c.fx / c.mass; c.vy += STEP * c.fy / c.mass;
         c.x += STEP * c.vx; c.y += STEP * c.vy;
+        var b = c.box, hit = false;
+        if (c.x < b.left + c.r) { c.x = b.left + c.r; c.vx = Math.abs(c.vx); hit = true; }
+        if (c.x > b.right - c.r) { c.x = b.right - c.r; c.vx = -Math.abs(c.vx); hit = true; }
+        if (c.y < b.top + c.r) { c.y = b.top + c.r; c.vy = Math.abs(c.vy); hit = true; }
+        if (c.y > b.bottom - c.r) { c.y = b.bottom - c.r; c.vy = -Math.abs(c.vy); hit = true; }
+        var max = Math.max(b.w, b.h) / 4, speed = Math.hypot(c.vx, c.vy);
+        if (hit && speed > max) { c.vx *= max / speed; c.vy *= max / speed; }
         c.angle = Math.atan2(c.vy, c.vx);
       });
     }
