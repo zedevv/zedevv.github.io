@@ -22,11 +22,14 @@ nav a { padding: 3px 12px 5px; color: var(--menu-link); text-decoration: underli
 nav a[aria-current] { color: #fff; }
 main { flex: 1 0 auto; padding: 22px 8px 16px; }
 #links { list-style: none; margin: 0 0 16px; padding: 0; text-align: center; }
-#home, #sneak { box-sizing: border-box; max-width: 806px; margin: 0 auto; padding: 2px 16px; border: 1px solid #fff; font-size: 14px; }
-#home .big, #sneak .big { font-size: 16px; font-weight: bold; }
+#home, #sneak, #reel { box-sizing: border-box; max-width: 806px; margin: 0 auto; padding: 2px 16px; border: 1px solid #fff; font-size: 14px; }
+#home .big, #sneak .big, #reel .big { font-size: 16px; font-weight: bold; }
 #sneak { margin-top: 16px; padding-bottom: 16px; }
-#sneak p:last-child { margin-bottom: 0; }
-#sneak video, #sneak iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+#reel { padding-bottom: 16px; }
+.clip + .clip { margin-top: 32px; }
+#sneak p:last-child, .clip p:last-child { margin-bottom: 0; }
+#sneak .more { font-size: 12px; }
+#sneak video, #sneak iframe, #reel video, #reel iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
 #home ul { margin: 0; padding: 0; list-style: none; }
 #home li { padding-left: 1.6em; text-indent: -1.6em; }
 #home li::before { content: "\25B6\FE0E\00A0"; }
@@ -52,6 +55,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   <ul id="links"></ul>
   <div id="home" hidden></div>
   <div id="sneak" hidden></div>
+  <div id="reel" hidden></div>
   <div class="wrap"><table></table></div>
 </main>
 <footer>
@@ -64,22 +68,31 @@ function link(url, text) { return url ? '<a href="' + url + '">' + text + '</a>'
 function player(url) {
   if (!url) return '<p>Soon</p>';
   var yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
-  if (yt) return '<iframe src="https://www.youtube.com/embed/' + yt[1] + '" title="sneak peak video" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  if (yt) return '<iframe src="https://www.youtube.com/embed/' + yt[1] + '" title="progress video" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
   return '<video src="' + url + '" controls playsinline preload="metadata"></video>';
 }
+function clip(v) {
+  return player(v.video) + (v.desc ? '<p>' + v.desc + '</p>' : '');
+}
 function show() {
-  var keys = Object.keys(TABS), key = location.hash.slice(1);
-  if (!TABS[key]) key = keys[0];
+  var keys = Object.keys(TABS), key = location.hash.slice(1), list = key === "videos";
+  if (!list && !TABS[key]) key = keys[0];
   document.querySelector("nav").innerHTML = keys.map(function (k) {
     return '<a href="#' + k + '"' + (k === key ? ' aria-current="page"' : '') + '>' + TABS[k].title + '</a>';
   }).join("");
-  var tab = TABS[key], web = key === "webports";
+  var tab = TABS[key] || {}, web = key === "webports";
+  var videos = typeof VIDEOS === "undefined" ? [] : VIDEOS;
   var home = document.getElementById("home");
-  home.hidden = !!tab.items;
+  home.hidden = list || !!tab.items;
   document.querySelector(".wrap").hidden = !tab.items;
   var sneak = document.getElementById("sneak");
   sneak.hidden = !tab.sneak;
-  sneak.innerHTML = tab.sneak ? '<p class="big">' + tab.sneak.heading + '</p>' + player(tab.sneak.video) + (tab.sneak.desc ? '<p>' + tab.sneak.desc + '</p>' : '') : '';
+  sneak.innerHTML = tab.sneak ? '<p class="big">' + tab.sneak.heading + '</p>' + clip(videos[0] || {}) + '<p class="more"><a href="#videos">see all progress videos &raquo;</a></p>' : '';
+  var reel = document.getElementById("reel");
+  reel.hidden = !list;
+  reel.innerHTML = list ? '<p class="big">list of videos</p>' + (videos.length ? videos : [{}]).map(function (v) { return '<div class="clip">' + clip(v) + '</div>'; }).join("") : '';
+  document.title = (list ? "list of videos - " : "") + "zedevv.github.io";
+  if (list) return;
   if (!tab.items) {
     home.innerHTML = '<p class="big">' + tab.welcome + '</p><p class="big">' + tab.heading + '</p><ul>' +
       tab.focus.map(function (f) { return '<li>' + f + '</li>'; }).join("") + '</ul><p>' + tab.goodbye + '</p>';
@@ -98,7 +111,10 @@ if (typeof TABS === "undefined") {
   if (typeof LINKS !== "undefined") {
     document.getElementById("links").innerHTML = LINKS.map(function (l) { return "<li>" + link(l.url, l.text) + "</li>"; }).join("");
   }
-  addEventListener("hashchange", show);
+  addEventListener("hashchange", function () {
+    show();
+    if (location.hash === "#videos") scrollTo(0, 0);
+  });
   show();
 }
 </script>
