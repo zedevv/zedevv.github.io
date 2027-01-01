@@ -10,7 +10,7 @@ var TABS = {
     heading: "Current focus on stuff:",
   focus: [
       "updating MFXFD so it can do its job more effectively",
-      "decompiling much more CTF extensions and transpiling them to work in HTML5",
+      "decompiling much more CTF extensions",
       "A Kerbal Space Program mod able to stream in live cloud data into the game. (If this doesn't work, I'll scrub this off the board)",
       "making more stuff :DD"
     ],
